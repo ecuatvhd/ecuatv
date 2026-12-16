@@ -12,7 +12,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "DSports 2",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZHNwb3J0czI="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZHNwb3J0czI="
             }
         ]
     },
@@ -24,12 +24,12 @@ const EVENTOS_DATA = [
             {
                 "nombre": "Disney+",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5MQ=="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5MQ=="
             },
             {
                 "nombre": "ESPN+",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbnBsdXMx"
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbnBsdXMx"
             }
         ]
     },
@@ -41,12 +41,12 @@ const EVENTOS_DATA = [
             {
                 "nombre": "Disney+",
                 "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5Mg=="
+                "url": "/eventos/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5Mg=="
             },
             {
                 "nombre": "ESPN+",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbnBsdXMy"
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbnBsdXMy"
             }
         ]
     },
@@ -58,12 +58,12 @@ const EVENTOS_DATA = [
             {
                 "nombre": "Disney+",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5Mw=="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5Mw=="
             },
             {
                 "nombre": "ESPN+",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbnBsdXMz"
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbnBsdXMz"
             }
         ]
     },
@@ -75,7 +75,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "FOX Sports 2 AR",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9Zm94MmFy"
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9Zm94MmFy"
             }
         ]
     },
@@ -87,17 +87,17 @@ const EVENTOS_DATA = [
             {
                 "nombre": "Disney+",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5NA=="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5NA=="
             },
             {
                 "nombre": "ESPN 5 CL",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjVjbA=="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjVjbA=="
             },
             {
                 "nombre": "ESPN 5",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjU="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjU="
             }
         ]
     },
@@ -109,22 +109,22 @@ const EVENTOS_DATA = [
             {
                 "nombre": "Disney+",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5NQ=="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5NQ=="
             },
             {
                 "nombre": "ESPN CL",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjFjbA=="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjFjbA=="
             },
             {
                 "nombre": "ESPN AR",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbmFy"
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbmFy"
             },
             {
                 "nombre": "ESPN",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbg=="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbg=="
             }
         ]
     },
@@ -136,27 +136,27 @@ const EVENTOS_DATA = [
             {
                 "nombre": "Disney+",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5Ng=="
+                "url": "eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5Ng=="
             },
             {
                 "nombre": "ESPN+",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbnBsdXM0"
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbnBsdXM0"
             },
             {
                 "nombre": "ESPN 2 CL",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjJjbA=="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjJjbA=="
             },
             {
                 "nombre": "ESPN 2 AR",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjJhcg=="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjJhcg=="
             },
             {
                 "nombre": "ESPN 2",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjI="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjI="
             }
         ]
     },
@@ -168,12 +168,12 @@ const EVENTOS_DATA = [
             {
                 "nombre": "Disney+",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5Nw=="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5Nw=="
             },
             {
                 "nombre": "ESPN+",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbnBsdXM1"
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbnBsdXM1"
             }
         ]
     },
@@ -185,12 +185,12 @@ const EVENTOS_DATA = [
             {
                 "nombre": "Disney+",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5OA=="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5OA=="
             },
             {
                 "nombre": "ESPN+",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbnBsdXM2"
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbnBsdXM2"
             }
         ]
     },
@@ -202,12 +202,12 @@ const EVENTOS_DATA = [
             {
                 "nombre": "Disney+",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5OQ=="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5OQ=="
             },
             {
                 "nombre": "ESPN+",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbnBsdXM3"
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbnBsdXM3"
             }
         ]
     },
@@ -219,22 +219,22 @@ const EVENTOS_DATA = [
             {
                 "nombre": "DSports",
                 "calidad": "1080p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2RybS9kc3BvcnRzLWhkLmh0bWw="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2RybS9kc3BvcnRzLWhkLmh0bWw="
             },
             {
                 "nombre": "Fox ONE",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9Zm94b25lMg=="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9Zm94b25lMg=="
             },
             {
                 "nombre": "DSports CL",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZHNwb3J0c2Ns"
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZHNwb3J0c2Ns"
             },
             {
                 "nombre": "DSports AR",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZHNwb3J0c2Fy"
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZHNwb3J0c2Fy"
             }
         ]
     },
@@ -246,12 +246,12 @@ const EVENTOS_DATA = [
             {
                 "nombre": "DSports 2 CL",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZHNwb3J0czJjbA=="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZHNwb3J0czJjbA=="
             },
             {
                 "nombre": "DSports 2",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZHNwb3J0czI="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZHNwb3J0czI="
             }
         ]
     },
@@ -263,7 +263,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "Disney+",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5MTA="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5MTA="
             }
         ]
     },
@@ -275,12 +275,12 @@ const EVENTOS_DATA = [
             {
                 "nombre": "Disney+",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5MTE="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5MTE="
             },
             {
                 "nombre": "ESPN Deportes",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbmRlcG9ydGVz"
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbmRlcG9ydGVz"
             }
         ]
     },
@@ -292,7 +292,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "Disney+",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5MTI="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5MTI="
             }
         ]
     },
@@ -304,7 +304,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "Disney+",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5MTM="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5MTM="
             }
         ]
     },
@@ -316,7 +316,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "Disney+",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5MTQ="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5MTQ="
             }
         ]
     },
@@ -328,7 +328,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "Disney+",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5MTU="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5MTU="
             }
         ]
     },
@@ -340,7 +340,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "Disney+",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5MTY="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5MTY="
             }
         ]
     },
@@ -352,12 +352,12 @@ const EVENTOS_DATA = [
             {
                 "nombre": "Win+ FĂştbol",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9d2lucGx1cw=="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9d2lucGx1cw=="
             },
             {
                 "nombre": "FOX Sports AR",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9Zm94MWFy"
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9Zm94MWFy"
             }
         ]
     },
@@ -369,7 +369,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "NBA",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9bmJhMQ=="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9bmJhMQ=="
             }
         ]
     },
@@ -381,7 +381,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "NBA",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9bmJhMg=="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9bmJhMg=="
             }
         ]
     },
@@ -393,7 +393,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "NBA",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9bmJhMw=="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9bmJhMw=="
             }
         ]
     },
@@ -405,12 +405,12 @@ const EVENTOS_DATA = [
             {
                 "nombre": "ESPN 2 CL",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjJjbA=="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjJjbA=="
             },
             {
                 "nombre": "ESPN 2 AR",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjJhcg=="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjJhcg=="
             },
             {
                 "nombre": "ESPN 2",
@@ -420,7 +420,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "ESPN MX",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbm14"
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbm14"
             }
         ]
     },
@@ -432,7 +432,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "Win+ FĂştbol",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aaHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9d2lucGx1cw=="
+                "url": "/eventos/eventos.html?r=aaHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9d2lucGx1cw=="
             }
         ]
     },
@@ -444,7 +444,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "NBA",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9bmJhNA=="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9bmJhNA=="
             }
         ]
     },
@@ -456,7 +456,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "NBA",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9bmJhNQ=="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9bmJhNQ=="
             }
         ]
     },
@@ -468,7 +468,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "NBA",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9bmJhNg=="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9bmJhNg=="
             }
         ]
     },
@@ -480,7 +480,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "NBA",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9bmJhNw=="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9bmJhNw=="
             }
         ]
     },
@@ -492,7 +492,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "NBA",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9bmJhOA=="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9bmJhOA=="
             }
         ]
     },
@@ -504,7 +504,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "NBA",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9bmJhOQ=="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9bmJhOQ=="
             }
         ]
     },
@@ -516,7 +516,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "NBA",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9bmJhMTA="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9bmJhMTA="
             }
         ]
     },
@@ -528,7 +528,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "ESPN 2 CL",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjJjbA=="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjJjbA=="
             },
             {
                 "nombre": "ESPN 2 AR",
@@ -538,12 +538,12 @@ const EVENTOS_DATA = [
             {
                 "nombre": "ESPN 2",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjI="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjI="
             },
             {
                 "nombre": "ESPN MX",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbm14"
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbm14"
             }
         ]
     }
