@@ -63,7 +63,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "Win+ FĂştbol",
                 "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aaHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9d2lucGx1cw=="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9d2lucGx1cw=="
             }
         ]
     },
