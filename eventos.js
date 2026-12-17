@@ -1,9 +1,16 @@
 const EVENTOS_DATA = [
-
-    
-    
-            
-
+    {
+        "clase": "NBA",
+        "titulo": "NBA: Warriors vs Pacers",
+        "hora": "01:00",
+        "canales": [
+            {
+                "nombre": "NBA",
+                "calidad": "720p",
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9bmJhMQ=="
+            }
+        ]
+    },
     {
         "clase": "NBA",
         "titulo": "NBA: Suns vs Pistons",
@@ -30,6 +37,18 @@ const EVENTOS_DATA = [
     },
     {
         "clase": "NBA",
+        "titulo": "NBA: Clippers vs Hornets",
+        "hora": "01:00",
+        "canales": [
+            {
+                "nombre": "NBA",
+                "calidad": "720p",
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9bmJhMTE="
+            }
+        ]
+    },
+    {
+        "clase": "NBA",
         "titulo": "NBA: Wizards vs Celtics",
         "hora": "01:00",
         "canales": [
@@ -46,7 +65,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "ESPN 2",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjI="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjI="
             },
             {
                 "nombre": "ESPN MX",
@@ -164,7 +183,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "ESPN 2 AR",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjJhcg=="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjJhcg=="
             },
             {
                 "nombre": "ESPN 2",
