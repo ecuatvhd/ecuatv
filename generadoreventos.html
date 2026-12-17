@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generador de eventos</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    background: #10141d;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+h2 {
+    text-align: center;
+    color: #00df82;
+}
+
+textarea {
+    width: 100%;
+    height: 280px;
+    padding: 15px;
+    background: #080c13;
+    color: #00e68a;
+    border: 1px solid #303b4d;
+    border-radius: 10px;
+    resize: vertical;
+    font-size: 13px;
+    font-family: monospace;
+    outline: none;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin: 12px 0;
+    border: none;
+    border-radius: 8px;
+    background: #00df82;
+    color: #07130d;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #00bd70;
+}
+
+.resultado {
+    margin-top: 15px;
+}
+
+.info {
+    color: #aaa;
+    font-size: 14px;
+    text-align: center;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>⚽ GENERADOR DE EVENTOS</h2>
+
+<p class="info">
+Pega tus eventos y agrega automáticamente /eventos a todos los enlaces.
+</p>
+
+<textarea id="entrada" placeholder="Pega aquí tu EVENTOS_DATA completo..."></textarea>
+
+<button onclick="generar()">GENERAR EVENTOS</button>
+
+<div class="resultado">
+
+<textarea id="salida" placeholder="Aquí aparecerán todos tus eventos..." readonly></textarea>
+
+<button onclick="copiar()">COPIAR RESULTADO</button>
+
+</div>
+
+<p class="info" id="estado"></p>
+
+</div>
+
+<script>
+
+function generar() {
+
+    const entrada = document.getElementById("entrada").value;
+
+    if (!entrada.trim()) {
+        alert("Primero pega tus eventos.");
+        return;
+    }
+
+    try {
+
+        // Extraer solamente el contenido del array
+        const inicio = entrada.indexOf("[");
+        const fin = entrada.lastIndexOf("]");
+
+        if (inicio === -1 || fin === -1 || fin < inicio) {
+            throw new Error("No se encontró el array de eventos.");
+        }
+
+        const contenido = entrada.substring(inicio, fin + 1);
+
+        // Convertir el texto en datos JSON
+        const eventos = JSON.parse(contenido);
+
+        let cantidad = 0;
+
+        // Recorrer todos los eventos y todos sus canales
+        eventos.forEach(evento => {
+
+            if (Array.isArray(evento.canales)) {
+
+                evento.canales.forEach(canal => {
+
+                    if (typeof canal.url === "string") {
+
+                        // Agregar /eventos sin duplicarlo
+                        canal.url = canal.url.replace(
+                            /^\/(?:eventos\/)?eventos\.html\?/,
+                            "/eventos/eventos.html?"
+                        );
+
+                        cantidad++;
+
+                    }
+
+                });
+
+            }
+
+        });
+
+        // Crear resultado completo
+        const resultado =
+            "const EVENTOS_DATA = " +
+            JSON.stringify(eventos, null, 4) +
+            ";";
+
+        document.getElementById("salida").value = resultado;
+
+        document.getElementById("estado").textContent =
+            "✅ " + eventos.length +
+            " eventos procesados | " +
+            cantidad + " canales revisados.";
+
+    } catch (error) {
+
+        alert("Error al procesar los eventos: " + error.message);
+
+    }
+
+}
+
+function copiar() {
+
+    const salida = document.getElementById("salida");
+
+    if (!salida.value) {
+        alert("Primero genera los eventos.");
+        return;
+    }
+
+    salida.select();
+    salida.setSelectionRange(0, salida.value.length);
+
+    navigator.clipboard.writeText(salida.value)
+        .then(() => alert("¡Eventos copiados correctamente!"))
+        .catch(() => {
+            alert("No se pudo copiar automáticamente. Selecciona el resultado y copia manualmente.");
+        });
+
+}
+
+</script>
+
+</body>
+</html>
