@@ -8,7 +8,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "Disney+",
                 "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5Mg=="
+                "url": "/eventos/live.html?url=/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5Mg=="
             },
             {
                 "nombre": "ESPN CL",
@@ -33,7 +33,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "Universo",
                 "calidad": "720p",
-                "url": "go:lin"
+                "url": "https://ecuatvhd.github.io/eventos/live.html?url=https://99.envivos85x.beer/espn5/mono.m3u8?token=c1f536e7e2a788c13e91f5a50d5f87d9684b6fe6-94-1797647222-1797629222"
             }
         ]
     },
