@@ -1,6 +1,18 @@
 [
   {
     "title": "Canal de prueba",
-    "file": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
+    "file": "https://99.envivos85x.beer/disney1/mono.m3u8?token=e9c79159ca4c5457534d77a2960dd30e881bb63b-b1-1797635756-1797617756"
+  },
+{
+    "title": "Canal de prueba",
+    "file": "https://99.envivos85x.beer/disney1/mono.m3u8?token=e9c79159ca4c5457534d77a2960dd30e881bb63b-b1-1797635756-1797617756"
+  },
+{
+    "title": "Canal de prueba",
+    "file": "https://99.envivos85x.beer/disney1/mono.m3u8?token=e9c79159ca4c5457534d77a2960dd30e881bb63b-b1-1797635756-1797617756"
+  },
+{
+    "title": "Canal de prueba",
+    "file": "https://99.envivos85x.beer/disney1/mono.m3u8?token=e9c79159ca4c5457534d77a2960dd30e881bb63b-b1-1797635756-1797617756"
   }
 ]
