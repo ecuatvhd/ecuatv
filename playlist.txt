@@ -1,0 +1,6 @@
+[
+  {
+    "title": "Canal de prueba",
+    "file": "URL_HLS_AUTORIZADA"
+  }
+]
