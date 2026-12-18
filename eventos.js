@@ -83,6 +83,11 @@ const EVENTOS_DATA = [
                 "nombre": "Telemundo Deportes Ahora",
                 "calidad": "720p",
                 "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9dGVsZW11bmRvX2RlcG9ydGVz"
+            },
+            {
+                "nombre": "Telemundo Deportes Ahora (APP)",
+                "calidad": "720p",
+                "url": "go:lin"
             }
         ]
     },
@@ -117,6 +122,11 @@ const EVENTOS_DATA = [
                 "nombre": "NBA",
                 "calidad": "720p",
                 "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9bmJhMQ=="
+            },
+            {
+                "nombre": "NBA (en vivo en APP)",
+                "calidad": "720p",
+                "url": "go:lin"
             }
         ]
     },
