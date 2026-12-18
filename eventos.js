@@ -33,7 +33,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "Universo",
                 "calidad": "720p",
-                "url": "https://ecuatvhd.github.io/eventos/live.html?url=https://99.envivos85x.beer/espn5/mono.m3u8?token=c1f536e7e2a788c13e91f5a50d5f87d9684b6fe6-94-1797647222-1797629222"
+                "url": "go:lin2/eventos/live.html?url=https://99.envivos85x.beer/espn5/mono.m3u8?token=c1f536e7e2a788c13e91f5a50d5f87d9684b6fe6-94-1797647222-1797629222"
             }
         ]
     },
