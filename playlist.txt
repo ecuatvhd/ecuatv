@@ -1,7 +1,0 @@
-[
-  {
-    "title": "Canal de prueba",
-    "file": "https://khala.futvivosk.com/disney2/mono.m3u8?token=f1ee4eea49543c695d979ef539c0ee067621359d-e4-1797637203-1797619203"
-  },
-
-]
