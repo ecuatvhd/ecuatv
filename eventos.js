@@ -45,7 +45,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "Disney+",
                 "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5Mw=="
+                "url": "/eventos/live.html?url=/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5Mw=="
             },
             {
                 "nombre": "Fox ONE",
