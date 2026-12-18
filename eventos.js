@@ -8,6 +8,8 @@ const EVENTOS_DATA = [
                 "nombre": "Disney+",
                 "calidad": "720p",
                 "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5MQ=="
+                "url": "go:lin"
+       
             }
         ]
     },
