@@ -1,18 +1,5 @@
 const EVENTOS_DATA = [
-    {
-        "clase": "TUR",
-        "titulo": "Super Lig: KasÄąmpaĹa vs FenerbahĂ§e",
-        "hora": "18:00",
-        "canales": [
-            {
-                "nombre": "Disney+",
-                "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5MQ=="
-                "url": "go:lin"
-       
-            }
-        ]
-    },
+    
     {
         "clase": "IT",
         "titulo": "Serie A: Frosinone vs Lazio",
@@ -42,6 +29,11 @@ const EVENTOS_DATA = [
                 "nombre": "Universo",
                 "calidad": "720p",
                 "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9dW5pdmVyc28="
+            },
+            {
+                "nombre": "Universo",
+                "calidad": "720p",
+                "url": "go:lin"
             }
         ]
     },
