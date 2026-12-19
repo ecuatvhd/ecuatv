@@ -24,9 +24,9 @@ const EVENTOS_DATA = [
                 "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjM="
             },
             {
-                "nombre": "Telemundo",
+                "nombre": "Disney movil",
                 "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9dGVsZW11bmRv"
+                "url": "/eventos/eventos2.html?stream=https://99.envivos85x.beer/disney18/mono.m3u8?token=4337c3ca57228681096f685e2362ee2a2c5a9c31-bc-1797727306-1797709306"
             }
         ]
     },
@@ -56,9 +56,9 @@ const EVENTOS_DATA = [
                 "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjFjbA=="
             },
             {
-                "nombre": "ESPN",
+                "nombre": "ESPN movil",
                 "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbg=="
+                "url": "/eventos/eventos2.html?stream=https://99.envivos85x.beer/espn/mono.m3u8?token=c61451b5d5583268e362d9dc72990b20f194d351-f4-1797727401-1797709401=="
             },
             {
                 "nombre": "ESPN Deportes",
@@ -97,7 +97,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "Win+ FĂştbol ver en Web&App",
                 "calidad": "720p",
-                "url": "/eventos/eventos2.html?stream=https://99.envivos85x.beer/winplus/mono.m3u8?token=749f233284cc019111f2be539d98e401991030a1-89-1797722464-1797704464"
+                "url": "/eventos/eventos2.html?stream=https://99.envivos85x.beer/winplus/mono.m3u8?token=ce9efefc0f2e78e2d00116750ebf93050f522be2-c6-1797727550-1797709550"
             }
         ]
     },
