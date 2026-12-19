@@ -13,7 +13,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "NBA (en vivo en APP)",
                 "calidad": "720p",
-                "url": "go:lin"
+                "url": "https://99.envivos85x.beer/nba1/mono.m3u8?token=cac8bf7b80f3120804b5803bc1087ceba3d6bbaf-fe-1797659096-1797641096"
             }
         ]
     },
