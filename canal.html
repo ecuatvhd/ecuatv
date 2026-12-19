@@ -1,14 +1,38 @@
-<!-- CDNPEER P2P: una página para todos los canales (?stream=nombre) -->
+<<!-- CDNPEER P2P: una página para todos los canales (?stream=nombre) -->
 <div id="player" style="width:100%;aspect-ratio:16/9"></div>
+<p id="estado" style="font-family:sans-serif;color:#555;"></p>
+
 <script src="https://cdn.jsdelivr.net/npm/@clappr/player@0.8.0/dist/clappr.min.js"></script>
 <script src="https://cdn.jsdelivr.net/gh/cdnpeer/sdk@2/cdnpeer.min.js"></script>
 <script>
-// el canal sale de la dirección de la página: canal.html?stream=evento1
-const canal = (new URLSearchParams(location.search).get("stream") || "canal1").replace(/[^A-Za-z0-9_-]/g, "");
-cdnpeer.clappr(Clappr, {
-  id: "ytaqg8sd",                                        // tu identificador (no lo cambies)
-  src: `https://99.envivos85x.beer/mls1/mono.m3u8?token=6b0020be40d0075fa5db059c0019a55d7d241727-2e-1797667598-1797649598`,   // ✏️ Cómo son las direcciones de tus canales
-  canal: canal,
-  parentId: "#player"
-});
+(async function () {
+  const params = new URLSearchParams(location.search);
+  const canal = (params.get("stream") || "canal1").replace(/[^A-Za-z0-9_-]/g, "");
+  const estado = document.getElementById("estado");
+
+  try {
+    const res = await fetch("./canales.json", { cache: "no-store" });
+    if (!res.ok) throw new Error("No se pudo cargar canales.json");
+
+    const canales = await res.json();
+    const datos = canales[canal];
+
+    if (!datos || !datos.src) {
+      estado.textContent = `Canal no encontrado: ${canal}`;
+      return;
+    }
+
+    if (datos.titulo) document.title = datos.titulo;
+
+    cdnpeer.clappr(Clappr, {
+      id: datos.id || "ytaqg8sd",
+      src: datos.src,
+      canal: canal,
+      parentId: "#player"
+    });
+  } catch (err) {
+    estado.textContent = "Error al cargar la lista de canales.";
+    console.error(err);
+  }
+})();
 </script>
