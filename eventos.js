@@ -37,7 +37,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "Universo",
                 "calidad": "720p",
-                "url": "/canal.html?stream=canal1"
+                "url": "/ecuatv/canal.html?stream=canal1"
             }
         ]
     },
