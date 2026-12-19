@@ -1,39 +1,79 @@
-<<!-- CDNPEER P2P: una página para todos los canales (?stream=nombre) -->
-<div id="player" style="width:100%;height:480px;background:#000;"></div>
-<p id="estado" style="font-family:sans-serif;color:#555;"></p>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Canal</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+    }
+    #player {
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+    }
+    #estado {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-family: system-ui, sans-serif;
+      background: #000;
+      padding: 16px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <!-- CDNPEER P2P: una página para todos los canales (?stream=nombre) -->
+  <div id="player"></div>
+  <div id="estado"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@clappr/player@0.8.0/dist/clappr.min.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/cdnpeer/sdk@2/cdnpeer.min.js"></script>
-<script>
-(async function () {
-  const params = new URLSearchParams(location.search);
-  const canal = (params.get("stream") || "canal1").replace(/[^A-Za-z0-9_-]/g, "");
-  const estado = document.getElementById("estado");
+  <script src="https://cdn.jsdelivr.net/npm/@clappr/player@0.8.0/dist/clappr.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/cdnpeer/sdk@2/cdnpeer.min.js"></script>
+  <script>
+  (async function () {
+    const params = new URLSearchParams(location.search);
+    const canal = (params.get("stream") || "canal1").replace(/[^A-Za-z0-9_-]/g, "");
+    const estado = document.getElementById("estado");
 
-  try {
-    const res = await fetch("./canales.json", { cache: "no-store" });
-    if (!res.ok) throw new Error("No se pudo cargar canales.json");
-
-    const canales = await res.json();
-    const datos = canales[canal];
-
-    if (!datos || !datos.src) {
-      estado.textContent = `Canal no encontrado: ${canal}`;
-      return;
+    function mostrarError(msg) {
+      estado.textContent = msg;
+      estado.style.display = "flex";
     }
 
-    if (datos.titulo) document.title = datos.titulo;
+    try {
+      const res = await fetch("./canales.json", { cache: "no-store" });
+      if (!res.ok) throw new Error("No se pudo cargar canales.json");
 
-    cdnpeer.clappr(Clappr, {
-      id: datos.id || "ytaqg8sd",
-      src: datos.src,
-      canal: canal,
-      parentId: "#player"
-    });
-  } catch (err) {
-    estado.textContent = "Error al cargar la lista de canales.";
-    console.error(err);
-  }
-})();
-</script>
+      const canales = await res.json();
+      const datos = canales[canal];
+      const src = (datos && datos.src) || `https://TU-SERVIDOR/${canal}/mono.m3u8`;
+
+      if (datos && datos.titulo) document.title = datos.titulo;
+
+      cdnpeer.clappr(Clappr, {
+        id: (datos && datos.id) || "ytaqg8sd",
+        src: src,
+        canal: canal,
+        parentId: "#player",
+        width: "100%",
+        height: "100%"
+      });
+    } catch (err) {
+      mostrarError("No se pudo cargar la configuración del canal.");
+      console.error(err);
+    }
+  })();
+  </script>
+</body>
+</html>
 
