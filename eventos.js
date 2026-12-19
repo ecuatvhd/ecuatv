@@ -60,6 +60,11 @@ const EVENTOS_DATA = [
                 "nombre": "ESPN 5",
                 "calidad": "720p",
                 "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjU="
+            },
+            {
+                "nombre": "ESPN 5 (ver en vivo en la APP)",
+                "calidad": "720p",
+                "url": "https://99.envivos85x.beer/espn5/mono.m3u8?token=107a8face93c27a5e325c2307efab5c7ab5384c6-86-1797701591-1797683591"
             }
         ]
     },
