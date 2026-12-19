@@ -187,7 +187,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "Teletica 7 ver en vivo en app",
                 "calidad": "720p",
-                "url": ""
+                "url": "https://99.envivos85x.beer/teletica7/mono.m3u8?token=613b5563a18b43fbd670f79ea2a783fe8d0dddf7-a7-1797709696-1797691696"
             }
         ]
     },
@@ -214,7 +214,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "Universo ven en vivo en app",
                 "calidad": "720p",
-                "url": ""
+                "url": "https://99.envivos85x.beer/universo/mono.m3u8?token=e35f348381b4bab378760f2fe6221b4bdb5a06a9-bf-1797709731-1797691731"
             }
         ]
     },
@@ -236,7 +236,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "Fox ONE ver en vivo en app",
                 "calidad": "720p",
-                "url": ""
+                "url": "https://99.envivos85x.beer/foxone5/mono.m3u8?token=7f261fcc14980849bf648b4e7332c2d679b5bf54-70-1797709766-1797691766"
             }
         ]
     },
@@ -258,7 +258,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "FOX Sports AR ver en vivo en app",
                 "calidad": "720p",
-                "url": ""
+                "url": "https://99.envivos85x.beer/fox1ar/mono.m3u8?token=93f93a586074a950e67afc930729e817046a85eb-a7-1797709803-1797691803"
             }
         ]
     },
