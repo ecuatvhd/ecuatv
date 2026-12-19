@@ -135,6 +135,43 @@
       console.error(err);
     }
   })();
+
+async function bloquearHorizontal() {
+  try {
+    if (screen.orientation && screen.orientation.lock) {
+      await screen.orientation.lock("landscape");
+    }
+  } catch (_) {
+    // En iOS Safari o si el navegador lo rechaza, no rompe el reproductor
+  }
+}
+
+function desbloquearOrientacion() {
+  try {
+    if (screen.orientation && screen.orientation.unlock) {
+      screen.orientation.unlock();
+    }
+  } catch (_) {}
+}
+
+function manejarCambioFullscreen() {
+  const enFullscreen = Boolean(
+    document.fullscreenElement ||
+    document.webkitFullscreenElement ||
+    document.querySelector("#player video")?.webkitDisplayingFullscreen
+  );
+
+  if (enFullscreen) {
+    bloquearHorizontal();
+  } else {
+    desbloquearOrientacion();
+  }
+}
+
+document.addEventListener("fullscreenchange", manejarCambioFullscreen);
+document.addEventListener("webkitfullscreenchange", manejarCambioFullscreen);
+
+    
   </script>
 </body>
 </html>
