@@ -1,16 +1,6 @@
 const EVENTOS_DATA = [
     
     
-    {
-        "clase": "ALE",
-        "titulo": "Bundesliga: Elversberg vs Hamburger SV",
-        "hora": "15:30",
-        "canales": [
-            {
-                "nombre": "Disney+",
-                "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5Nw=="
-            },
             {
                 "nombre": "Fox ONE",
                 "calidad": "720p",
