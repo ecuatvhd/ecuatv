@@ -37,7 +37,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "Universo",
                 "calidad": "720p",
-                "url": "/eventos/eventos.html?r"
+                "url": "/canal.html?stream=canal1?r=aHR0cHM6Ly85OS5lbnZpdm9zODV4LmJlZXIvdW5pdmVyc28vbW9uby5tM3U4P3Rva2VuPTI1ZmMzYTY3OGVhYzExYzQyMjU2ZDNiZDYxMjFlNTc4ODI4NTc3ZTktYzUtMTc5NzcwMDcyNS0xNzk3NjgyNzI1"
             }
         ]
     },
