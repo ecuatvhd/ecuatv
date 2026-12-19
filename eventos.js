@@ -33,6 +33,11 @@ const EVENTOS_DATA = [
                 "nombre": "Universo",
                 "calidad": "720p",
                 "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9dW5pdmVyc28="
+            },
+            {
+                "nombre": "Universo",
+                "calidad": "720p",
+                "url": "/eventos/eventos.html?r"
             }
         ]
     },
