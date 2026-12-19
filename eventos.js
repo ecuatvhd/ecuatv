@@ -1,13 +1,7 @@
 const EVENTOS_DATA = [
     
     
-            {
-                "nombre": "Fox ONE",
-                "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9Zm94b25lNA=="
-            }
-        ]
-    },
+            
     {
         "clase": "ENG",
         "titulo": "Premier League: Manchester City vs Hull City",
@@ -46,7 +40,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "Teletica 7 ver en vivo en app",
                 "calidad": "720p",
-                "url": "https://99.envivos85x.beer/teletica7/mono.m3u8?token=613b5563a18b43fbd670f79ea2a783fe8d0dddf7-a7-1797709696-1797691696"
+                "url": "eventos/eventos2.html?stream=https://99.envivos85x.beer/espnar/mono.m3u8?token=da8964081620f13e8392101df221a7eda01aaea3-6d-1797716898-1797698898"
             }
         ]
     },
