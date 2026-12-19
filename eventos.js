@@ -458,7 +458,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "Win+ FĂştbol ver en Web&App",
                 "calidad": "720p",
-                "url": "/eventos/eventos2.html?stream=h/https://99.envivos85x.beer/winplus/mono.m3u8?token=749f233284cc019111f2be539d98e401991030a1-89-1797722464-1797704464"
+                "url": "/eventos/eventos2.html?stream=https://99.envivos85x.beer/winplus/mono.m3u8?token=749f233284cc019111f2be539d98e401991030a1-89-1797722464-1797704464"
             }
         ]
     },
