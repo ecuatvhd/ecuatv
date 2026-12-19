@@ -40,7 +40,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "Teletica 7 ver en vivo en app",
                 "calidad": "720p",
-                "url": "eventos/eventos2.html?stream=https://99.envivos85x.beer/espnar/mono.m3u8?token=da8964081620f13e8392101df221a7eda01aaea3-6d-1797716898-1797698898"
+                "url": "/eventos/eventos2.html?stream=https://99.envivos85x.beer/espnar/mono.m3u8?token=da8964081620f13e8392101df221a7eda01aaea3-6d-1797716898-1797698898"
             }
         ]
     },
@@ -456,9 +456,9 @@ const EVENTOS_DATA = [
                 "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9YmVpbmVz"
             },
             {
-                "nombre": "Win+ FĂştbol",
+                "nombre": "Win+ FĂştbol ver en Web&App",
                 "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9d2lucGx1cw=="
+                "url": "/eventos/eventos2.html?stream=h/https://99.envivos85x.beer/winplus/mono.m3u8?token=749f233284cc019111f2be539d98e401991030a1-89-1797722464-1797704464"
             }
         ]
     },
