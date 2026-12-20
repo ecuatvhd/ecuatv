@@ -30,9 +30,9 @@ const EVENTOS_DATconst EVENTOS_DATA = [
                 "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9dW5pdmVyc28="
             },
             {
-                "nombre": "Universo",
+                "nombre": "Universo op2 (clarp)",
                 "calidad": "720p",
-                "url": "/eventos/canal.html?canal1"
+                "url": "/ecuatv/canal.html?canal1"
             }
         ]
     },
