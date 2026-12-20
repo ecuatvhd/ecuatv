@@ -202,6 +202,11 @@ const EVENTOS_DATA = [
                 "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5Ng=="
             },
             {
+                "nombre": "HBO Max (clarp)",
+                "calidad": "720p",
+                "url": "/ecuatv/xanal.html?canal1"
+            },
+            {
                 "nombre": "HBO Max",
                 "calidad": "720p",
                 "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9bWF4MQ=="
@@ -312,9 +317,9 @@ const EVENTOS_DATA = [
                 "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjJhcg=="
             },
             {
-                "nombre": "ESPN 2",
+                "nombre": "ESPN 2 (clarp)",
                 "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjI="
+                "url": "/ecuatv/canal.html?eventos1"
             },
             {
                 "nombre": "ESPN Deportes",
