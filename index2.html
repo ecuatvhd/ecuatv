@@ -205,8 +205,9 @@
   <script>
     const EVENTOS_JS_URL = "https://ecuatvhd.github.io/ecuatv/eventos.js";
     const PLAYER_ORIGIN = "https://ecuatvhd.github.io";
-    const ORIGEN_ZONA_HORARIA = "Europe/Madrid"; // 20:45 Madrid -> 14:45 Ecuador
+    const ORIGEN_ZONA_HORARIA = "Europe/Madrid";
 
+    // Duración en minutos desde la hora de inicio antes de considerar FINAL y ocultar
     const DURACIONES_MIN = {
       futbol: 135,
       nba: 165,
@@ -246,7 +247,23 @@
       return "default";
     }
 
-    function crearInstanteDesdeOrigen(horaStr, timeZone = ORIGEN_ZONA_HORARIA) {
+    // Obtiene el offset en minutos de `timeZone` respecto a UTC para una fecha dada
+    function getOffsetMinutes(dateObj, timeZone) {
+      const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone,
+        timeZoneName: "shortOffset"
+      }).formatToParts(dateObj);
+      const tzPart = parts.find((p) => p.type === "timeZoneName")?.value || "GMT";
+      const m = tzPart.match(/GMT([+-])(\d{1,2})(?::(\d{2}))?/i);
+      if (!m) return 0;
+      const sign = m[1] === "-" ? -1 : 1;
+      const h = Number(m[2] || 0);
+      const min = Number(m[3] || 0);
+      return sign * (h * 60 + min);
+    }
+
+    // Convierte "HH:MM" (en ORIGEN_ZONA_HORARIA) a un Date real en el día actual de esa zona
+    function crearInstanteDesdeOrigen(horaStr, ahora = new Date(), timeZone = ORIGEN_ZONA_HORARIA) {
       const m = String(horaStr || "").trim().match(/^(\d{1,2}):(\d{2})(?:\s*(AM|PM))?$/i);
       if (!m) return null;
 
@@ -257,18 +274,22 @@
       if (ampm === "AM" && h === 12) h = 0;
       if (h > 23 || min > 59) return null;
 
-      const ahora = new Date();
       const partes = new Intl.DateTimeFormat("en-CA", {
         timeZone, year: "numeric", month: "2-digit", day: "2-digit"
       }).formatToParts(ahora);
 
-      const get = (type) => Number(partes.find((p) => p.type === type)?.value);
-      const utcGuess = new Date(Date.UTC(get("year"), get("month") - 1, get("day"), h, min, 0));
-      const tzStr = utcGuess.toLocaleString("en-US", { timeZone });
-      const utcStr = utcGuess.toLocaleString("en-US", { timeZone: "UTC" });
-      const offsetMs = new Date(tzStr).getTime() - new Date(utcStr).getTime();
+      const y = Number(partes.find((p) => p.type === "year")?.value);
+      const mo = Number(partes.find((p) => p.type === "month")?.value);
+      const d = Number(partes.find((p) => p.type === "day")?.value);
 
-      return new Date(utcGuess.getTime() - offsetMs);
+      // Primera aproximación UTC y refinamiento por offset real de la zona
+      const utcCandidate = new Date(Date.UTC(y, mo - 1, d, h, min, 0));
+      const offsetMin = getOffsetMinutes(utcCandidate, timeZone);
+      const inicio = new Date(utcCandidate.getTime() - offsetMin * 60 * 1000);
+      const offsetRefinado = getOffsetMinutes(inicio, timeZone);
+      return offsetRefinado === offsetMin
+        ? inicio
+        : new Date(utcCandidate.getTime() - offsetRefinado * 60 * 1000);
     }
 
     function obtenerFranjaLocal(dateObj) {
@@ -282,33 +303,32 @@
     function evaluarEvento(ev, ahora = new Date()) {
       const raw = String(ev.horaOriginal || "").trim();
       if (/final|ft|terminado/i.test(raw)) {
-        return { estado: "finished", etiqueta: "FINAL", horaLocal: "" };
+        return { estado: "finished", etiqueta: "FINAL" };
       }
       if (/vivo|live/i.test(raw) && !/\d{1,2}:\d{2}/.test(raw)) {
-        return { estado: "live", etiqueta: "LIVE", horaLocal: "" };
+        return { estado: "live", etiqueta: "LIVE" };
       }
 
-      const inicio = crearInstanteDesdeOrigen(raw);
+      const inicio = crearInstanteDesdeOrigen(raw, ahora);
       if (!inicio) {
-        return { estado: "upcoming", etiqueta: raw || "--:--", horaLocal: "" };
+        return { estado: "upcoming", etiqueta: raw || "--:--" };
       }
 
-      const durMin = DURACIONES_MIN[detecteDeporteSafe(ev)] ?? DURACIONES_MIN.default;
+      const deporte = detectarDeporte(`${ev.liga} ${ev.titulo}`);
+      const durMin = DURACIONES_MIN[deporte] ?? DURACIONES_MIN.default;
       const fin = new Date(inicio.getTime() + durMin * 60 * 1000);
+
       const horaLocal = inicio.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false });
       const franja = obtenerFranjaLocal(inicio);
+      const nowMs = ahora.getTime();
 
-      if (ahora < inicio) {
-        return { estado: "upcoming", etiqueta: `${horaLocal} · ${franja}`, horaLocal };
+      if (nowMs < inicio.getTime()) {
+        return { estado: "upcoming", etiqueta: `${horaLocal} · ${franja}` };
       }
-      if (ahora >= inicio && ahora <= fin) {
-        return { estado: "live", etiqueta: "LIVE", horaLocal };
+      if (nowMs >= inicio.getTime() && nowMs <= fin.getTime()) {
+        return { estado: "live", etiqueta: "LIVE" };
       }
-      return { estado: "finished", etiqueta: "FINAL", horaLocal };
-    }
-
-    function detecteDeporteSafe(ev) {
-      return detectarDeporte(`${ev.liga} ${ev.titulo}`);
+      return { estado: "finished", etiqueta: "FINAL" };
     }
 
     async function leerEventosJsSinModificar() {
