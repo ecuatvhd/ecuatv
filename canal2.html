@@ -137,7 +137,7 @@
 <body>
 
     <header>
-        <a href="https://ecuatv.vercel.app/" class="logo" aria-label="Inicio Agenda Deportiva">
+        <a href="https://ecuatvhd.github.io/eventos/agenda.html" class="logo" aria-label="Inicio Agenda Deportiva">
             ECUA<span>TVHD</span>🇪🇨
         </a>
     </header>
@@ -156,7 +156,7 @@
                 (AdBlock) para una mejor experiencia.
             </p>
 
-            <a href="https://ecuatv.vercel.app/" class="btn-back">← Volver a la Agenda</a>
+            <a href="https://ecuatvhd.github.io/eventos/agenda.html" class="btn-back">← Volver a la Agenda</a>
         </div>
 
     </main>
@@ -170,8 +170,8 @@
 document.addEventListener('DOMContentLoaded', function () {
     const params = new URLSearchParams(window.location.search);
     const container = document.getElementById('player-container');
-    const agendaUrl = 'https://ecuatv.vercel.app/';
-    const baseCanalUrl = 'https://ecuatvhd.github.io/canal.html';
+    const agendaUrl = 'https://ecuatvhd.github.io/eventos/agenda.html';
+    const baseCanalUrl = 'https://ecuatvhd.github.io/ecuatv/canal.html';
 
     let rawStream = (params.get('stream') || '').trim();
 
