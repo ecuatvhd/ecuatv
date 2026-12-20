@@ -68,24 +68,48 @@
       align-items: end;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .hero h1 { font-size: 1.3rem; font-weight: 800; margin-bottom: 4px; }
     .hero p { color: var(--muted); font-size: 0.88rem; text-transform: capitalize; }
 
-    .search-box { width: 100%; max-width: 300px; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .search-box { flex: 1 1 220px; max-width: 320px; }
     .search-box input {
       width: 100%;
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 10px 12px;
+      padding: 9px 12px;
       border-radius: 10px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       outline: none;
     }
     .search-box input:focus { border-color: var(--accent); }
+
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--accent);
+      color: #111;
+      border-color: var(--accent);
+    }
 
     .grid {
       display: grid;
@@ -102,17 +126,15 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
-      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
     }
-
-    .card:hover { background: var(--surface-hover); border-color: #33415a; transform: translateY(-2px); }
 
     .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .league { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--muted); }
 
     .badge { font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; font-variant-numeric: tabular-nums; }
     .badge.live { background: rgba(239, 68, 68, 0.18); color: #ff6b6b; border: 1px solid rgba(239, 68, 68, 0.4); }
-    .badge.time { background: rgba(249, 115, 22, 0.14); color: #fdba74; border: 1px solid rgba(249, 115, 22, 0.35); }
+    .badge.upcoming { background: rgba(249, 115, 22, 0.14); color: #fdba74; border: 1px solid rgba(249, 115, 22, 0.35); }
+    .badge.finished { background: rgba(148, 163, 184, 0.14); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.3); }
 
     .match { font-size: 1.03rem; font-weight: 700; line-height: 1.35; }
     .meta { margin-top: 4px; font-size: 0.8rem; color: var(--muted); }
@@ -132,11 +154,9 @@
       color: #111;
       font-weight: 800;
       font-size: 0.78rem;
-      letter-spacing: 0.3px;
       text-transform: uppercase;
       padding: 9px 10px;
       border-radius: 9px;
-      transition: background 0.15s ease;
     }
     .btn:hover { background: var(--accent-hover); }
 
@@ -165,9 +185,16 @@
         <h1>Eventos del día</h1>
         <p id="today-date"></p>
       </div>
+    </section>
+
+    <section class="controls">
       <div class="search-box">
         <input id="search" type="search" placeholder="Buscar equipo, liga o canal..." autocomplete="off" />
       </div>
+      <button class="chip active" data-filter="active">Activos</button>
+      <button class="chip" data-filter="live">LIVE</button>
+      <button class="chip" data-filter="upcoming">Próximos</button>
+      <button class="chip" data-filter="finished">Finalizados</button>
     </section>
 
     <section class="grid" id="agenda-grid">
@@ -177,22 +204,24 @@
 
   <script>
     const EVENTOS_JS_URL = "https://ecuatvhd.github.io/ecuatv/eventos.js";
-    const PLAYER_ORIGIN = "https://ecuatvhd.github.io"; // déjalo "" si este HTML está en ecuatvhd.github.io
+    const PLAYER_ORIGIN = "https://ecuatvhd.github.io";
+    const ORIGEN_ZONA_HORARIA = "Europe/Madrid"; // 20:45 Madrid -> 14:45 Ecuador
+
+    const DURACIONES_MIN = {
+      futbol: 135,
+      nba: 165,
+      boxeo: 180,
+      tenis: 210,
+      default: 150
+    };
 
     const grid = document.getElementById("agenda-grid");
     const searchInput = document.getElementById("search");
     const clockEl = document.getElementById("clock");
     const dateEl = document.getElementById("today-date");
 
-    let eventos = [];
-
-    function actualizarReloj() {
-      const ahora = new Date();
-      clockEl.textContent = ahora.toLocaleTimeString("es-EC", { hour12: false });
-      dateEl.textContent = ahora.toLocaleDateString("es-EC", {
-        weekday: "long", day: "numeric", month: "long", year: "numeric"
-      });
-    }
+    let eventosBase = [];
+    let filtroEstado = "active";
 
     function escapeHTML(str) {
       return String(str ?? "").replace(/[&<>"']/g, (c) => ({
@@ -208,59 +237,125 @@
       return `${base}${path}`;
     }
 
+    function detectarDeporte(texto) {
+      const t = String(texto || "").toLowerCase();
+      if (/nba|basket|baloncesto|euroleague/.test(t)) return "nba";
+      if (/boxeo|ufc|mma|pelea|fight/.test(t)) return "boxeo";
+      if (/tenis|atp|wta|grand slam/.test(t)) return "tenis";
+      if (/futbol|fútbol|serie a|liga|premier|champions|libertadores|\bit\b|\bes\b|\bec\b/.test(t)) return "futbol";
+      return "default";
+    }
+
+    function crearInstanteDesdeOrigen(horaStr, timeZone = ORIGEN_ZONA_HORARIA) {
+      const m = String(horaStr || "").trim().match(/^(\d{1,2}):(\d{2})(?:\s*(AM|PM))?$/i);
+      if (!m) return null;
+
+      let h = Number(m[1]);
+      const min = Number(m[2]);
+      const ampm = (m[3] || "").toUpperCase();
+      if (ampm === "PM" && h < 12) h += 12;
+      if (ampm === "AM" && h === 12) h = 0;
+      if (h > 23 || min > 59) return null;
+
+      const ahora = new Date();
+      const partes = new Intl.DateTimeFormat("en-CA", {
+        timeZone, year: "numeric", month: "2-digit", day: "2-digit"
+      }).formatToParts(ahora);
+
+      const get = (type) => Number(partes.find((p) => p.type === type)?.value);
+      const utcGuess = new Date(Date.UTC(get("year"), get("month") - 1, get("day"), h, min, 0));
+      const tzStr = utcGuess.toLocaleString("en-US", { timeZone });
+      const utcStr = utcGuess.toLocaleString("en-US", { timeZone: "UTC" });
+      const offsetMs = new Date(tzStr).getTime() - new Date(utcStr).getTime();
+
+      return new Date(utcGuess.getTime() - offsetMs);
+    }
+
+    function obtenerFranjaLocal(dateObj) {
+      const h = dateObj.getHours();
+      if (h >= 0 && h < 6) return "Madrugada";
+      if (h >= 6 && h < 12) return "Mañana";
+      if (h >= 12 && h < 19) return "Tarde";
+      return "Noche";
+    }
+
+    function evaluarEvento(ev, ahora = new Date()) {
+      const raw = String(ev.horaOriginal || "").trim();
+      if (/final|ft|terminado/i.test(raw)) {
+        return { estado: "finished", etiqueta: "FINAL", horaLocal: "" };
+      }
+      if (/vivo|live/i.test(raw) && !/\d{1,2}:\d{2}/.test(raw)) {
+        return { estado: "live", etiqueta: "LIVE", horaLocal: "" };
+      }
+
+      const inicio = crearInstanteDesdeOrigen(raw);
+      if (!inicio) {
+        return { estado: "upcoming", etiqueta: raw || "--:--", horaLocal: "" };
+      }
+
+      const durMin = DURACIONES_MIN[detecteDeporteSafe(ev)] ?? DURACIONES_MIN.default;
+      const fin = new Date(inicio.getTime() + durMin * 60 * 1000);
+      const horaLocal = inicio.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false });
+      const franja = obtenerFranjaLocal(inicio);
+
+      if (ahora < inicio) {
+        return { estado: "upcoming", etiqueta: `${horaLocal} · ${franja}`, horaLocal };
+      }
+      if (ahora >= inicio && ahora <= fin) {
+        return { estado: "live", etiqueta: "LIVE", horaLocal };
+      }
+      return { estado: "finished", etiqueta: "FINAL", horaLocal };
+    }
+
+    function detecteDeporteSafe(ev) {
+      return detectarDeporte(`${ev.liga} ${ev.titulo}`);
+    }
+
     async function leerEventosJsSinModificar() {
       const url = `${EVENTOS_JS_URL}?v=${Date.now()}`;
-
-      // 1) Intento principal: leer el JS como texto y extraer EVENTOS_DATA sin tocar el archivo
-      try {
-        const res = await fetch(url, { cache: "no-store" });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const code = await res.text();
-
-        // Normaliza "Const " por si algún día hubiera un typo, sin alterar la estructura
-        const limpio = code.replace(/^\s*Const\s+/m, "const ");
-        const fn = new Function(`${limpio}\nreturn typeof EVENTOS_DATA !== "undefined" ? EVENTOS_DATA : (window.EVENTOS_DATA || []);`);
-        const data = fn();
-        if (Array.isArray(data)) return data;
-      } catch (_) {}
-
-      // 2) Respaldo: cargar como <script> clásico
-      await new Promise((resolve, reject) => {
-        const s = document.createElement("script");
-        s.src = url;
-        s.onload = resolve;
-        s.onerror = reject;
-        document.body.appendChild(s);
-      });
-
-      return Array.isArray(window.EVENTOS_DATA) ? window.EVENTOS_DATA : [];
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const code = await res.text();
+      const limpio = code.replace(/^\s*Const\s+/m, "const ");
+      const fn = new Function(`${limpio}\nreturn typeof EVENTOS_DATA !== "undefined" ? EVENTOS_DATA : (window.EVENTOS_DATA || []);`);
+      const data = fn();
+      if (!Array.isArray(data)) throw new Error("EVENTOS_DATA no es un arreglo");
+      return data;
     }
 
     function normalizar(rawList) {
-      return (rawList || []).map((ev) => {
-        const horaRaw = String(ev.hora || "");
-        const enVivo = /vivo|live/i.test(horaRaw) || Boolean(ev.enVivo);
-        const canales = Array.isArray(ev.canales)
+      return rawList.map((ev) => ({
+        liga: ev.clase || ev.liga || "EVENTO",
+        titulo: ev.titulo || "Sin título",
+        horaOriginal: ev.hora || "",
+        canales: Array.isArray(ev.canales)
           ? ev.canales.map((c) => ({
               nombre: c.nombre || "Canal",
               calidad: c.calidad || "",
               url: resolverUrl(c.url)
             }))
-          : [];
-
-        return {
-          liga: ev.clase || ev.liga || "EVENTO",
-          titulo: ev.titulo || "Sin título",
-          hora: enVivo ? "EN VIVO" : (horaRaw || "--:--"),
-          enVivo,
-          canales
-        };
-      });
+          : []
+      }));
     }
 
-    function render(lista) {
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      const ahora = new Date();
+
+      const lista = eventosBase
+        .map((ev) => ({ ...ev, ...evaluarEvento(ev, ahora) }))
+        .filter((ev) => {
+          if (filtroEstado === "active" && ev.estado === "finished") return false;
+          if (filtroEstado === "live" && ev.estado !== "live") return false;
+          if (filtroEstado === "upcoming" && ev.estado !== "upcoming") return false;
+          if (filtroEstado === "finished" && ev.estado !== "finished") return false;
+          if (!q) return true;
+          const canalesTxt = ev.canales.map((c) => c.nombre).join(" ");
+          return `${ev.liga} ${ev.titulo} ${canalesTxt}`.toLowerCase().includes(q);
+        });
+
       if (!lista.length) {
-        grid.innerHTML = '<div class="empty">No hay eventos para mostrar.</div>';
+        grid.innerHTML = '<div class="empty">No hay eventos para este filtro.</div>';
         return;
       }
 
@@ -280,7 +375,7 @@
             <div>
               <div class="card-top">
                 <span class="league">${escapeHTML(ev.liga)}</span>
-                <span class="badge ${ev.enVivo ? "live" : "time"}">${escapeHTML(ev.hora)}</span>
+                <span class="badge ${ev.estado}">${escapeHTML(ev.etiqueta)}</span>
               </div>
               <h2 class="match">${escapeHTML(ev.titulo)}</h2>
               <p class="meta">${ev.canales.length} ${ev.canales.length === 1 ? "canal" : "canales"}</p>
@@ -291,25 +386,36 @@
       }).join("");
     }
 
-    searchInput.addEventListener("input", () => {
-      const q = searchInput.value.trim().toLowerCase();
-      const filtrados = eventos.filter((ev) => {
-        const nombresCanales = ev.canales.map((c) => c.nombre).join(" ");
-        return `${ev.liga} ${ev.titulo} ${nombresCanales}`.toLowerCase().includes(q);
+    function actualizarReloj() {
+      const ahora = new Date();
+      clockEl.textContent = ahora.toLocaleTimeString([], { hour12: false });
+      dateEl.textContent = ahora.toLocaleDateString([], {
+        weekday: "long", day: "numeric", month: "long", year: "numeric"
       });
-      render(filtrados);
+    }
+
+    document.querySelectorAll(".chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".chip").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        filtroEstado = btn.dataset.filter;
+        render();
+      });
     });
+
+    searchInput.addEventListener("input", render);
 
     (async () => {
       actualizarReloj();
       setInterval(actualizarReloj, 1000);
+      setInterval(render, 30000);
 
       try {
         const raw = await leerEventosJsSinModificar();
-        eventos = normalizar(raw);
-        render(eventos);
+        eventosBase = normalizar(raw);
+        render();
       } catch (err) {
-        grid.innerHTML = `<div class="empty">No se pudo leer eventos.js: ${escapeHTML(err.message)}</div>`;
+        grid.innerHTML = `<div class="empty">Error al cargar eventos.js: ${escapeHTML(err.message)}</div>`;
       }
     })();
   </script>
