@@ -117,6 +117,12 @@
     .match { font-size: 1.03rem; font-weight: 700; line-height: 1.35; }
     .meta { margin-top: 4px; font-size: 0.8rem; color: var(--muted); }
 
+    .channels {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(95px, 1fr));
+      gap: 6px;
+    }
+
     .btn {
       display: block;
       width: 100%;
@@ -125,10 +131,10 @@
       background: var(--accent);
       color: #111;
       font-weight: 800;
-      font-size: 0.82rem;
-      letter-spacing: 0.4px;
+      font-size: 0.78rem;
+      letter-spacing: 0.3px;
       text-transform: uppercase;
-      padding: 10px 12px;
+      padding: 9px 10px;
       border-radius: 9px;
       transition: background 0.15s ease;
     }
@@ -160,7 +166,7 @@
         <p id="today-date"></p>
       </div>
       <div class="search-box">
-        <input id="search" type="search" placeholder="Buscar equipo o liga..." autocomplete="off" />
+        <input id="search" type="search" placeholder="Buscar equipo, liga o canal..." autocomplete="off" />
       </div>
     </section>
 
@@ -170,13 +176,15 @@
   </main>
 
   <script>
-    const EVENTOS_SCRIPT_URL = "https://ecuatvhd.github.io/ecuatv/eventos.js";
+    const EVENTOS_JS_URL = "https://ecuatvhd.github.io/ecuatv/eventos.js";
+    const PLAYER_ORIGIN = "https://ecuatvhd.github.io"; // déjalo "" si este HTML está en ecuatvhd.github.io
+
     const grid = document.getElementById("agenda-grid");
     const searchInput = document.getElementById("search");
     const clockEl = document.getElementById("clock");
     const dateEl = document.getElementById("today-date");
 
-    let eventosNormalizados = [];
+    let eventos = [];
 
     function actualizarReloj() {
       const ahora = new Date();
@@ -192,109 +200,118 @@
       }[c]));
     }
 
-    function normalizarEvento(raw) {
-      if (!raw || typeof raw !== "object") return null;
-      const liga = raw.liga || raw.competencia || raw.deporte || raw.categoria || "Evento";
-      const titulo = raw.titulo || raw.partido || raw.evento || raw.nombre || "Sin título";
-      const horaRaw = raw.hora || raw.horario || raw.time || "";
-      const enVivo = Boolean(raw.enVivo || raw.live || /vivo|live/i.test(String(horaRaw)));
-      const hora = enVivo ? "EN VIVO" : (horaRaw || "--:--");
-      const canal = raw.canal || raw.channel || raw.señal || "";
-
-      let url = raw.url || raw.link || raw.href || "";
-      if (!url) {
-        const stream = raw.stream || raw.slug || raw.id || raw.canalId || "";
-        if (stream) {
-          url = `canal.html?stream=${encodeURIComponent(stream)}`;
-        } else if (raw.data) {
-          url = `eventos.html?data=${encodeURIComponent(raw.data)}`;
-        } else {
-          url = "#";
-        }
-      }
-
-      return { liga, titulo, hora, enVivo, canal, url };
+    function resolverUrl(rawUrl) {
+      if (!rawUrl) return "#";
+      if (/^https?:\/\//i.test(rawUrl)) return rawUrl;
+      const base = PLAYER_ORIGIN.replace(/\/+$/, "");
+      const path = rawUrl.startsWith("/") ? rawUrl : `/${rawUrl}`;
+      return `${base}${path}`;
     }
 
-    function extraerEventosGlobales() {
-      const candidatos = [
-        window.EVENTOS_DATA,
-        window.eventosData,
-        window.EVENTOS,
-        window.eventos,
-        window.AGENDA_DATA
-      ];
+    async function leerEventosJsSinModificar() {
+      const url = `${EVENTOS_JS_URL}?v=${Date.now()}`;
 
-      for (const c of candidatos) {
-        if (Array.isArray(c) && c.length) return c;
-        if (c && typeof c === "object") {
-          if (Array.isArray(c.eventos)) return c.eventos;
-          if (Array.isArray(c.data)) return c.data;
-        }
-      }
-      return [];
+      // 1) Intento principal: leer el JS como texto y extraer EVENTOS_DATA sin tocar el archivo
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const code = await res.text();
+
+        // Normaliza "Const " por si algún día hubiera un typo, sin alterar la estructura
+        const limpio = code.replace(/^\s*Const\s+/m, "const ");
+        const fn = new Function(`${limpio}\nreturn typeof EVENTOS_DATA !== "undefined" ? EVENTOS_DATA : (window.EVENTOS_DATA || []);`);
+        const data = fn();
+        if (Array.isArray(data)) return data;
+      } catch (_) {}
+
+      // 2) Respaldo: cargar como <script> clásico
+      await new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = url;
+        s.onload = resolve;
+        s.onerror = reject;
+        document.body.appendChild(s);
+      });
+
+      return Array.isArray(window.EVENTOS_DATA) ? window.EVENTOS_DATA : [];
+    }
+
+    function normalizar(rawList) {
+      return (rawList || []).map((ev) => {
+        const horaRaw = String(ev.hora || "");
+        const enVivo = /vivo|live/i.test(horaRaw) || Boolean(ev.enVivo);
+        const canales = Array.isArray(ev.canales)
+          ? ev.canales.map((c) => ({
+              nombre: c.nombre || "Canal",
+              calidad: c.calidad || "",
+              url: resolverUrl(c.url)
+            }))
+          : [];
+
+        return {
+          liga: ev.clase || ev.liga || "EVENTO",
+          titulo: ev.titulo || "Sin título",
+          hora: enVivo ? "EN VIVO" : (horaRaw || "--:--"),
+          enVivo,
+          canales
+        };
+      });
     }
 
     function render(lista) {
       if (!lista.length) {
-        grid.innerHTML = '<div class="empty">No hay eventos disponibles para mostrar.</div>';
+        grid.innerHTML = '<div class="empty">No hay eventos para mostrar.</div>';
         return;
       }
 
-      grid.innerHTML = lista.map((ev) => `
-        <article class="card">
-          <div>
-            <div class="card-top">
-              <span class="league">${escapeHTML(ev.liga)}</span>
-              <span class="badge ${ev.enVivo ? "live" : "time"}">${escapeHTML(ev.hora)}</span>
+      grid.innerHTML = lista.map((ev) => {
+        const botones = ev.canales.length
+          ? `<div class="channels">
+              ${ev.canales.map((c) => `
+                <a class="btn" href="${escapeHTML(c.url)}">
+                  ${escapeHTML(c.nombre)}${c.calidad ? ` · ${escapeHTML(c.calidad)}` : ""}
+                </a>
+              `).join("")}
+            </div>`
+          : `<a class="btn" href="#">Sin canal</a>`;
+
+        return `
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="league">${escapeHTML(ev.liga)}</span>
+                <span class="badge ${ev.enVivo ? "live" : "time"}">${escapeHTML(ev.hora)}</span>
+              </div>
+              <h2 class="match">${escapeHTML(ev.titulo)}</h2>
+              <p class="meta">${ev.canales.length} ${ev.canales.length === 1 ? "canal" : "canales"}</p>
             </div>
-            <h2 class="match">${escapeHTML(ev.titulo)}</h2>
-            <p class="meta">${escapeHTML(ev.canal)}</p>
-          </div>
-          <a class="btn" href="${escapeHTML(ev.url)}">Ver evento</a>
-        </article>
-      `).join("");
-    }
-
-    function cargarEventosScript() {
-      return new Promise((resolve, reject) => {
-        const prev = document.getElementById("eventos-js-loader");
-        if (prev) prev.remove();
-
-        const sep = EVENTOS_SCRIPT_URL.includes("?") ? "&" : "?";
-        const script = document.createElement("script");
-        script.id = "eventos-js-loader";
-        script.src = `${EVENTOS_SCRIPT_URL}${sep}v=${Date.now()}`;
-        script.async = true;
-        script.onload = () => resolve();
-        script.onerror = () => reject(new Error("No se pudo cargar eventos.js"));
-        document.body.appendChild(script);
-      });
-    }
-
-    async function init() {
-      actualizarReloj();
-      setInterval(actualizarReloj, 1000);
-
-      try {
-        await cargarEventosScript();
-        const rawList = extraerEventosGlobales();
-        eventosNormalizados = rawList.map(normalizarEvento).filter(Boolean);
-        render(eventosNormalizados);
-      } catch (err) {
-        grid.innerHTML = `<div class="empty">Error al cargar eventos.js: ${escapeHTML(err.message)}</div>`;
-      }
+            ${botones}
+          </article>
+        `;
+      }).join("");
     }
 
     searchInput.addEventListener("input", () => {
       const q = searchInput.value.trim().toLowerCase();
-      const filtrados = eventosNormalizados.filter((ev) =>
-        `${ev.liga} ${ev.titulo} ${ev.canal}`.toLowerCase().includes(q)
-      );
+      const filtrados = eventos.filter((ev) => {
+        const nombresCanales = ev.canales.map((c) => c.nombre).join(" ");
+        return `${ev.liga} ${ev.titulo} ${nombresCanales}`.toLowerCase().includes(q);
+      });
       render(filtrados);
     });
 
-    init();
+    (async () => {
+      actualizarReloj();
+      setInterval(actualizarReloj, 1000);
+
+      try {
+        const raw = await leerEventosJsSinModificar();
+        eventos = normalizar(raw);
+        render(eventos);
+      } catch (err) {
+        grid.innerHTML = `<div class="empty">No se pudo leer eventos.js: ${escapeHTML(err.message)}</div>`;
+      }
+    })();
   </script>
 </body>
 </html>
