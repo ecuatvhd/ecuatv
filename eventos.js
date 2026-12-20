@@ -343,6 +343,11 @@ const EVENTOS_DATA = [
                 "calidad": "720p",
                 "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZHNwb3J0c2Fy"
             },
+         {
+                "nombre": "DSports AR (Clarp)",
+                "calidad": "720p",
+                "url": "/ecuatv/canal2.html?stream=dsportsar"
+            },
             {
                 "nombre": "ESPN Deportes",
                 "calidad": "720p",
