@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Agenda Deportiva</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #141923;
+      --surface-hover: #1b2230;
+      --border: #232c3d;
+      --text: #f3f6fb;
+      --muted: #9aa6ba;
+      --accent: #f97316;
+      --accent-hover: #fb923c;
+      --live: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      padding-bottom: max(24px, env(safe-area-inset-bottom));
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(11, 14, 20, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.4px; }
+    .brand span { color: var(--accent); }
+
+    .clock {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--accent);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    main { max-width: 1120px; margin: 0 auto; padding: 18px 16px; }
+
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 { font-size: 1.3rem; font-weight: 800; margin-bottom: 4px; }
+    .hero p { color: var(--muted); font-size: 0.88rem; text-transform: capitalize; }
+
+    .search-box { width: 100%; max-width: 300px; }
+    .search-box input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--accent); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover { background: var(--surface-hover); border-color: #33415a; transform: translateY(-2px); }
+
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .league { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--muted); }
+
+    .badge { font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; font-variant-numeric: tabular-nums; }
+    .badge.live { background: rgba(239, 68, 68, 0.18); color: #ff6b6b; border: 1px solid rgba(239, 68, 68, 0.4); }
+    .badge.time { background: rgba(249, 115, 22, 0.14); color: #fdba74; border: 1px solid rgba(249, 115, 22, 0.35); }
+
+    .match { font-size: 1.03rem; font-weight: 700; line-height: 1.35; }
+    .meta { margin-top: 4px; font-size: 0.8rem; color: var(--muted); }
+
+    .btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      background: var(--accent);
+      color: #111;
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      padding: 10px 12px;
+      border-radius: 9px;
+      transition: background 0.15s ease;
+    }
+    .btn:hover { background: var(--accent-hover); }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--muted);
+      padding: 36px 16px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="brand">AGENDA<span>SPORT</span></div>
+      <div class="clock" id="clock">00:00:00</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <h1>Eventos del día</h1>
+        <p id="today-date"></p>
+      </div>
+      <div class="search-box">
+        <input id="search" type="search" placeholder="Buscar equipo o liga..." autocomplete="off" />
+      </div>
+    </section>
+
+    <section class="grid" id="agenda-grid">
+      <div class="empty">Cargando eventos...</div>
+    </section>
+  </main>
+
+  <script>
+    const EVENTOS_SCRIPT_URL = "https://ecuatvhd.github.io/ecuatv/eventos.js";
+    const grid = document.getElementById("agenda-grid");
+    const searchInput = document.getElementById("search");
+    const clockEl = document.getElementById("clock");
+    const dateEl = document.getElementById("today-date");
+
+    let eventosNormalizados = [];
+
+    function actualizarReloj() {
+      const ahora = new Date();
+      clockEl.textContent = ahora.toLocaleTimeString("es-EC", { hour12: false });
+      dateEl.textContent = ahora.toLocaleDateString("es-EC", {
+        weekday: "long", day: "numeric", month: "long", year: "numeric"
+      });
+    }
+
+    function escapeHTML(str) {
+      return String(str ?? "").replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function normalizarEvento(raw) {
+      if (!raw || typeof raw !== "object") return null;
+      const liga = raw.liga || raw.competencia || raw.deporte || raw.categoria || "Evento";
+      const titulo = raw.titulo || raw.partido || raw.evento || raw.nombre || "Sin título";
+      const horaRaw = raw.hora || raw.horario || raw.time || "";
+      const enVivo = Boolean(raw.enVivo || raw.live || /vivo|live/i.test(String(horaRaw)));
+      const hora = enVivo ? "EN VIVO" : (horaRaw || "--:--");
+      const canal = raw.canal || raw.channel || raw.señal || "";
+
+      let url = raw.url || raw.link || raw.href || "";
+      if (!url) {
+        const stream = raw.stream || raw.slug || raw.id || raw.canalId || "";
+        if (stream) {
+          url = `canal.html?stream=${encodeURIComponent(stream)}`;
+        } else if (raw.data) {
+          url = `eventos.html?data=${encodeURIComponent(raw.data)}`;
+        } else {
+          url = "#";
+        }
+      }
+
+      return { liga, titulo, hora, enVivo, canal, url };
+    }
+
+    function extraerEventosGlobales() {
+      const candidatos = [
+        window.EVENTOS_DATA,
+        window.eventosData,
+        window.EVENTOS,
+        window.eventos,
+        window.AGENDA_DATA
+      ];
+
+      for (const c of candidatos) {
+        if (Array.isArray(c) && c.length) return c;
+        if (c && typeof c === "object") {
+          if (Array.isArray(c.eventos)) return c.eventos;
+          if (Array.isArray(c.data)) return c.data;
+        }
+      }
+      return [];
+    }
+
+    function render(lista) {
+      if (!lista.length) {
+        grid.innerHTML = '<div class="empty">No hay eventos disponibles para mostrar.</div>';
+        return;
+      }
+
+      grid.innerHTML = lista.map((ev) => `
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="league">${escapeHTML(ev.liga)}</span>
+              <span class="badge ${ev.enVivo ? "live" : "time"}">${escapeHTML(ev.hora)}</span>
+            </div>
+            <h2 class="match">${escapeHTML(ev.titulo)}</h2>
+            <p class="meta">${escapeHTML(ev.canal)}</p>
+          </div>
+          <a class="btn" href="${escapeHTML(ev.url)}">Ver evento</a>
+        </article>
+      `).join("");
+    }
+
+    function cargarEventosScript() {
+      return new Promise((resolve, reject) => {
+        const prev = document.getElementById("eventos-js-loader");
+        if (prev) prev.remove();
+
+        const sep = EVENTOS_SCRIPT_URL.includes("?") ? "&" : "?";
+        const script = document.createElement("script");
+        script.id = "eventos-js-loader";
+        script.src = `${EVENTOS_SCRIPT_URL}${sep}v=${Date.now()}`;
+        script.async = true;
+        script.onload = () => resolve();
+        script.onerror = () => reject(new Error("No se pudo cargar eventos.js"));
+        document.body.appendChild(script);
+      });
+    }
+
+    async function init() {
+      actualizarReloj();
+      setInterval(actualizarReloj, 1000);
+
+      try {
+        await cargarEventosScript();
+        const rawList = extraerEventosGlobales();
+        eventosNormalizados = rawList.map(normalizarEvento).filter(Boolean);
+        render(eventosNormalizados);
+      } catch (err) {
+        grid.innerHTML = `<div class="empty">Error al cargar eventos.js: ${escapeHTML(err.message)}</div>`;
+      }
+    }
+
+    searchInput.addEventListener("input", () => {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtrados = eventosNormalizados.filter((ev) =>
+        `${ev.liga} ${ev.titulo} ${ev.canal}`.toLowerCase().includes(q)
+      );
+      render(filtrados);
+    });
+
+    init();
+  </script>
+</body>
+</html>
