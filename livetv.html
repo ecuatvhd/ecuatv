@@ -1,0 +1,443 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Reproductor En Vivo HLS — StreamLive</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="bff4f869010849e0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'live': '#E11D48',
+        'on-live': '#FFFFFF',
+        'accent': '#38BDF8',
+        'on-accent': '#082F49',
+        'success': '#10B981',
+        'on-success': '#022C22',
+        'light-primary': '#B80035',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E11D48',
+        'light-on-primary-container': '#FFFFFF',
+        'light-surface': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#94A3B8',
+        'dark-primary': '#E11D48',
+        'dark-on-primary': '#FFFFFF',
+        'dark-primary-container': '#BE0037',
+        'dark-on-primary-container': '#FFEDEC',
+        'dark-surface': '#0B0D12',
+        'dark-surface-dim': '#07090D',
+        'dark-surface-container-low': '#12151E',
+        'dark-surface-container': '#181C27',
+        'dark-surface-container-high': '#222736',
+        'dark-on-surface': '#F8FAFC',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#475569',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '14px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'hud-pad': '20px',
+      },
+      fontFamily: {
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'hud-fade': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'hud-fade': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'hud-fade': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    
+/* CORRECCIÓN FINAL PARA MÓVILES E IFRAMES */
+html, body {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: #000 !important;
+}
+
+#player-root {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-width: none !important;
+  max-height: none !important;
+  overflow: hidden !important;
+  display: block !important;
+  background: #000 !important;
+  z-index: 999999 !important;
+}
+
+#hls-video {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover;
+  background: #000 !important;
+  z-index: 1 !important;
+}
+
+#hud-top-scrim,
+#hud-bottom-scrim {
+  position: absolute !important;
+  z-index: 5 !important;
+  pointer-events: none !important;
+}
+
+#hud-top {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 20 !important;
+}
+
+#hud-center {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  z-index: 30 !important;
+  width: max-content !important;
+  max-width: 100% !important;
+}
+
+#hud-bottom {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  z-index: 20 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+#hud-top button,
+#hud-center button,
+#hud-bottom button,
+#hud-bottom input {
+  pointer-events: auto !important;
+  touch-action: manipulation;
+}
+
+#player-root:fullscreen,
+#player-root:-webkit-full-screen {
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  background: #000 !important;
+}
+
+@media (max-width: 600px) {
+  #hud-top,
+  #hud-bottom {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  #hud-center {
+    gap: 12px !important;
+  }
+}
+
+  </style>
+  <style data-stitch-css-vh="b1585ca35deefe5f===
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #07090D;
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #player-root {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+    }
+    #player-root:fullscreen,
+    #player-root:-webkit-full-screen {
+      width: 100vw !important;
+      height: 100vh !important;
+    }
+    #hls-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    input[type=&#34;range&#34;].live-scrubber {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type=&#34;range&#34;].live-scrubber::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: #E11D48;
+      border: 2px solid #F8FAFC;
+    }
+    input[type=&#34;range&#34;].live-scrubber::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: #E11D48;
+      border: 2px solid #F8FAFC;
+    }
+    @keyframes livePulse {
+      0%, 100% {
+        background-color: #E11D48;
+        box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.55);
+      }
+      50% {
+        background-color: #BE123C;
+        box-shadow: 0 0 0 6px rgba(225, 29, 72, 0);
+      }
+    }
+    .is-live-pulse {
+      animation: livePulse 2s ease-in-out infinite;
+    }
+  ">
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #07090D;
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #player-root {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  overflow: hidden !important;
+  background: #000 !important;
+  z-index: 999999 !important;
+}
+    #player-root:fullscreen,
+    #player-root:-webkit-full-screen {
+      width: 100vw !important;
+      height: 1024px !important;
+    }
+    #hls-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    input[type="range"].live-scrubber {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"].live-scrubber::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: #E11D48;
+      border: 2px solid #F8FAFC;
+    }
+    input[type="range"].live-scrubber::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: #E11D48;
+      border: 2px solid #F8FAFC;
+    }
+    @keyframes livePulse {
+      0%, 100% {
+        background-color: #E11D48;
+        box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.55);
+      }
+      50% {
+        background-color: #BE123C;
+        box-shadow: 0 0 0 6px rgba(225, 29, 72, 0);
+      }
+    }
+    .is-live-pulse {
+      animation: livePulse 2s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface-dim text-dark-on-surface font-body select-none">
+
+  <!-- Full-bleed Horizontal Live Player Root -->
+  <main id="player-root" class="fixed inset-0 w-screen h-screen bg-dark-surface-dim overflow-hidden">
+    <!-- Video Element (defaults to object-cover for full-device fill mode) -->
+    <video id="hls-video" class="w-full h-full object-cover bg-dark-surface-dim" playsinline webkit-playsinline autoplay muted></video>
+
+    <!-- Top Directional Scrim (auto-hides completely with HUD) -->
+    <div id="hud-top-scrim" class="absolute inset-x-0 top-0 h-20 pointer-events-none bg-gradient-to-b from-dark-scrim/60 to-transparent transition-opacity duration-hud-fade ease-hud-fade z-10"></div>
+
+    <!-- Bottom Directional Scrim (auto-hides completely with HUD) -->
+    <div id="hud-bottom-scrim" class="absolute inset-x-0 bottom-0 h-24 pointer-events-none bg-gradient-to-t from-dark-scrim/65 to-transparent transition-opacity duration-hud-fade ease-hud-fade z-10"></div>
+
+    <!-- TOP BAR: Corner Transparent SVG Back (go:exitos / agenda) + Live Badge + Stream Title + Channel -->
+    <header id="hud-top" class="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-gutter-lg pt-gutter-md pb-gutter-sm transition-opacity duration-hud-fade ease-hud-fade">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <!-- Transparent SVG Back Button: go:exitos in AppCreator24, agenda.html in web -->
+        <a id="btn-back-exitos" href="go:exitos" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Regresar a la agenda" title="Regresar" class="inline-flex items-center justify-center shrink-0 w-11 h-11 rounded-full bg-transparent text-dark-on-surface hover:bg-dark-scrim/35 active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6"></path>
+          </svg>
+        </a>
+
+        <!-- Live Stream Indicator Badge -->
+        <button id="btn-live-edge" type="button" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" aria-label="Transmisión en vivo, ir al directo" class="inline-flex items-center shrink-0 gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-live text-on-live font-label text-label-sm uppercase tracking-wider active:scale-95 transition-transform duration-state-change ease-state-change">
+          <span id="live-dot" class="w-2 h-2 rounded-full bg-on-live" aria-hidden="true"></span>
+          <span id="live-badge-text" data-design-text-token="label-sm">EN VIVO</span>
+        </button>
+
+        <h1 id="stream-title" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface truncate hidden sm:block">Transmisión en Vivo</h1>
+
+        <span id="channel-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="hidden items-center shrink-0 px-gutter-sm py-gutter-xs rounded-sm bg-dark-scrim/55 border border-dark-outline/40 text-dark-on-surface-variant font-label text-label-sm">
+          <span id="channel-name" data-design-text-token="label-sm"></span>
+        </span>
+      </div>
+
+      <!-- Right Top Status: Mode Pill -->
+      <div class="flex items-center shrink-0 gap-gutter-sm">
+        <span id="fit-mode-pill" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-sm bg-dark-scrim/55 border border-dark-outline/40 text-dark-on-surface font-mono text-mono-sm">
+          <span id="fit-mode-label" data-design-text-token="mono-sm">RELLENO</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- CENTER TRANSPORT OVERLAY: Rewind -10s | Play/Pause | Forward +10s (Adelantar) -->
+    <section id="hud-center" class="relative z-20 flex items-center justify-center gap-gutter-xl transition-opacity duration-hud-fade ease-hud-fade" aria-label="Controles de reproducción">
+      <!-- Rewind 10s -->
+      <button id="btn-rewind" type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Retroceder 10 segundos" class="inline-flex flex-col items-center justify-center w-14 h-14 rounded-full bg-dark-scrim/50 text-dark-on-surface border border-dark-outline/40 hover:bg-dark-scrim/75 active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+          <path d="M3 3v5h5"></path>
+        </svg>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface tabular-nums">-10s</span>
+      </button>
+
+      <!-- Play / Pause Primary -->
+      <button id="btn-play-pause" type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Reproducir o pausar" class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-live text-on-live hover:opacity-90 active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+        <svg id="icon-play" class="w-9 h-9" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
+          <polygon points="6 3 20 12 6 21 6 3"></polygon>
+        </svg>
+        <svg id="icon-pause" class="w-9 h-9" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+          <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+        </svg>
+      </button>
+
+      <!-- Forward 10s (Adelantar) -->
+      <button id="btn-forward" type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Adelantar 10 segundos" class="inline-flex flex-col items-center justify-center w-14 h-14 rounded-full bg-dark-scrim/50 text-dark-on-surface border border-dark-outline/40 hover:bg-dark-scrim/75 active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path>
+          <path d="M21 3v5h-5"></path>
+        </svg>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface tabular-nums">+10s</span>
+      </button>
+    </section>
+
+    <!-- Status Toast (Connection / Fit Mode feedback) -->
+    <div id="status-toast" role="status" class="absolute top-20 left-1/2 -translate-x-1/2 z-30 px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high/90 border border-dark-outline/40 text-dark-on-surface font-body text-body-md" hidden>
+      <span id="status-toast-text" data-design-text-token="body-md">Conectando señal en vivo...</span>
+    </div>
+
+    <!-- BOTTOM CONTROL BAR: Scrubber + Forward/Live Controls + Fit/Fill SVG + Fullscreen SVG -->
+    <footer id="hud-bottom" class="absolute inset-x-0 bottom-0 z-20 flex flex-col gap-gutter-sm px-gutter-lg pb-gutter-md pt-gutter-sm transition-opacity duration-hud-fade ease-hud-fade">
+
+      <!-- Live DVR Progress Bar -->
+      <div class="w-full flex items-center gap-gutter-md">
+        <span id="time-status" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface tabular-nums">EN DIRECTO</span>
+        <div class="relative flex-1 flex items-center h-6">
+          <div class="w-full h-1.5 rounded-full bg-dark-surface-container-high overflow-hidden">
+            <div id="progress-fill" class="h-full bg-live w-full rounded-full"></div>
+          </div>
+          <input id="live-scrubber" type="range" min="0" max="100" value="100" aria-label="Barra de progreso de transmisión en vivo" class="live-scrubber absolute inset-0 w-full h-full opacity-0">
+        </div>
+        <span id="stream-quality" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">HLS AUTO</span>
+      </div>
+
+      <!-- Bottom Action Row -->
+      <div class="flex items-center justify-between gap-gutter-md">
+        <!-- Left Controls: Play/Pause, Volume/Mute, Adelantar +10s, Ir al Vivo -->
+        <div class="flex items-center gap-gutter-sm">
+          <button id="btn-mute" type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Activar o silenciar sonido" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-dark-scrim/45 text-dark-on-surface border border-dark-outline/40 hover:bg-dark-scrim/70 active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+            <svg id="icon-muted" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+  
