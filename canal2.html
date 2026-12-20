@@ -168,19 +168,19 @@
     
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-
     const params = new URLSearchParams(window.location.search);
-
     const container = document.getElementById('player-container');
+    const agendaUrl = 'https://ecuatv.vercel.app/';
+    const baseCanalUrl = 'https://ecuatvhd.github.io/canal.html';
 
-    // Acepta stream directamente o el formato antiguo r
-    let streamUrl = params.get('stream');
+    let rawStream = (params.get('stream') || '').trim();
 
-    if (!streamUrl && params.get('r')) {
+    // Compatibilidad con el formato antiguo ?r= (Base64)
+    if (!rawStream && params.get('r')) {
         try {
-            streamUrl = atob(params.get('r'));
+            rawStream = atob(params.get('r')).trim();
         } catch (e) {
-            streamUrl = null;
+            rawStream = '';
         }
     }
 
@@ -188,52 +188,51 @@ document.addEventListener('DOMContentLoaded', function () {
         container.innerHTML = `
             <div class="error-msg">
                 <h3>⚠️ ${mensaje}</h3>
-                <a href="https://ecuatv.vercel.app/" class="btn-back">
+                <a href="${agendaUrl}" class="btn-back">
                     Volver a la Agenda
                 </a>
             </div>
         `;
     }
 
-    if (!streamUrl) {
+    if (!rawStream) {
         mostrarError('No se especificó ningún canal');
         return;
     }
 
-    try {
-        const url = new URL(streamUrl);
+    let iframeSrc = '';
 
-        if (!['http:', 'https:'].includes(url.protocol)) {
-            throw new Error('URL no válida');
+    // 1) Si viene un ID de canal (espn, canal2, evento1, hyper1...)
+    const slug = rawStream.toLowerCase().replace(/[^a-z0-9_-]/g, '');
+    if (slug && slug === rawStream.toLowerCase()) {
+        const target = new URL(baseCanalUrl);
+        target.searchParams.set('stream', slug);
+        iframeSrc = target.toString();
+    } else {
+        // 2) Si por retrocompatibilidad viene una URL completa http/https
+        try {
+            const url = new URL(rawStream);
+            if (!['http:', 'https:'].includes(url.protocol)) {
+                throw new Error('Protocolo no permitido');
+            }
+            iframeSrc = url.toString();
+        } catch (e) {
+            mostrarError('Enlace no válido o corrupto');
+            return;
         }
-
-        // Abrir el reproductor live.html con el canal recibido
-        const playerUrl = new URL(
-            '/eventos/live.html',
-            window.location.origin
-        );
-
-        playerUrl.searchParams.set('stream', streamUrl);
-
-        const iframe = document.createElement('iframe');
-
-        iframe.src = playerUrl.href;
-
-        iframe.setAttribute(
-            'allow',
-            'autoplay; encrypted-media; fullscreen; picture-in-picture'
-        );
-
-        iframe.setAttribute('allowfullscreen', 'true');
-        iframe.setAttribute('scrolling', 'no');
-
-        container.innerHTML = '';
-        container.appendChild(iframe);
-
-    } catch (error) {
-        mostrarError('Enlace no válido o corrupto');
     }
 
+    const iframe = document.createElement('iframe');
+    iframe.src = iframeSrc;
+    iframe.setAttribute(
+        'allow',
+        'autoplay; encrypted-media; fullscreen; picture-in-picture'
+    );
+    iframe.setAttribute('allowfullscreen', 'true');
+    iframe.setAttribute('scrolling', 'no');
+
+    container.innerHTML = '';
+    container.appendChild(iframe);
 });
 </script>
 
