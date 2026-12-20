@@ -35,7 +35,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "Win+ FĂştbol",
                 "calidad": "720p",
-                "url": "/eventos/eventos2.html?stream=https://99.envivos85x.beer/nba2/mono.m3u8?token=8c1d25107be72bdf07a216fb658bd5b4a32c8bd9-b3-1797757015-1797739015"
+                "url": "/ecutv/eventos2.html?stream=https://99.envivos85x.beer/nba2/mono.m3u8?token=8c1d25107be72bdf07a216fb658bd5b4a32c8bd9-b3-1797757015-1797739015"
             }
         ]
     },
