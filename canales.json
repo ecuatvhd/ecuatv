@@ -1,11 +1,11 @@
 {
   "canal1": {
     "titulo": "Canal 1",
-    "src": "https://99.envivos85x.beer/nba3/mono.m3u8?token=1ec05e3f8f7b38031692dc23e7a9d135ee676e17-f4-1797761081-1797743081",
+    "src": "https://99.envivos85x.beer/espn2/mono.m3u8?token=a9c28ad93d8d3869d528631e475eb11ae739f2c5-90-1797795337-1797777337",
     "id": "ytaqg8sd"
   },
   "evento1": {
     "titulo": "Evento 1",
-    "src": "https://99.envivos85x.beer/mls1/mono.m3u8?token=f7d2ab007d83a4fa8a4c1b07229f4073981d9dad-48-1797668993-1797650993"
+    "src": "https://99.envivos85x.beer/max1/mono.m3u8?token=424780f66417996ac16fe933d101bd871c583b0c-8b-1797795469-1797777469"
   }
 }
