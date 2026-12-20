@@ -25,14 +25,14 @@ const EVENTOS_DATA = [
                 "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbg=="
             },
             {
-                "nombre": "Universo",
+                "nombre": "Universo (Clarp)",
                 "calidad": "720p",
                 "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9dW5pdmVyc28="
             },
             {
                 "nombre": "Universo",
                 "calidad": "720p",
-                "url": "/eventos/canal.html?canal1"
+                "url": "/ecuatv/canal.html?canal1"
                     
             }
         ]
