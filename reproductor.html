@@ -1,213 +1,876 @@
 
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080b12">
-<title>ECUA TV Player</title>
+<title>ECUA TV PLAYER</title>
 
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#080b12;color:white;
- font-family:Arial,sans-serif;
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
-header{
- padding:15px;background:#111827;
- font-size:20px;font-weight:bold;
+
+body {
+  margin: 0;
+  background: #080b12;
+  color: white;
+  font-family: Arial, sans-serif;
 }
-header span{color:#20c878}
-main{max-width:1000px;margin:auto;padding:12px}
-.player{
- background:#000;border:1px solid #263449;
- border-radius:12px;overflow:hidden;
+
+header {
+  height: 65px;
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
+  background: #111827;
+  font-size: 21px;
+  font-weight: 800;
 }
-video{
- display:block;width:100%;aspect-ratio:16/9;
- background:#000;object-fit:contain;
+
+header span {
+  color: #20c878;
 }
-.info{padding:15px;background:#111827}
-#title{font-weight:bold;font-size:16px}
-#status{font-size:13px;color:#9aa8ba;margin-top:7px}
-button{
- background:#20c878;color:#06150d;
- border:0;border-radius:8px;
- padding:11px 18px;font-weight:bold;
- margin-top:12px;
+
+main {
+  width: 100%;
+  max-width: 1100px;
+  margin: auto;
+  padding: 12px;
 }
+
+.player {
+  position: relative;
+  width: 100%;
+  background: #000;
+  overflow: hidden;
+  border-radius: 12px;
+  aspect-ratio: 16 / 9;
+  touch-action: manipulation;
+}
+
+.player video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: #000;
+  object-fit: fill;
+}
+
+.player:fullscreen {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  border-radius: 0;
+  aspect-ratio: auto;
+}
+
+.player:fullscreen video {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+.player:-webkit-full-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
+.player:-webkit-full-screen video {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+/* CAPA DE CONTROLES */
+
+.controls {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,.65),
+    transparent 30%,
+    transparent 55%,
+    rgba(0,0,0,.8)
+  );
+  opacity: 1;
+  transition: opacity .25s;
+  z-index: 5;
+}
+
+.controls.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.top-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+}
+
+.live {
+  background: #e21c35;
+  color: white;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 6px 9px;
+  border-radius: 4px;
+}
+
+.control-btn {
+  border: 0;
+  background: transparent;
+  color: white;
+  font-size: 27px;
+  width: 43px;
+  height: 43px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.center-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 35px;
+}
+
+.center-btn {
+  background: rgba(0,0,0,.25);
+  border: none;
+  color: white;
+  font-size: 27px;
+  width: 48px;
+  height: 55px;
+  cursor: pointer;
+}
+
+.center-btn.main {
+  font-size: 45px;
+  width: 65px;
+  height: 65px;
+}
+
+.bottom-controls {
+  padding: 10px 14px 13px;
+}
+
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.time {
+  font-size: 11px;
+  white-space: nowrap;
+  min-width: 35px;
+}
+
+.progress {
+  width: 100%;
+  height: 4px;
+  accent-color: #20c878;
+  cursor: pointer;
+  margin: 0;
+}
+
+.bottom-buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 7px;
+}
+
+.bottom-left,
+.bottom-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.volume {
+  width: 75px;
+  accent-color: #20c878;
+}
+
+.loading {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,.2);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.loading.show {
+  display: flex;
+}
+
+.spinner {
+  width: 43px;
+  height: 43px;
+  border: 4px solid rgba(255,255,255,.25);
+  border-top-color: #20c878;
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.info {
+  padding: 17px 5px;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.status {
+  font-size: 13px;
+  color: #9aa8ba;
+  margin-top: 8px;
+}
+
+.retry {
+  display: none;
+  margin-top: 12px;
+  padding: 10px 18px;
+  background: #20c878;
+  border: none;
+  border-radius: 7px;
+  font-weight: bold;
+}
+
+@media(max-width:600px) {
+  main {padding: 0}
+  .player {border-radius: 0}
+  .info {padding: 16px}
+  .volume {width: 55px}
+  .center-controls {gap: 22px}
+}
+
 </style>
 </head>
 
 <body>
 
-<header><span>ECUA</span> TV PLAYER</header>
+<header>
+  <span>ECUA</span>&nbsp; TV PLAYER
+</header>
 
 <main>
- <div class="player">
-  <video id="video" controls playsinline
-   webkit-playsinline preload="auto"></video>
 
-  <div class="info">
-   <div id="title">Cargando canal...</div>
-   <div id="status">Conectando con GitHub...</div>
-   <button id="retry" style="display:none">
-    REINTENTAR
-   </button>
+<section class="player" id="player">
+
+  <video
+    id="video"
+    playsinline
+    webkit-playsinline
+    preload="auto"
+    disablepictureinpicture>
+  </video>
+
+  <div class="loading" id="loading">
+    <div class="spinner"></div>
   </div>
- </div>
+
+  <div class="controls" id="controls">
+
+    <div class="top-controls">
+
+      <span class="live">● EN VIVO</span>
+
+      <button class="control-btn" id="fullscreenTop"
+        aria-label="Pantalla completa">⛶</button>
+
+    </div>
+
+    <div class="center-controls">
+
+      <button class="center-btn" id="backward"
+        aria-label="Retroceder">↶</button>
+
+      <button class="center-btn main" id="playPause"
+        aria-label="Reproducir">▶</button>
+
+      <button class="center-btn" id="forward"
+        aria-label="Avanzar">↷</button>
+
+    </div>
+
+    <div class="bottom-controls">
+
+      <div class="progress-row">
+
+        <span class="time" id="currentTime">LIVE</span>
+
+        <input
+          type="range"
+          class="progress"
+          id="progress"
+          min="0"
+          max="100"
+          value="0">
+
+        <span class="time" id="duration">LIVE</span>
+
+      </div>
+
+      <div class="bottom-buttons">
+
+        <div class="bottom-left">
+
+          <button class="control-btn" id="bottomPlay">▶</button>
+
+          <button class="control-btn" id="mute">🔊</button>
+
+          <input
+            class="volume"
+            id="volume"
+            type="range"
+            min="0"
+            max="1"
+            step="0.05"
+            value="1">
+
+        </div>
+
+        <div class="bottom-right">
+
+          <button class="control-btn" id="fullscreenBottom">
+            ⛶
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<div class="info">
+
+  <div class="title" id="title">
+    Cargando canal...
+  </div>
+
+  <div class="status" id="status">
+    Conectando con GitHub...
+  </div>
+
+  <button class="retry" id="retry">
+    REINTENTAR
+  </button>
+
+</div>
+
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
 
 <script>
 (() => {
+
 "use strict";
 
 const JSON_URL =
 "https://ecuatvhd.github.io/ecuatv/canales.json";
 
 const video = document.getElementById("video");
+const player = document.getElementById("player");
+const controls = document.getElementById("controls");
+
 const title = document.getElementById("title");
 const status = document.getElementById("status");
+const loading = document.getElementById("loading");
+
+const playPause = document.getElementById("playPause");
+const bottomPlay = document.getElementById("bottomPlay");
+const mute = document.getElementById("mute");
+const volume = document.getElementById("volume");
+const progress = document.getElementById("progress");
+
+const currentTime = document.getElementById("currentTime");
+const duration = document.getElementById("duration");
+
 const retry = document.getElementById("retry");
 
 let hls = null;
+let hideTimer = null;
 let currentSrc = "";
+let seeking = false;
+let requestNumber = 0;
 
-function message(text){
- status.textContent = text;
+function message(text) {
+  status.textContent = text;
 }
 
-function stop(){
- if(hls){
-  hls.destroy();
-  hls = null;
- }
- video.pause();
- video.removeAttribute("src");
- video.load();
+function showControls() {
+
+  controls.classList.remove("hidden");
+
+  clearTimeout(hideTimer);
+
+  if (!video.paused) {
+    hideTimer = setTimeout(() => {
+      controls.classList.add("hidden");
+    }, 3000);
+  }
 }
 
-async function start(){
+function toggleControls() {
 
- stop();
- retry.style.display="none";
-
- const params = new URLSearchParams(location.search);
- const key = params.get("stream");
-
- if(!key){
-  title.textContent="ECUA TV";
-  message("Falta el identificador ?stream= del canal.");
-  return;
- }
-
- title.textContent=key;
- message("Consultando canales.json...");
-
- try{
-
-  const response = await fetch(
-   JSON_URL + "?v=" + Date.now(),
-   {cache:"no-store"}
-  );
-
-  if(!response.ok){
-   throw new Error("Error HTTP "+response.status);
+  if (controls.classList.contains("hidden")) {
+    showControls();
+  } else {
+    controls.classList.add("hidden");
+    clearTimeout(hideTimer);
   }
 
-  const channels = await response.json();
-  const channel = channels[key];
+}
 
-  if(!channel){
-   throw new Error("No existe el canal: "+key);
-  }
+function setLoading(value) {
+  loading.classList.toggle("show", value);
+}
 
-  if(!channel.src || !channel.src.trim()){
-   throw new Error("Este canal todavía no tiene una URL configurada.");
-  }
+function updatePlayButtons() {
 
-  currentSrc = channel.src.trim();
+  const symbol = video.paused ? "▶" : "Ⅱ";
 
-  if(!/^https?:\/\//i.test(currentSrc)){
-   throw new Error("La dirección del canal no es válida.");
-  }
+  playPause.textContent = symbol;
+  bottomPlay.textContent = symbol;
 
-  title.textContent=channel.titulo || key;
-  message("Enlace encontrado. Iniciando reproducción...");
+}
 
-  // HLS NATIVO
-  if(video.canPlayType("application/vnd.apple.mpegurl")){
+function togglePlay() {
 
-   video.src=currentSrc;
+  if (video.paused) {
 
-   video.addEventListener("error",()=>{
-    message("Error de reproducción. Comprueba el token y el servidor.");
-    retry.style.display="inline-block";
-   },{once:true});
-
-   video.addEventListener("loadedmetadata",()=>{
-    message("Transmisión conectada.");
-    video.play().catch(()=>{
-     message("Pulsa reproducir para comenzar.");
+    video.play().catch(() => {
+      message("No se pudo iniciar. Comprueba la transmisión.");
     });
-   },{once:true});
 
-   video.load();
-   return;
+  } else {
+
+    video.pause();
+
   }
 
-  // HLS.JS
-  if(window.Hls && Hls.isSupported()){
+  showControls();
 
-   hls=new Hls({
-    enableWorker:true,
-    lowLatencyMode:true,
-    backBufferLength:30
-   });
+}
 
-   hls.on(Hls.Events.ERROR,(event,data)=>{
+function seek(seconds) {
 
-    if(data.fatal){
+  if (!video.seekable || !video.seekable.length) {
+    message("Esta transmisión en vivo no permite retroceder.");
+    return;
+  }
 
-     message(
-      "Error HLS: "+data.details+
-      ". Comprueba CORS, token o disponibilidad del servidor."
-     );
+  try {
 
-     retry.style.display="inline-block";
-     hls.destroy();
-     hls=null;
+    const start = video.seekable.start(0);
+    const end = video.seekable.end(
+      video.seekable.length - 1
+    );
+
+    video.currentTime = Math.max(
+      start,
+      Math.min(end, video.currentTime + seconds)
+    );
+
+  } catch(error) {}
+
+  showControls();
+
+}
+
+function toggleMute() {
+
+  video.muted = !video.muted;
+
+  mute.textContent = video.muted ? "🔇" : "🔊";
+
+}
+
+async function fullscreen() {
+
+  try {
+
+    if (document.fullscreenElement ||
+        document.webkitFullscreenElement) {
+
+      if (document.exitFullscreen) {
+        await document.exitFullscreen();
+      } else if (document.webkitExitFullscreen) {
+        document.webkitExitFullscreen();
+      }
+
+    } else {
+
+      if (player.requestFullscreen) {
+        await player.requestFullscreen();
+      } else if (player.webkitRequestFullscreen) {
+        player.webkitRequestFullscreen();
+      } else if (video.webkitEnterFullscreen) {
+        video.webkitEnterFullscreen();
+      }
+
     }
 
-   });
+  } catch(error) {
 
-   hls.on(Hls.Events.MANIFEST_PARSED,()=>{
-    message("Transmisión conectada.");
-    video.play().catch(()=>{
-     message("Pulsa reproducir para comenzar.");
-    });
-   });
+    if (video.webkitEnterFullscreen) {
+      video.webkitEnterFullscreen();
+    }
 
-   hls.loadSource(currentSrc);
-   hls.attachMedia(video);
-
-   return;
   }
 
-  throw new Error("Este navegador no admite HLS.");
+  showControls();
 
- }catch(error){
-
-  message(error.message);
-  retry.style.display="inline-block";
-  console.error(error);
-
- }
 }
 
-retry.addEventListener("click",start);
+function stop() {
+
+  if (hls) {
+    hls.destroy();
+    hls = null;
+  }
+
+  video.pause();
+  video.removeAttribute("src");
+  video.load();
+
+}
+
+async function start() {
+
+  const thisRequest = ++requestNumber;
+
+  stop();
+
+  retry.style.display = "none";
+  setLoading(true);
+
+  const key = new URLSearchParams(
+    location.search
+  ).get("stream");
+
+  if (!key) {
+    setLoading(false);
+    title.textContent = "ECUA TV";
+    message("Falta el identificador del canal.");
+    retry.style.display = "block";
+    return;
+  }
+
+  title.textContent = key;
+  message("Consultando canales.json...");
+
+  try {
+
+    const response = await fetch(
+      JSON_URL + "?v=" + Date.now(),
+      {cache:"no-store"}
+    );
+
+    if (!response.ok) {
+      throw new Error("Error HTTP " + response.status);
+    }
+
+    const channels = await response.json();
+
+    if (thisRequest !== requestNumber) return;
+
+    const channel = channels[key];
+
+    if (!channel) {
+      throw new Error("No existe el canal " + key);
+    }
+
+    if (!channel.src || !channel.src.trim()) {
+      throw new Error("Este canal no tiene una URL configurada.");
+    }
+
+    currentSrc = channel.src.trim();
+
+    if (!/^https?:\/\//i.test(currentSrc)) {
+      throw new Error("La URL de transmisión no es válida.");
+    }
+
+    title.textContent = channel.titulo || key;
+    message("Conectando con la transmisión...");
+
+    video.muted = false;
+    mute.textContent = "🔊";
+    volume.value = video.volume;
+
+    if (video.canPlayType("application/vnd.apple.mpegurl")) {
+
+      video.src = currentSrc;
+
+      video.addEventListener("loadedmetadata", () => {
+
+        if (thisRequest !== requestNumber) return;
+
+        setLoading(false);
+        message("Transmisión conectada.");
+
+        video.play().catch(() => {
+          message("Pulsa reproducir para comenzar.");
+        });
+
+      }, {once:true});
+
+      video.addEventListener("error", () => {
+
+        if (thisRequest !== requestNumber) return;
+
+        setLoading(false);
+        message("Error al reproducir. Comprueba el token o el servidor.");
+        retry.style.display = "block";
+
+      }, {once:true});
+
+      video.load();
+
+      return;
+    }
+
+    if (window.Hls && Hls.isSupported()) {
+
+      hls = new Hls({
+        enableWorker: true,
+        lowLatencyMode: true,
+        backBufferLength: 30
+      });
+
+      hls.on(Hls.Events.MANIFEST_PARSED, () => {
+
+        if (thisRequest !== requestNumber) return;
+
+        setLoading(false);
+        message("Transmisión conectada.");
+
+        video.play().catch(() => {
+          message("Pulsa reproducir para comenzar.");
+        });
+
+      });
+
+      hls.on(Hls.Events.ERROR, (event,data) => {
+
+        if (thisRequest !== requestNumber) return;
+
+        if (data.fatal) {
+
+          setLoading(false);
+
+          message(
+            "Error HLS: " + data.details +
+            ". Comprueba CORS, token y servidor."
+          );
+
+          retry.style.display = "block";
+
+          if (hls) {
+            hls.destroy();
+            hls = null;
+          }
+
+        }
+
+      });
+
+      hls.loadSource(currentSrc);
+      hls.attachMedia(video);
+
+      return;
+    }
+
+    throw new Error("El navegador no admite reproducción HLS.");
+
+  } catch(error) {
+
+    if (thisRequest !== requestNumber) return;
+
+    setLoading(false);
+    message(error.message);
+    retry.style.display = "block";
+
+    console.error(error);
+
+  }
+
+}
+
+// CONTROLES
+
+playPause.addEventListener("click", togglePlay);
+bottomPlay.addEventListener("click", togglePlay);
+
+document.getElementById("backward")
+  .addEventListener("click", () => seek(-10));
+
+document.getElementById("forward")
+  .addEventListener("click", () => seek(10));
+
+document.getElementById("fullscreenTop")
+  .addEventListener("click", fullscreen);
+
+document.getElementById("fullscreenBottom")
+  .addEventListener("click", fullscreen);
+
+mute.addEventListener("click", toggleMute);
+
+volume.addEventListener("input", () => {
+  video.volume = Number(volume.value);
+  video.muted = video.volume === 0;
+  mute.textContent = video.muted ? "🔇" : "🔊";
+});
+
+retry.addEventListener("click", start);
+
+// MOSTRAR Y OCULTAR CONTROLES
+
+player.addEventListener("click", event => {
+
+  if (event.target.closest("button") ||
+      event.target.closest("input")) {
+    return;
+  }
+
+  toggleControls();
+
+});
+
+// ACTUALIZAR ESTADO
+
+video.addEventListener("play", () => {
+  updatePlayButtons();
+  showControls();
+});
+
+video.addEventListener("pause", () => {
+  updatePlayButtons();
+  showControls();
+});
+
+video.addEventListener("waiting", () => {
+  setLoading(true);
+});
+
+video.addEventListener("playing", () => {
+  setLoading(false);
+});
+
+video.addEventListener("timeupdate", () => {
+
+  if (seeking) return;
+
+  if (Number.isFinite(video.duration)) {
+
+    progress.value =
+      video.duration > 0
+        ? (video.currentTime / video.duration) * 100
+        : 0;
+
+    currentTime.textContent =
+      formatTime(video.currentTime);
+
+    duration.textContent =
+      formatTime(video.duration);
+
+  } else {
+
+    currentTime.textContent = "LIVE";
+    duration.textContent = "LIVE";
+
+    progress.value = 100;
+
+  }
+
+});
+
+progress.addEventListener("input", () => {
+
+  seeking = true;
+
+  if (Number.isFinite(video.duration)) {
+
+    const value = Number(progress.value);
+
+    currentTime.textContent = formatTime(
+      video.duration * value / 100
+    );
+
+  }
+
+});
+
+progress.addEventListener("change", () => {
+
+  if (Number.isFinite(video.duration)) {
+
+    video.currentTime =
+      video.duration * Number(progress.value) / 100;
+
+  } else if (video.seekable && video.seekable.length) {
+
+    const start = video.seekable.start(0);
+    const end = video.seekable.end(
+      video.seekable.length - 1
+    );
+
+    video.currentTime =
+      start + (end - start) * Number(progress.value) / 100;
+
+  }
+
+  seeking = false;
+});
+
+function formatTime(seconds) {
+
+  if (!Number.isFinite(seconds)) return "00:00";
+
+  const minutes = Math.floor(seconds / 60);
+  const secs = Math.floor(seconds % 60);
+
+  return String(minutes).padStart(2,"0") +
+    ":" +
+    String(secs).padStart(2,"0");
+
+}
+
+document.addEventListener("fullscreenchange", showControls);
+
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) showControls();
+});
+
+// INICIAR
 
 start();
 
