@@ -21,48 +21,7 @@ const EVENTOS_DATA = [
             }
         ]
     },
-    {
-        "clase": "AR",
-        "titulo": "Trofeo de Campeones de la Superliga: River Plate vs Belgrano - Final",
-        "hora": "00:00",
-        "canales": [
-            {
-                "nombre": "Disney+",
-                "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5MjA="
-            },
-            {
-                "nombre": "ESPN Premium",
-                "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbnByZW1pdW0="
-            },
-            {
-                "nombre": "TNT Sports Premium",
-                "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9dG50YXI="
-            },
-            {
-                "nombre": "ESPN CL",
-                "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjFjbA=="
-            },
-            {
-                "nombre": "ESPN 5",
-                "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjU="
-            },
-            {
-                "nombre": "ESPN 5",
-                "calidad": "720p",
-                "url": "/eventos/eventos2.html?stream=https://99.envivos85x.beer/espn5/mono.m3u8?token=d50a019afbc3fc11c567dcd330863d876dde4e73-ed-1797736090-1797718090"
-            },
-            {
-                "nombre": "ESPN 5 ver en vivo en APP",
-                "calidad": "720p",
-                "url": "https://99.envivos85x.beer/espn5/mono.m3u8?token=d50a019afbc3fc11c567dcd330863d876dde4e73-ed-1797736090-1797718090"
-            }
-        ]
-    },
+    
     {
         "clase": "COL",
         "titulo": "Copa Colombia: Once Caldas vs AmĂŠrica de Cali / Final-Vuelta",
