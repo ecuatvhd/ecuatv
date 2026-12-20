@@ -2,48 +2,7 @@ const EVENTOS_DATA = [
  
     
     
-                
-    {
-        "clase": "NFL",
-        "titulo": "NFL: Bengals vs Panthers",
-        "hora": "19:00",
-        "canales": [
-            {
-                "nombre": "ESPN 5 CL",
-                "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjVjbA=="
-            },
-            {
-                "nombre": "ESPN 5",
-                "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjU="
-            }
-        ]
-    },
-    {
-        "clase": "NFL",
-        "titulo": "NFL: Ravens vs Steelers",
-        "hora": "19:00",
-        "canales": [
-            {
-                "nombre": "ESPN 7",
-                "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjc="
-            }
-        ]
-    },
-    {
-        "clase": "HOL",
-        "titulo": "Eredivisie: PSV vs PEC Zwolle",
-        "hora": "20:00",
-        "canales": [
-            {
-                "nombre": "Disney+",
-                "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5MTc="
-            }
-        ]
-    },
+
     {
         "clase": "IT",
         "titulo": "Serie A: Atalanta vs Napoli",
