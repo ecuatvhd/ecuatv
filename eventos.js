@@ -32,7 +32,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "Universo",
                 "calidad": "720p",
-                "url": "/ecuatv/canal.html?canal1"
+                "url": "/ecuatv/canal.html?stream=canal1"
                     
             }
         ]
@@ -204,7 +204,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "HBO Max (clarp)",
                 "calidad": "720p",
-                "url": "/ecuatv/xanal.html?canal1"
+                "url": "/ecuatv/canal.html?stream=canal1"
             },
             {
                 "nombre": "HBO Max",
@@ -319,7 +319,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "ESPN 2 (clarp)",
                 "calidad": "720p",
-                "url": "/ecuatv/canal.html?eventos1"
+                "url": "/ecuatv/canal.html?stream=evento1"
             },
             {
                 "nombre": "ESPN Deportes",
@@ -337,6 +337,11 @@ const EVENTOS_DATA = [
                 "nombre": "LaLiga TV Hypermotion ES",
                 "calidad": "720p",
                 "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9aHlwZXIx"
+            },
+            {
+                "nombre": "LaLiga TV Hypermotion ES",
+                "calidad": "720p",
+                "url": "/ecuatv/canal.html?stream=hyper1"
             }
         ]
     },
