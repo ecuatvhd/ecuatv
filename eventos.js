@@ -213,7 +213,7 @@ const EVENTOS_DATA = [
          {
                 "nombre": "ESPN (Clarp)",
                 "calidad": "720p",
-                "url": "/ecuatv/canal.html?stream=espn"
+                "url": "/ecuatv/canal2.html?stream=espn"
             },
             {
                 "nombre": "ESPN CL",
