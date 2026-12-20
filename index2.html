@@ -14,7 +14,6 @@
       --muted: #9aa6ba;
       --accent: #f97316;
       --accent-hover: #fb923c;
-      --live: #ef4444;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -195,6 +194,7 @@
       <button class="chip" data-filter="live">LIVE</button>
       <button class="chip" data-filter="upcoming">Próximos</button>
       <button class="chip" data-filter="finished">Finalizados</button>
+      <button class="chip" data-filter="all">Todos</button>
     </section>
 
     <section class="grid" id="agenda-grid">
@@ -205,9 +205,11 @@
   <script>
     const EVENTOS_JS_URL = "https://ecuatvhd.github.io/ecuatv/eventos.js";
     const PLAYER_ORIGIN = "https://ecuatvhd.github.io";
-    const ORIGEN_ZONA_HORARIA = "Europe/Madrid";
 
-    // Duración en minutos desde la hora de inicio antes de considerar FINAL y ocultar
+    // Si las horas de eventos.js YA están en hora de Ecuador, pon 0.
+    // Si están en hora de España/Madrid (UTC+1), el desfase con Ecuador (UTC-5) es -6 horas.
+    const DESFASE_HORAS_ORIGEN = -6;
+
     const DURACIONES_MIN = {
       futbol: 135,
       nba: 165,
@@ -247,49 +249,16 @@
       return "default";
     }
 
-    // Obtiene el offset en minutos de `timeZone` respecto a UTC para una fecha dada
-    function getOffsetMinutes(dateObj, timeZone) {
-      const parts = new Intl.DateTimeFormat("en-US", {
-        timeZone,
-        timeZoneName: "shortOffset"
-      }).formatToParts(dateObj);
-      const tzPart = parts.find((p) => p.type === "timeZoneName")?.value || "GMT";
-      const m = tzPart.match(/GMT([+-])(\d{1,2})(?::(\d{2}))?/i);
-      if (!m) return 0;
-      const sign = m[1] === "-" ? -1 : 1;
-      const h = Number(m[2] || 0);
-      const min = Number(m[3] || 0);
-      return sign * (h * 60 + min);
-    }
-
-    // Convierte "HH:MM" (en ORIGEN_ZONA_HORARIA) a un Date real en el día actual de esa zona
-    function crearInstanteDesdeOrigen(horaStr, ahora = new Date(), timeZone = ORIGEN_ZONA_HORARIA) {
+    function parsearHora(horaStr) {
       const m = String(horaStr || "").trim().match(/^(\d{1,2}):(\d{2})(?:\s*(AM|PM))?$/i);
       if (!m) return null;
-
       let h = Number(m[1]);
       const min = Number(m[2]);
       const ampm = (m[3] || "").toUpperCase();
       if (ampm === "PM" && h < 12) h += 12;
       if (ampm === "AM" && h === 12) h = 0;
       if (h > 23 || min > 59) return null;
-
-      const partes = new Intl.DateTimeFormat("en-CA", {
-        timeZone, year: "numeric", month: "2-digit", day: "2-digit"
-      }).formatToParts(ahora);
-
-      const y = Number(partes.find((p) => p.type === "year")?.value);
-      const mo = Number(partes.find((p) => p.type === "month")?.value);
-      const d = Number(partes.find((p) => p.type === "day")?.value);
-
-      // Primera aproximación UTC y refinamiento por offset real de la zona
-      const utcCandidate = new Date(Date.UTC(y, mo - 1, d, h, min, 0));
-      const offsetMin = getOffsetMinutes(utcCandidate, timeZone);
-      const inicio = new Date(utcCandidate.getTime() - offsetMin * 60 * 1000);
-      const offsetRefinado = getOffsetMinutes(inicio, timeZone);
-      return offsetRefinado === offsetMin
-        ? inicio
-        : new Date(utcCandidate.getTime() - offsetRefinado * 60 * 1000);
+      return { h, min };
     }
 
     function obtenerFranjaLocal(dateObj) {
@@ -309,10 +278,14 @@
         return { estado: "live", etiqueta: "LIVE" };
       }
 
-      const inicio = crearInstanteDesdeOrigen(raw, ahora);
-      if (!inicio) {
+      const hm = parsearHora(raw);
+      if (!hm) {
         return { estado: "upcoming", etiqueta: raw || "--:--" };
       }
+
+      // Construimos la hora local del usuario aplicando DESFASE_HORAS_ORIGEN
+      const inicio = new Date(ahora);
+      inicio.setHours(hm.h + DESFASE_HORAS_ORIGEN, hm.min, 0, 0);
 
       const deporte = detectarDeporte(`${ev.liga} ${ev.titulo}`);
       const durMin = DURACIONES_MIN[deporte] ?? DURACIONES_MIN.default;
