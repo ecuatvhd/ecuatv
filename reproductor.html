@@ -597,7 +597,7 @@ video.addEventListener("waiting",()=>showLoading(true));
 video.addEventListener("playing",()=>showLoading(false));
 
 video.addEventListener("loadedmetadata",()=>{
- showLoading(false);
+ showLoading(true);
  msg("Transmisión conectada.");
  video.play().catch(()=>msg("Pulsa reproducir."));
 });
