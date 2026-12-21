@@ -1,85 +1,8 @@
 const EVENTOS_DATA = [
  
     
-    
 
-    {
-        "clase": "NBA",
-        "titulo": "NBA: Wizards vs Nets",
-        "hora": "21:00",
-        "canales": [
-            {
-                "nombre": "NBA",
-                "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9bmJhMQ=="
-            }
-        ]
-    },
-    {
-        "clase": "NBA",
-        "titulo": "NBA: Rockets vs Raptors",
-        "hora": "21:30",
-        "canales": [
-            {
-                "nombre": "NBA",
-                "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9bmJhMg=="
-            }
-        ]
-    },
-    {
-        "clase": "NBA",
-        "titulo": "NBA: Suns vs Grizzlies",
-        "hora": "22:00",
-        "canales": [
-            {
-                "nombre": "NBA",
-                "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9bmJhMw=="
-            }
-        ]
-    },
-    {
-        "clase": "NFL",
-        "titulo": "NFL: Jets vs Cardinals",
-        "hora": "22:05",
-        "canales": [
-            {
-                "nombre": "ESPN 7",
-                "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjc="
-            }
-        ]
-    },
-    {
-        "clase": "NFL",
-        "titulo": "NFL: Cowboys vs Rams",
-        "hora": "22:25",
-        "canales": [
-            {
-                "nombre": "ESPN 5 CL",
-                "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjVjbA=="
-            },
-            {
-                "nombre": "ESPN 5",
-                "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjU="
-            }
-        ]
-    },
-    {
-        "clase": "NFL",
-        "titulo": "NFL: Broncos vs Raiders",
-        "hora": "22:25",
-        "canales": [
-            {
-                "nombre": "Fox ONE",
-                "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9Zm94b25lNg=="
-            }
-        ]
-    },
+    
     {
         "clase": "FUT",
         "titulo": "AdiĂłs Apache: Amistoso de despedida de Carlos Tevez",
@@ -100,6 +23,8 @@ const EVENTOS_DATA = [
                 "calidad": "720p",
                 "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbg=="
             },
+
+         
          {
                 "nombre": "ESPN (Clarp)",
                 "calidad": "720p",
