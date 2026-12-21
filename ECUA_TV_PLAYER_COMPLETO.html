@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050505">
+<title>ECUA TV</title>
+<style>
+:root{--green:#18d477;--panel:rgba(15,17,19,.82);--white:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:var(--white);font-family:Arial,Helvetica,sans-serif}
+.player{position:fixed;inset:0;width:100%;height:100%;height:100dvh;background:#000;overflow:hidden}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.7),transparent 23%,transparent 65%,rgba(0,0,0,.78));opacity:1;transition:opacity .22s}
+.controls{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;z-index:4;opacity:1;transition:opacity .22s}
+.controls.hidden{opacity:0;pointer-events:none}
+.top{display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 13px) 16px 12px;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#ffdc00 0 50%,#0756bd 50% 75%,#e32636 75%);font-size:21px;flex:none}
+.name{font-size:clamp(16px,3.8vw,23px);font-weight:800;letter-spacing:.4px;text-shadow:0 2px 5px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52vw}
+.live{display:inline-flex;align-items:center;gap:6px;margin-top:4px;padding:4px 8px;border-radius:5px;background:#e3233c;font-size:10px;font-weight:800;letter-spacing:.5px}
+.dot{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 7px #fff}
+.top-actions{display:flex;gap:7px}
+.icon-btn{width:40px;height:40px;border:0;border-radius:50%;background:rgba(20,20,20,.55);color:#fff;display:grid;place-items:center;font-size:20px;cursor:pointer}
+.icon-btn:active,.control-btn:active{transform:scale(.92)}
+.icon-btn svg,.control-btn svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.center{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;gap:20px;pointer-events:none}
+.control-btn{pointer-events:auto;border:1px solid rgba(255,255,255,.28);border-radius:50%;background:rgba(20,20,20,.58);color:#fff;width:48px;height:48px;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px)}
+.play-btn{width:72px;height:72px;background:rgba(10,15,12,.58);border:2px solid rgba(255,255,255,.42)}
+.play-btn svg{width:32px;height:32px;fill:#fff;stroke:none}
+.seek-group{display:none;align-items:center;gap:20px}
+.bottom{padding:10px 16px calc(env(safe-area-inset-bottom) + 14px)}
+.progress-row{display:flex;align-items:center;gap:10px;min-height:20px}
+.time{font-size:11px;font-weight:700;white-space:nowrap;text-shadow:0 1px 4px #000}
+input[type=range]{accent-color:var(--green);min-width:0}
+.progress{width:100%;height:4px;margin:0;cursor:pointer}
+.actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px}
+.left,.right{display:flex;align-items:center;gap:12px}
+.volume{width:clamp(65px,24vw,130px);height:4px}
+.text-btn{border:1px solid rgba(255,255,255,.32);border-radius:8px;padding:8px 10px;background:rgba(10,10,10,.55);color:#fff;font-weight:700;font-size:12px}
+.status{position:absolute;z-index:7;left:50%;bottom:calc(env(safe-area-inset-bottom) + 105px);transform:translateX(-50%);max-width:88%;padding:9px 13px;border-radius:8px;background:rgba(0,0,0,.72);font-size:13px;text-align:center;opacity:0;transition:opacity .2s;pointer-events:none}
+.status.show{opacity:1}
+.loading{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);display:none;pointer-events:none}
+.loading.show{display:block}
+.spinner{width:46px;height:46px;border:4px solid rgba(255,255,255,.2);border-top-color:var(--green);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.retry{position:absolute;z-index:8;left:50%;top:calc(50% + 65px);transform:translateX(-50%);display:none;border:0;border-radius:8px;background:var(--green);color:#06150d;font-weight:800;padding:11px 18px}
+.menu{position:absolute;z-index:9;right:14px;bottom:calc(env(safe-area-inset-bottom) + 72px);min-width:150px;max-height:55vh;overflow:auto;display:none;padding:8px;border:1px solid #ffffff26;border-radius:12px;background:var(--panel);backdrop-filter:blur(12px)}
+.menu.show{display:block}
+.menu button{display:block;width:100%;padding:10px;border:0;border-radius:7px;background:transparent;color:#fff;text-align:left;font-size:13px}
+.menu button:active{background:#ffffff20}
+.live-label{font-size:11px;font-weight:800;letter-spacing:.5px;color:#fff}
+@media(orientation:landscape){.top{padding-left:24px;padding-right:24px}.bottom{padding-left:24px;padding-right:24px}.center{gap:28px}.play-btn{width:78px;height:78px}}
+</style>
+</head>
+<body>
+<section class="player" id="player">
+ <video id="video" playsinline webkit-playsinline preload="auto"></video>
+ <div class="loading" id="loading"><div class="spinner"></div></div>
+ <div class="shade" id="shade"></div>
+ <div class="controls" id="controls">
+  <div class="top">
+   <div class="brand">
+    <div class="logo">🇪🇨</div>
+    <div style="min-width:0">
+     <div class="name" id="title">ECUA TV</div>
+     <div class="live"><span class="dot"></span> EN VIVO</div>
+    </div>
+   </div>
+   <div class="top-actions">
+    <button class="icon-btn" id="settings" aria-label="Configuración">⚙</button>
+    <button class="icon-btn" id="fullscreen" aria-label="Pantalla completa"><svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg></button>
+   </div>
+  </div>
+  <div class="center">
+   <div class="seek-group" id="seekGroup">
+    <button class="control-btn" id="backward" aria-label="Retroceder 10 segundos"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.6 6.4M3 4v7h7"/><path d="M12 8v8m-2-6 2-2 2 2"/></svg></button>
+    <button class="control-btn" id="forward" aria-label="Avanzar 10 segundos"><svg viewBox="0 0 24 24"><path d="M21 11a9 9 0 1 0-2.6 6.4M21 4v7h-7"/><path d="M12 8v8m-2-6 2-2 2 2"/></svg></button>
+   </div>
+   <button class="control-btn play-btn" id="playPause" aria-label="Reproducir">
+    <svg id="playIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+   </button>
+  </div>
+  <div class="bottom">
+   <div class="progress-row">
+    <span class="time" id="currentTime">EN VIVO</span>
+    <input class="progress" id="progress" type="range" min="0" max="100" value="100">
+    <span class="time" id="duration">LIVE</span>
+   </div>
+   <div class="actions">
+    <div class="left">
+     <button class="icon-btn" id="mute" aria-label="Silenciar">🔊</button>
+     <input class="volume" id="volume" type="range" min="0" max="1" step=".05" value="1">
+    </div>
+    <div class="right">
+     <button class="text-btn" id="quality">AUTO ▾</button>
+     <button class="text-btn" id="hd">HD</button>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="status" id="status"></div>
+ <div class="menu" id="menu"></div>
+ <button class="retry" id="retry">REINTENTAR</button>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+<script>
+(()=>{
+"use strict";
+const JSON_URL="https://ecuatvhd.github.io/ecuatv/canales.json";
+const $=id=>document.getElementById(id);
+const video=$("video"),player=$("player"),controls=$("controls"),shade=$("shade");
+const title=$("title"),loading=$("loading"),status=$("status"),retry=$("retry");
+const playPause=$("playPause"),playIcon=$("playIcon"),seekGroup=$("seekGroup");
+const progress=$("progress"),currentTime=$("currentTime"),duration=$("duration");
+const volume=$("volume"),mute=$("mute"),menu=$("menu"),quality=$("quality"),hd=$("hd");
+let hls=null,hideTimer=null,statusTimer=null,sequence=0,isLive=true,levels=[];
+function showStatus(message,sticky=false){
+ status.textContent=message;status.classList.add("show");clearTimeout(statusTimer);
+ if(!sticky)statusTimer=setTimeout(()=>status.classList.remove("show"),2600);
+}
+function clearStatus(){clearTimeout(statusTimer);status.classList.remove("show");status.textContent="";}
+function setLoading(on){loading.classList.toggle("show",!!on);}
+function setLive(live){
+ isLive=!!live;seekGroup.style.display=isLive?"none":"flex";
+ progress.style.display=isLive?"none":"block";
+ currentTime.textContent=isLive?"EN VIVO":"00:00";
+ duration.textContent=isLive?"LIVE":"00:00";
+}
+function updatePlay(){
+ playIcon.innerHTML=video.paused?'<path d="M8 5v14l11-7z"/>':'<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';
+}
+function showControls(){
+ controls.classList.remove("hidden");shade.style.opacity="1";clearTimeout(hideTimer);
+ if(!video.paused)hideTimer=setTimeout(hideControls,3200);
+}
+function hideControls(){
+ controls.classList.add("hidden");shade.style.opacity="0";menu.classList.remove("show");clearStatus();
+}
+function toggleControls(){controls.classList.contains("hidden")?showControls():hideControls();}
+function stop(){
+ if(hls){hls.destroy();hls=null;}
+ video.pause();video.removeAttribute("src");video.load();levels=[];
+}
+function setSoundDefaults(){
+ video.muted=false;video.volume=1;volume.value="1";mute.textContent="🔊";
+}
+function tryPlay(){
+ setSoundDefaults();
+ const p=video.play();
+ if(p&&p.catch)p.catch(()=>{
+  updatePlay();showControls();
+  showStatus("Toca reproducir para iniciar con sonido.");
+ });
+}
+function seekBy(seconds){
+ if(isLive||!video.seekable||!video.seekable.length)return;
+ try{
+  const a=video.seekable.start(0),b=video.seekable.end(video.seekable.length-1);
+  video.currentTime=Math.max(a,Math.min(b,video.currentTime+seconds));
+ }catch(e){}
+ showControls();
+}
+function fmt(t){
+ if(!Number.isFinite(t)||t<0)return "00:00";
+ return String(Math.floor(t/60)).padStart(2,"0")+":"+String(Math.floor(t%60)).padStart(2,"0");
+}
+function renderQuality(){
+ menu.innerHTML="";
+ const auto=document.createElement("button");auto.textContent="✓ Automática";auto.onclick=()=>{
+  if(hls){hls.currentLevel=-1;hls.nextLevel=-1;}quality.textContent="AUTO ▾";menu.classList.remove("show");
+ };menu.appendChild(auto);
+ levels.forEach((level,index)=>{
+  const b=document.createElement("button");
+  b.textContent=(level.height?level.height+"p":Math.round(level.bitrate/1000)+" kbps");
+  b.onclick=()=>{if(hls)hls.currentLevel=index;quality.textContent=(level.height?level.height+"p":"HD")+" ▾";menu.classList.remove("show");};
+  menu.appendChild(b);
+ });
+ if(levels.length===0){const b=document.createElement("button");b.textContent="Calidad automática";b.disabled=true;menu.appendChild(b);}
+}
+async function start(){
+ const id=++sequence;stop();clearStatus();retry.style.display="none";setLoading(true);setLive(true);
+ const key=new URLSearchParams(location.search).get("stream");
+ if(!key){setLoading(false);showStatus("Falta el identificador del canal.",true);return;}
+ title.textContent=key;showStatus("Conectando…");
+ try{
+  const response=await fetch(JSON_URL+"?v="+Date.now(),{cache:"no-store"});
+  if(!response.ok)throw new Error("No se pudo consultar GitHub ("+response.status+")");
+  const data=await response.json();if(id!==sequence)return;
+  const channel=data[key];if(!channel)throw new Error("Canal no encontrado: "+key);
+  if(typeof channel.src!=="string"||!channel.src.trim())throw new Error("Este canal no tiene una URL configurada.");
+  const src=channel.src.trim();if(!/^https?:\/\//i.test(src))throw new Error("La URL de transmisión no es válida.");
+  title.textContent=channel.titulo||key;
+  if(video.canPlayType("application/vnd.apple.mpegurl")){
+   video.src=src;video.load();
+   // Native HLS duration metadata will classify VOD or live.
+   return;
+  }
+  if(window.Hls&&Hls.isSupported()){
+   hls=new Hls({enableWorker:true,lowLatencyMode:true,backBufferLength:30,maxBufferLength:30});
+   hls.on(Hls.Events.LEVEL_LOADED,(event,data)=>{
+    if(id!==sequence||!data||!data.details)return;
+    setLive(!!data.details.live);
+   });
+   hls.on(Hls.Events.MANIFEST_PARSED,()=>{
+    if(id!==sequence)return;
+    levels=hls.levels||[];renderQuality();setLoading(false);clearStatus();tryPlay();
+   });
+   hls.on(Hls.Events.ERROR,(event,data)=>{
+    if(id!==sequence)return;
+    if(data.fatal){
+     setLoading(false);showStatus("No se pudo cargar la transmisión. Revisa el enlace.",true);
+     retry.style.display="block";hls.destroy();hls=null;
+    }
+   });
+   hls.loadSource(src);hls.attachMedia(video);return;
+  }
+  throw new Error("Este navegador no es compatible con HLS.");
+ }catch(err){
+  if(id!==sequence)return;setLoading(false);showStatus(err.message,true);retry.style.display="block";
+ }
+}
+$("playPause").addEventListener("click",()=>{
+ if(video.paused)tryPlay();else video.pause();showControls();
+});
+$("backward").addEventListener("click",()=>seekBy(-10));
+$("forward").addEventListener("click",()=>seekBy(10));
+$("retry").addEventListener("click",start);
+$("mute").addEventListener("click",()=>{
+ video.muted=!video.muted;if(!video.muted&&video.volume===0){video.volume=1;volume.value="1";}
+ mute.textContent=video.muted?"🔇":"🔊";showControls();
+});
+volume.addEventListener("input",()=>{
+ video.volume=Number(volume.value);video.muted=video.volume===0;
+ mute.textContent=video.muted?"🔇":"🔊";showControls();
+});
+$("settings").addEventListener("click",()=>{renderQuality();menu.classList.toggle("show");showControls();});
+quality.addEventListener("click",()=>{renderQuality();menu.classList.toggle("show");showControls();});
+$("fullscreen").addEventListener("click",async()=>{
+ try{
+  if(!document.fullscreenElement){
+   if(player.requestFullscreen)await player.requestFullscreen();
+   else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen();
+   if(screen.orientation&&screen.orientation.lock){try{await screen.orientation.lock("landscape");}catch(e){}}
+  }else if(document.exitFullscreen)await document.exitFullscreen();
+ }catch(e){showStatus("No se pudo activar pantalla completa.");}
+ showControls();
+});
+video.addEventListener("play",()=>{updatePlay();showControls();});
+video.addEventListener("pause",()=>{updatePlay();showControls();});
+video.addEventListener("waiting",()=>setLoading(true));
+video.addEventListener("playing",()=>{setLoading(false);clearStatus();});
+video.addEventListener("canplay",()=>setLoading(false));
+video.addEventListener("loadedmetadata",()=>{
+ if(Number.isFinite(video.duration)&&video.duration>0)setLive(false);else setLive(true);
+ setLoading(false);tryPlay();
+});
+video.addEventListener("durationchange",()=>{
+ if(Number.isFinite(video.duration)&&video.duration>0)setLive(false);
+ else if(video.duration===Infinity)setLive(true);
+});
+video.addEventListener("timeupdate",()=>{
+ if(isLive)return;
+ progress.value=video.duration?video.currentTime/video.duration*100:0;
+ currentTime.textContent=fmt(video.currentTime);duration.textContent=fmt(video.duration);
+});
+progress.addEventListener("change",()=>{
+ if(!isLive&&Number.isFinite(video.duration))video.currentTime=video.duration*Number(progress.value)/100;
+ showControls();
+});
+player.addEventListener("click",e=>{
+ if(e.target.closest("button")||e.target.closest("input")||e.target.closest(".menu"))return;
+ toggleControls();
+});
+document.addEventListener("fullscreenchange",showControls);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!video.paused)showControls();});
+setLive(true);updatePlay();start();
+})();
+</script>
+</body>
+</html>
