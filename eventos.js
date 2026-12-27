@@ -155,6 +155,11 @@ const EVENTOS_DATA = [
                 "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbg=="
             },
             {
+                "nombre": "ESPN (Clarp)",
+                "calidad": "720p",
+                "url": "/ecuatv/canal2.html??sream=espn"
+            },
+            {
                 "nombre": "Telemundo",
                 "calidad": "720p",
                 "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9dGVsZW11bmRv"
