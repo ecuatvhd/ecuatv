@@ -1,26 +1,72 @@
 const EVENTOS_DATA = [
     {
+        "clase": "POR",
+        "titulo": "Primeira Liga: MarĂ­timo vs Sporting Braga",
+        "hora": "19:00",
+        "canales": [
+            {
+                "nombre": "DSports",
+                "calidad": "720p",
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZHNwb3J0cw=="
+            },
+            {
+                "nombre": "DSports AR",
+                "calidad": "720p",
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZHNwb3J0c2Fy"
+            }
+        ]
+    },
+    {
+        "clase": "POR",
+        "titulo": "Primeira Liga: Porto vs Nacional",
+        "hora": "21:45",
+        "canales": [
+            {
+                "nombre": "DSports",
+                "calidad": "720p",
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZHNwb3J0cw=="
+            },
+            {
+                "nombre": "DSports AR",
+                "calidad": "720p",
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZHNwb3J0c2Fy"
+            },
+            {
+                "nombre": "DSports AR (Clarp)",
+                "calidad": "720p",
+                "url": "/eventos/canal2.html?stream=daportsar"
+            }
+        ]
+    },
+    {
         "clase": "NBA",
-        "titulo": "NBA: Pacers vs Nuggets",
-        "hora": "20:00",
+        "titulo": "NBA: Pelicans vs Raptors",
+        "hora": "01:30",
         "canales": [
             {
                 "nombre": "NBA",
                 "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9bmJhOQ=="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9bmJhMQ=="
+            }
+        ]
+    },
+    {
+        "clase": "NBA",
+        "titulo": "NBA: Cavaliers vs Celtics",
+        "hora": "02:00",
+        "canales": [
+            {
+                "nombre": "TNT Sports Premium",
+                "calidad": "720p",
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9dG50YXI="
             }
         ]
     },
     {
         "clase": "NFL",
-        "titulo": "NFL: Jaguars vs Cowboys",
-        "hora": "20:20",
+        "titulo": "NFL: Giants vs Lions",
+        "hora": "02:15",
         "canales": [
-            {
-                "nombre": "ESPN 2 CL",
-                "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjJjbA=="
-            },
             {
                 "nombre": "ESPN 2 AR",
                 "calidad": "720p",
@@ -32,45 +78,33 @@ const EVENTOS_DATA = [
                 "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjI="
             },
             {
-                "nombre": "Universo",
+                "nombre": "ESPN Deportes",
                 "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9dW5pdmVyc28="
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbmRlcG9ydGVz"
             }
         ]
     },
     {
         "clase": "NBA",
-        "titulo": "NBA: Timberwolves vs Warriors",
-        "hora": "20:30",
-        "canales": [
-            {
-                "nombre": "NBA",
-                "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9bmJhMTA="
-            }
-        ]
-    },
-    {
-        "clase": "NBA",
-        "titulo": "NBA: 76ers vs Clippers",
-        "hora": "21:00",
-        "canales": [
-            {
-                "nombre": "NBA",
-                "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9bmJhMQ=="
-            }
-        ]
-    },
-    {
-        "clase": "NBA",
-        "titulo": "NBA: Grizzlies vs Lakers",
-        "hora": "21:00",
+        "titulo": "NBA: Warriors vs Suns",
+        "hora": "03:00",
         "canales": [
             {
                 "nombre": "NBA",
                 "calidad": "720p",
                 "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9bmJhMg=="
+            }
+        ]
+    },
+    {
+        "clase": "NBA",
+        "titulo": "NBA: Timberwolves vs Nuggets",
+        "hora": "04:30",
+        "canales": [
+            {
+                "nombre": "TNT Sports Premium",
+                "calidad": "720p",
+                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9dG50YXI="
             }
         ]
     }
