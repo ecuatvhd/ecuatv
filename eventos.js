@@ -34,7 +34,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "DSports AR (Clarp)",
                 "calidad": "720p",
-                "url": "/eventos/canal2.html?stream=dsportsar"
+                "url": "/ecuatv/canal2.html?stream=dsportsar"
             }
         ]
     },
