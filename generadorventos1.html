@@ -3,42 +3,94 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Generador de eventos deportivos</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generador de Eventos</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;padding:18px;background:#10141d;color:white;
- font-family:Arial,sans-serif
+* {
+    box-sizing: border-box;
 }
-.container{max-width:950px;margin:auto}
-h2{text-align:center;color:#00df82}
-p{color:#aaa;font-size:14px;line-height:1.5}
-textarea{
- width:100%;height:280px;padding:14px;
- background:#080c13;color:#00e68a;
- border:1px solid #354052;border-radius:9px;
- font:13px monospace;resize:vertical
+
+body {
+    margin: 0;
+    padding: 18px;
+    background: #10141d;
+    color: white;
+    font-family: Arial, sans-serif;
 }
-#salida{height:400px}
-button{
- width:100%;padding:15px;margin:10px 0;
- border:0;border-radius:8px;background:#00df82;
- color:#06140c;font-weight:bold;font-size:16px;
- cursor:pointer
+
+.container {
+    max-width: 950px;
+    margin: auto;
 }
-button.secundario{background:#293448;color:white}
-.estado{text-align:center;color:#00df82}
+
+h2 {
+    text-align: center;
+    color: #00df82;
+}
+
+p {
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+textarea {
+    width: 100%;
+    height: 280px;
+    padding: 14px;
+    background: #080c13;
+    color: #00e68a;
+    border: 1px solid #354052;
+    border-radius: 9px;
+    font: 13px monospace;
+    resize: vertical;
+    outline: none;
+}
+
+#salida {
+    height: 420px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 8px;
+    background: #00df82;
+    color: #06140c;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #00bd70;
+}
+
+button.secundario {
+    background: #293448;
+    color: white;
+}
+
+.estado {
+    text-align: center;
+    color: #00df82;
+}
 </style>
 </head>
+
 <body>
+
 <div class="container">
 
 <h2>⚽ GENERADOR DE EVENTOS</h2>
+
 <p>
-Pega tu lista de partidos con sus horarios y enlaces.
-El generador agrupará automáticamente todos los canales
-de cada partido y creará los enlaces Base64.
+Pega tus partidos, horarios y enlaces.
+El generador agrupará los canales de cada partido
+y creará automáticamente EVENTOS_DATA.
 </p>
 
 <textarea id="entrada" placeholder="20:00 - NBA: Pacers vs Nuggets
@@ -51,227 +103,379 @@ En vivo
 
 https://stream85x.sbs/global1.php?channel=espn2cl
 
+En vivo
+
+20:20 - NFL: Jaguars vs Cowboys
+
+https://stream85x.sbs/global1.php?channel=espn2ar
+
 En vivo"></textarea>
 
 <button onclick="generar()">GENERAR EVENTOS</button>
 
 <p class="estado" id="estado"></p>
 
-<textarea id="salida" readonly placeholder="Aquí aparecerá EVENTOS_DATA..."></textarea>
+<textarea id="salida" readonly placeholder="Aquí aparecerá tu código..."></textarea>
 
 <button onclick="copiar()">COPIAR CÓDIGO</button>
+
 <button class="secundario" onclick="limpiar()">LIMPIAR TODO</button>
 
 </div>
 
 <script>
 
-// Nombres de canales conocidos.
-// Puedes agregar más nombres aquí.
+// NOMBRES DE CANALES
 const NOMBRES_CANALES = {
- nba: "NBA",
- disney1: "Disney+",
- disney2: "Disney+",
- disney3: "Disney+",
- disney4: "Disney+",
- foxone1: "Fox ONE",
- max1: "HBO Max",
- max2: "HBO Max",
- espn: "ESPN",
- espnar: "ESPN AR",
- espncl: "ESPN CL",
- espn1: "ESPN",
- espn1ar: "ESPN AR",
- espn1cl: "ESPN CL",
- espn2: "ESPN 2",
- espn2ar: "ESPN 2 AR",
- espn2cl: "ESPN 2 CL",
- espn3: "ESPN 3",
- espn3cl: "ESPN 3 CL",
- espn5: "ESPN 5",
- espn5cl: "ESPN 5 CL",
- espn7: "ESPN 7",
- telemundo: "Telemundo",
- teletica7: "Teletica 7",
- universo: "Universo"
+
+    disney1: "Disney+",
+    disney2: "Disney+",
+    disney3: "Disney+",
+    disney4: "Disney+",
+
+    foxone1: "Fox ONE",
+
+    max1: "HBO Max",
+    max2: "HBO Max",
+
+    espn: "ESPN",
+    espnar: "ESPN AR",
+    espncl: "ESPN CL",
+
+    espn1: "ESPN",
+    espn1ar: "ESPN AR",
+    espn1cl: "ESPN CL",
+
+    espn2: "ESPN 2",
+    espn2ar: "ESPN 2 AR",
+    espn2cl: "ESPN 2 CL",
+
+    espn3: "ESPN 3",
+    espn3cl: "ESPN 3 CL",
+
+    espn5: "ESPN 5",
+    espn5cl: "ESPN 5 CL",
+
+    espn7: "ESPN 7",
+
+    telemundo: "Telemundo",
+    teletica7: "Teletica 7",
+    universo: "Universo"
 };
 
-// Categorías de los eventos.
-// Puedes personalizar los códigos.
+
+// CATEGORÍAS
 const CLASES = {
- "Premier League": "ENG",
- "AFC Champions League Elite": "AFC",
- "NBA": "NBA",
- "NFL": "NFL",
- "Liga BetPlay": "COL",
- "LaLiga": "ESP",
- "Serie A": "ITA",
- "Bundesliga": "GER",
- "Ligue 1": "FRA",
- "MLB": "MLB",
- "NHL": "NHL",
- "UFC": "UFC"
+
+    "Premier League": "ENG",
+    "AFC Champions League Elite": "AFC",
+    "NBA": "NBA",
+    "NFL": "NFL",
+    "Liga BetPlay": "COL",
+    "LaLiga": "ESP",
+    "Serie A": "ITA",
+    "Bundesliga": "GER",
+    "Ligue 1": "FRA",
+    "MLB": "MLB",
+    "NHL": "NHL",
+    "UFC": "UFC"
+
 };
 
-// Codificar texto correctamente en Base64 UTF-8
+
+// CONVERTIR A BASE64 UTF-8
 function base64UTF8(texto) {
- const bytes = new TextEncoder().encode(texto);
- let binario = "";
- bytes.forEach(b => binario += String.fromCharCode(b));
- return btoa(binario);
+
+    const bytes = new TextEncoder().encode(texto);
+
+    let binario = "";
+
+    bytes.forEach(byte => {
+        binario += String.fromCharCode(byte);
+    });
+
+    return btoa(binario);
 }
 
-// Obtener nombre del canal desde channel=
+
+// OBTENER NOMBRE DEL CANAL
 function obtenerCanal(url) {
- const u = new URL(url);
- const slug = u.searchParams.get("channel");
 
- if (!slug) {
-   throw new Error("Un enlace no contiene el parámetro channel=");
- }
+    const u = new URL(url);
 
- if (NOMBRES_CANALES[slug.toLowerCase()]) {
-   return NOMBRES_CANALES[slug.toLowerCase()];
- }
+    const slug = u.searchParams.get("channel");
 
- // Nombre automático para canales no registrados
- return slug
-   .replace(/([a-zA-Z]+)(\d+)/g, "$1 $2")
-   .replace(/([a-z])([A-Z])/g, "$1 $2")
-   .toUpperCase();
+    if (!slug) {
+        throw new Error("Un enlace no contiene channel=");
+    }
+
+    // TODOS LOS CANALES NBA SE LLAMAN NBA
+    // nba1, nba2, nba9, nba10, etc.
+    if (/^nba\d+$/i.test(slug)) {
+        return "NBA";
+    }
+
+    // NOMBRES PERSONALIZADOS
+    if (NOMBRES_CANALES[slug.toLowerCase()]) {
+        return NOMBRES_CANALES[slug.toLowerCase()];
+    }
+
+    // NOMBRE AUTOMÁTICO
+    return slug
+        .replace(/([a-zA-Z]+)(\d+)/g, "$1 $2")
+        .toUpperCase();
 }
 
-// Obtener categoría según el título
+
+// OBTENER CLASE
 function obtenerClase(titulo) {
- for (const nombre in CLASES) {
-   if (titulo.toLowerCase().startsWith(nombre.toLowerCase() + ":")) {
-     return CLASES[nombre];
-   }
- }
- return titulo.split(":")[0].trim().toUpperCase();
+
+    for (const nombre in CLASES) {
+
+        if (
+            titulo.toLowerCase().startsWith(
+                nombre.toLowerCase() + ":"
+            )
+        ) {
+            return CLASES[nombre];
+        }
+
+    }
+
+    return titulo.split(":")[0].trim().toUpperCase();
 }
 
-// Limpiar y extraer URL, incluso si viene como Markdown
+
+// EXTRAER URL
 function extraerURL(linea) {
- const markdown = linea.match(/\]\((https?:\/\/[^)]+)\)/);
- if (markdown) return markdown[1];
 
- const directo = linea.match(/https?:\/\/[^\s)]+/);
- return directo ? directo[0] : null;
+    // Enlaces Markdown
+    const markdown = linea.match(
+        /\]\((https?:\/\/[^)]+)\)/
+    );
+
+    if (markdown) {
+        return markdown[1];
+    }
+
+    // Enlaces normales
+    const directo = linea.match(
+        /https?:\/\/[^\s)]+/
+    );
+
+    return directo ? directo[0] : null;
 }
 
+
+// GENERAR EVENTOS
 function generar() {
- const entrada = document.getElementById("entrada").value;
- const salida = document.getElementById("salida");
- const estado = document.getElementById("estado");
 
- try {
-   const lineas = entrada.split(/\r?\n/);
-   const eventos = new Map();
+    const entrada = document.getElementById("entrada").value;
 
-   let actual = null;
-   let canalesContados = 0;
+    const salida = document.getElementById("salida");
 
-   for (let i = 0; i < lineas.length; i++) {
-     const linea = lineas[i].trim();
-     if (!linea) continue;
+    const estado = document.getElementById("estado");
 
-     // Detectar: 20:00 - NBA: Pacers vs Nuggets
-     const partido = linea.match(/^(\d{1,2}:\d{2})\s*-\s*(.+)$/);
+    try {
 
-     if (partido) {
-       const hora = partido[1].padStart(5, "0");
-       const titulo = partido[2].trim();
-       const clave = hora + "|" + titulo.toLowerCase();
+        if (!entrada.trim()) {
+            throw new Error("Primero pega tus eventos.");
+        }
 
-       if (!eventos.has(clave)) {
-         eventos.set(clave, {
-           clase: obtenerClase(titulo),
-           titulo: titulo,
-           hora: hora,
-           canales: [],
-           _urls: new Set()
-         });
-       }
+        const lineas = entrada.split(/\r?\n/);
 
-       actual = eventos.get(clave);
-       continue;
-     }
+        const eventos = new Map();
 
-     const urlOriginal = extraerURL(linea);
+        let actual = null;
 
-     if (urlOriginal && actual) {
-       const url = new URL(urlOriginal);
+        let canalesContados = 0;
 
-       // Evitar canales duplicados
-       if (actual._urls.has(url.href)) continue;
+        // RECORRER TODAS LAS LÍNEAS
+        for (let i = 0; i < lineas.length; i++) {
 
-       const nombre = obtenerCanal(url.href);
-       const base64 = base64UTF8(url.href);
+            const linea = lineas[i].trim();
 
-       actual.canales.push({
-         nombre: nombre,
-         calidad: "720p",
-         url: "/eventos/eventos.html?r=" + base64
-       });
+            if (!linea) continue;
 
-       actual._urls.add(url.href);
-       canalesContados++;
-     }
-   }
+            // DETECTAR HORARIO Y PARTIDO
+            const partido = linea.match(
+                /^(\d{1,2}:\d{2})\s*-\s*(.+)$/
+            );
 
-   if (eventos.size === 0) {
-     throw new Error("No se encontraron eventos. Revisa el formato de hora y título.");
-   }
+            if (partido) {
 
-   const resultado = [...eventos.values()].map(evento => {
-     if (evento.canales.length === 0) {
-       throw new Error("El evento " + evento.titulo + " no tiene canales.");
-     }
+                const hora = partido[1].padStart(5, "0");
 
-     delete evento._urls;
-     return evento;
-   });
+                const titulo = partido[2].trim();
 
-   salida.value =
-     "const EVENTOS_DATA = " +
-     JSON.stringify(resultado, null, 4) +
-     ";";
+                const clave =
+                    hora + "|" + titulo.toLowerCase();
 
-   estado.textContent =
-     "✅ " + resultado.length + " eventos generados | " +
-     canalesContados + " canales agrupados.";
+                if (!eventos.has(clave)) {
 
- } catch (error) {
-   salida.value = "";
-   estado.textContent = "❌ " + error.message;
- }
+                    eventos.set(clave, {
+
+                        clase: obtenerClase(titulo),
+
+                        titulo: titulo,
+
+                        hora: hora,
+
+                        canales: [],
+
+                        _urls: new Set()
+
+                    });
+
+                }
+
+                actual = eventos.get(clave);
+
+                continue;
+
+            }
+
+
+            // DETECTAR ENLACES
+            const urlOriginal = extraerURL(linea);
+
+            if (urlOriginal && actual) {
+
+                const url = new URL(urlOriginal);
+
+                // EVITAR CANALES DUPLICADOS
+                if (actual._urls.has(url.href)) {
+                    continue;
+                }
+
+                const nombre = obtenerCanal(url.href);
+
+                const base64 = base64UTF8(url.href);
+
+                // AGREGAR CANAL
+                actual.canales.push({
+
+                    nombre: nombre,
+
+                    calidad: "720p",
+
+                    url:
+                    "/eventos/eventos.html?r=" + base64
+
+                });
+
+                actual._urls.add(url.href);
+
+                canalesContados++;
+
+            }
+
+        }
+
+
+        // CONSTRUIR RESULTADO
+        if (eventos.size === 0) {
+
+            throw new Error(
+                "No se encontraron eventos. Revisa el formato."
+            );
+
+        }
+
+        const resultado = [...eventos.values()].map(evento => {
+
+            if (evento.canales.length === 0) {
+
+                throw new Error(
+                    "El evento " + evento.titulo +
+                    " no tiene canales."
+                );
+
+            }
+
+            delete evento._urls;
+
+            return evento;
+
+        });
+
+
+        // GENERAR CÓDIGO FINAL
+        const codigo =
+            "const EVENTOS_DATA = " +
+            JSON.stringify(resultado, null, 4) +
+            ";";
+
+        salida.value = codigo;
+
+
+        estado.textContent =
+            "✅ " + resultado.length +
+            " eventos generados | " +
+            canalesContados +
+            " canales agrupados.";
+
+
+    } catch (error) {
+
+        salida.value = "";
+
+        estado.textContent =
+            "❌ " + error.message;
+
+    }
+
 }
 
+
+// COPIAR
 function copiar() {
- const salida = document.getElementById("salida");
 
- if (!salida.value) {
-   alert("Primero genera los eventos.");
-   return;
- }
+    const salida = document.getElementById("salida");
 
- navigator.clipboard.writeText(salida.value)
- .then(() => alert("¡Código copiado correctamente!"))
- .catch(() => {
-   salida.focus();
-   salida.select();
-   document.execCommand("copy");
-   alert("Código seleccionado para copiar.");
- });
+    if (!salida.value) {
+
+        alert("Primero genera los eventos.");
+
+        return;
+
+    }
+
+    navigator.clipboard.writeText(salida.value)
+
+        .then(() => {
+
+            alert("¡Código copiado correctamente!");
+
+        })
+
+        .catch(() => {
+
+            salida.focus();
+
+            salida.select();
+
+            document.execCommand("copy");
+
+            alert("Código seleccionado para copiar.");
+
+        });
+
 }
 
+
+// LIMPIAR
 function limpiar() {
- document.getElementById("entrada").value = "";
- document.getElementById("salida").value = "";
- document.getElementById("estado").textContent = "";
+
+    document.getElementById("entrada").value = "";
+
+    document.getElementById("salida").value = "";
+
+    document.getElementById("estado").textContent = "";
+
 }
 
 </script>
+
 </body>
 </html>
