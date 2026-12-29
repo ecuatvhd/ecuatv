@@ -47,6 +47,11 @@ const EVENTOS_DATA = [
                 "nombre": "NBA",
                 "calidad": "720p",
                 "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9bmJhMQ=="
+            },
+            {
+                "nombre": "NBA(Clarp)",
+                "calidad": "720p",
+                "url": "/ecuatv/canal2.html?stream=canal1 "
             }
         ]
     },
@@ -81,6 +86,11 @@ const EVENTOS_DATA = [
                 "nombre": "ESPN Deportes",
                 "calidad": "720p",
                 "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbmRlcG9ydGVz"
+            },
+            {
+                "nombre": "ESPN Deportes(Clarp)",
+                "calidad": "720p",
+                "url": "/ecuatv/canal2.html?stream=evento1"
             }
         ]
     },
