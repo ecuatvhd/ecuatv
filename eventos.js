@@ -59,9 +59,14 @@ const EVENTOS_DATA = [
                 "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjJhcg=="
             },
             {
-                "nombre": "ESPN 2",
+                "nombre": "ESPN 2(Clarp)",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjI="
+                "url": "/ecuatv/canal2.html?stream=espn2"
+            },
+            {
+                "nombre": "ESPN 2(hls)",
+                "calidad": "720p",
+                "url": "/ecuatv/canal3.html?stream=espn2"
             }
         ]
     },
