@@ -1,43 +1,5 @@
 const EVENTOS_DATA = [
-    {
-        "clase": "POR",
-        "titulo": "Primeira Liga: MarĂ­timo vs Sporting Braga",
-        "hora": "19:00",
-        "canales": [
-            {
-                "nombre": "DSports",
-                "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZHNwb3J0cw=="
-            },
-            {
-                "nombre": "DSports AR",
-                "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZHNwb3J0c2Fy"
-            }
-        ]
-    },
-    {
-        "clase": "POR",
-        "titulo": "Primeira Liga: Porto vs Nacional",
-        "hora": "21:45",
-        "canales": [
-            {
-                "nombre": "DSports",
-                "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZHNwb3J0cw=="
-            },
-            {
-                "nombre": "DSports AR",
-                "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZHNwb3J0c2Fy"
-            },
-            {
-                "nombre": "DSports AR (Clarp)",
-                "calidad": "720p",
-                "url": "/ecuatv/canal2.html?stream=dsportsar"
-            }
-        ]
-    },
+    
     {
         "clase": "NBA",
         "titulo": "NBA: Pelicans vs Raptors",
@@ -64,7 +26,12 @@ const EVENTOS_DATA = [
                 "nombre": "TNT Sports Premium",
                 "calidad": "720p",
                 "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9dG50YXI="
-            }
+            },
+             {
+                "nombre": "TNT Sports Premium(Clarp)",
+                "calidad": "720p",
+                "url": "/ecuatv/canal2.html?stream=evento1"
+            },
         ]
     },
     {
