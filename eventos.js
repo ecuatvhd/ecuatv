@@ -73,7 +73,7 @@ const EVENTOS_DATA = [
                 "calidad": "720p",
                 "url": "/ecuatv/canal3.html?stream=espn2"
             }
-        ]X 
+        ]
     },
     {
         "clase": "ENG",
