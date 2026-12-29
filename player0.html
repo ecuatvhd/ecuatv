@@ -261,7 +261,7 @@
     video.pause();
     video.removeAttribute('src');
     video.load();
-    video.muted = false;
+    video.muted = true;
     video.volume = Number(document.getElementById('volume').value || 1);
 
     if (video.canPlayType('application/vnd.apple.mpegurl')) {
