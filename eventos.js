@@ -1,87 +1,231 @@
 const EVENTOS_DATA = [
-    
     {
-        "clase": "NBA",
-        "titulo": "NBA: Pelicans vs Raptors",
-        "hora": "01:30",
+        "clase": "ENG",
+        "titulo": "Championship: Wrexham vs Blackburn Rovers",
+        "hora": "19:00",
         "canales": [
             {
-                "nombre": "NBA",
+                "nombre": "ESPN 5",
                 "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9bmJhMQ=="
+                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjU="
             },
             {
-                "nombre": "NBA(Clarp)",
+                "nombre": "ESPN 5(Clarp)",
                 "calidad": "720p",
-                "url": "/ecuatv/canal2.html?stream=canal1 "
+                "url": "/ecuatv/canal2.html?stream=espn5"
+            }
+        ]
+    },
+    {
+        "clase": "ENG",
+        "titulo": "Premier League: Hull City vs Leeds United",
+        "hora": "20:30",
+        "canales": [
+            {
+                "nombre": "Disney+",
+                "calidad": "720p",
+                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5MQ=="
+            },
+            {
+                "nombre": "Fox ONE",
+                "calidad": "720p",
+                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9Zm94b25lMQ=="
+            },
+            {
+                "nombre": "Fox ONE",
+                "calidad": "720p",
+                "url": "/ecuatv/canal3.html?stream=foxone1"
+            }
+        ]
+    },
+    {
+        "clase": "ENG",
+        "titulo": "Premier League: Tottenham Hotspur vs Brighton & Hove Albion",
+        "hora": "20:30",
+        "canales": [
+            {
+                "nombre": "Disney+",
+                "calidad": "720p",
+                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5Mg=="
+            },
+            {
+                "nombre": "Fox ONE",
+                "calidad": "720p",
+                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9Zm94b25lMg=="
+            },
+            {
+                "nombre": "ESPN 2 AR",
+                "calidad": "720p",
+                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjJhcg=="
+            },
+            {
+                "nombre": "ESPN 2",
+                "calidad": "720p",
+                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjI="
+            }
+        ]
+    },
+    {
+        "clase": "ENG",
+        "titulo": "Premier League: Everton vs Manchester City",
+        "hora": "21:15",
+        "canales": [
+            {
+                "nombre": "Disney+",
+                "calidad": "720p",
+                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5Mw=="
+            },
+            {
+                "nombre": "ESPN AR",
+                "calidad": "720p",
+                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbmFy"
+            },
+            {
+                "nombre": "ESPN",
+                "calidad": "720p",
+                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbg=="
+            },
+            {
+                "nombre": "Universo",
+                "calidad": "720p",
+                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9dW5pdmVyc28="
+            }
+        ]
+    },
+    {
+        "clase": "ENG",
+        "titulo": "Championship: Southampton vs West Ham United",
+        "hora": "21:15",
+        "canales": [
+            {
+                "nombre": "ESPN 5",
+                "calidad": "720p",
+                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjU="
+            }
+        ]
+    },
+    {
+        "clase": "POR",
+        "titulo": "Primeira Liga: Benfica vs Sporting CP",
+        "hora": "21:45",
+        "canales": [
+            {
+                "nombre": "DSports",
+                "calidad": "720p",
+                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZHNwb3J0cw=="
+            },
+            {
+                "nombre": "DSports AR",
+                "calidad": "720p",
+                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZHNwb3J0c2Fy"
             }
         ]
     },
     {
         "clase": "NBA",
-        "titulo": "NBA: Cavaliers vs Celtics",
+        "titulo": "NBA: Bulls vs Hawks",
+        "hora": "01:00",
+        "canales": [
+            {
+                "nombre": "NBA",
+                "calidad": "720p",
+                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9bmJhMQ=="
+            }
+        ]
+    },
+    {
+        "clase": "NBA",
+        "titulo": "NBA: Magic vs Hornets",
+        "hora": "01:00",
+        "canales": [
+            {
+                "nombre": "NBA",
+                "calidad": "720p",
+                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9bmJhMg=="
+            }
+        ]
+    },
+    {
+        "clase": "NBA",
+        "titulo": "NBA: Clippers vs Pacers",
+        "hora": "01:00",
+        "canales": [
+            {
+                "nombre": "NBA",
+                "calidad": "720p",
+                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9bmJhMw=="
+            }
+        ]
+    },
+    {
+        "clase": "NBA",
+        "titulo": "NBA: Heat vs Mavericks",
         "hora": "02:00",
         "canales": [
             {
                 "nombre": "TNT Sports Premium",
                 "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9dG50YXI="
-            },
-             {
-                "nombre": "TNT Sports Premium(Clarp)",
-                "calidad": "720p",
-                "url": "/ecuatv/canal2.html?stream=evento1"
-            },
-        ]
-    },
-    {
-        "clase": "NFL",
-        "titulo": "NFL: Giants vs Lions",
-        "hora": "02:15",
-        "canales": [
-            {
-                "nombre": "ESPN 2 AR",
-                "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjJhcg=="
-            },
-            {
-                "nombre": "ESPN 2",
-                "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjI="
-            },
-            {
-                "nombre": "ESPN Deportes",
-                "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbmRlcG9ydGVz"
-            },
-            {
-                "nombre": "ESPN Deportes(Clarp)",
-                "calidad": "720p",
-                "url": "/ecuatv/canal2.html?stream=evento1"
+                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9dG50YXI="
             }
         ]
     },
     {
         "clase": "NBA",
-        "titulo": "NBA: Warriors vs Suns",
-        "hora": "03:00",
+        "titulo": "NBA: Spurs vs Grizzlies",
+        "hora": "02:00",
+        "canales": [
+            {
+                "nombre": "IVC",
+                "calidad": "720p",
+                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9aXZj"
+            }
+        ]
+    },
+    {
+        "clase": "NBA",
+        "titulo": "NBA: Bucks vs Thunder",
+        "hora": "02:00",
         "canales": [
             {
                 "nombre": "NBA",
                 "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9bmJhMg=="
+                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9bmJhNA=="
             }
         ]
     },
     {
         "clase": "NBA",
-        "titulo": "NBA: Timberwolves vs Nuggets",
+        "titulo": "NBA: Nets vs Blazers",
+        "hora": "04:00",
+        "canales": [
+            {
+                "nombre": "NBA",
+                "calidad": "720p",
+                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9bmJhNQ=="
+            }
+        ]
+    },
+    {
+        "clase": "NBA",
+        "titulo": "NBA: 76ers vs Kings",
+        "hora": "04:00",
+        "canales": [
+            {
+                "nombre": "NBA",
+                "calidad": "720p",
+                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9bmJhNg=="
+            }
+        ]
+    },
+    {
+        "clase": "NBA",
+        "titulo": "NBA: Rockets vs Lakers",
         "hora": "04:30",
         "canales": [
             {
                 "nombre": "TNT Sports Premium",
                 "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9dG50YXI="
+                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9dG50YXI="
             }
         ]
     }
