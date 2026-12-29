@@ -54,6 +54,11 @@ const EVENTOS_DATA = [
                 "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9Zm94b25lMg=="
             },
             {
+                "nombre": "FoX ONE(hls)",
+                "calidad": "720p",
+                "url": "/ecuatv/canal3.html?stream=foxone2"
+            },
+            {
                 "nombre": "ESPN 2 AR",
                 "calidad": "720p",
                 "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjJhcg=="
@@ -68,7 +73,7 @@ const EVENTOS_DATA = [
                 "calidad": "720p",
                 "url": "/ecuatv/canal3.html?stream=espn2"
             }
-        ]
+        ]X 
     },
     {
         "clase": "ENG",
