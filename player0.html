@@ -3,18 +3,16 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#000000">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>DeportesTVHD</title>
 
-<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17"></script>
 
 <style>
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
 }
 
 html, body {
@@ -25,57 +23,35 @@ html, body {
     font-family: Arial, sans-serif;
 }
 
-#player {
-    position: fixed;
-    inset: 0;
+.player {
+    position: relative;
     width: 100%;
     height: 100%;
     background: #000;
     overflow: hidden;
-    color: white;
 }
 
-#video {
+video {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: fill;
     background: #000;
 }
 
-#player:fullscreen,
-#player:-webkit-full-screen {
-    width: 100%;
-    height: 100%;
-    background: #000;
-}
-
-#player:fullscreen #video,
-#player:-webkit-full-screen #video {
-    object-fit: cover !important;
-}
-
-#controls {
+.controls {
     position: absolute;
     inset: 0;
     z-index: 5;
-    background: linear-gradient(
-        to bottom,
-        rgba(0,0,0,.55),
-        transparent 25%,
-        transparent 65%,
-        rgba(0,0,0,.75)
-    );
+    color: white;
     opacity: 1;
-    visibility: visible;
-    transition: opacity .3s ease, visibility .3s ease;
+    transition: opacity .25s ease;
+    pointer-events: none;
 }
 
-#controls.hidden {
+.controls.hidden {
     opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
 }
 
 .top {
@@ -83,59 +59,52 @@ html, body {
     top: 0;
     left: 0;
     right: 0;
-    height: 75px;
-    padding: 15px 20px;
+    padding: 18px;
     display: flex;
-    justify-content: flex-start;
     align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(to bottom, rgba(0,0,0,.75), transparent);
 }
 
-.icon-btn {
-    width: 44px;
-    height: 44px;
-    border: none;
-    border-radius: 50%;
-    background: rgba(25,25,25,.65);
+.back {
+    border: 0;
+    background: transparent;
     color: white;
-    font-size: 27px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    font-size: 28px;
     cursor: pointer;
-}
-
-#backBtn {
+    pointer-events: auto;
     display: none;
 }
 
-.center-controls {
+.live {
+    color: white;
+    background: #e50914;
+    border-radius: 4px;
+    padding: 5px 9px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.center {
     position: absolute;
     top: 50%;
     left: 50%;
-    transform: translate(-50%,-50%);
+    transform: translate(-50%, -50%);
     display: flex;
     align-items: center;
     gap: 65px;
 }
 
-.seek-btn {
-    border: none;
-    background: transparent;
+.center button {
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0,0,0,.45);
     color: white;
-    width: 65px;
-    height: 65px;
+    font-size: 24px;
     cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    font-size: 30px;
-}
-
-.seek-btn span {
-    font-size: 12px;
-    font-weight: bold;
+    pointer-events: auto;
 }
 
 .bottom {
@@ -143,158 +112,74 @@ html, body {
     bottom: 0;
     left: 0;
     right: 0;
-    padding: 20px 25px 22px;
-}
-
-.channel-info {
+    min-height: 85px;
+    padding: 18px 70px 18px 18px;
+    background: linear-gradient(to top, rgba(0,0,0,.85), transparent);
     display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 17px;
-}
-
-.channel-logo {
-    width: 43px;
-    height: 43px;
-    border-radius: 8px;
-    background: rgba(255,255,255,.15);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-weight: bold;
-    font-size: 15px;
+    align-items: flex-end;
 }
 
 .channel-title {
+    color: white;
     font-size: 17px;
     font-weight: bold;
 }
 
-.live {
+.fullscreen {
+    position: absolute;
+    right: 16px;
+    bottom: 20px;
+    z-index: 10;
+    width: 42px;
+    height: 42px;
+    border: 0;
+    border-radius: 50%;
     color: white;
-    background: #e50914;
-    padding: 5px 9px;
-    border-radius: 3px;
-    font-size: 10px;
-    font-weight: bold;
-    letter-spacing: 1px;
+    background: rgba(0,0,0,.65);
+    font-size: 22px;
+    cursor: pointer;
+    pointer-events: auto;
 }
 
-.progress-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+.progress-area {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: rgba(255,255,255,.25);
 }
 
 .progress {
-    flex: 1;
-    height: 4px;
-    background: rgba(255,255,255,.35);
-    border-radius: 5px;
-    position: relative;
-    cursor: pointer;
-}
-
-.progress-fill {
-    width: 0%;
     height: 100%;
-    background: #168cff;
-    border-radius: 5px;
-    position: relative;
+    width: 0%;
+    background: #e50914;
 }
 
-.progress-fill::after {
-    content: "";
-    position: absolute;
-    right: -5px;
-    top: -4px;
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: #168cff;
+.player:fullscreen {
+    width: 100vw;
+    height: 100vh;
+    background: #000;
 }
 
-.time {
-    font-size: 11px;
-    color: white;
-    min-width: 35px;
+.player:fullscreen video {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
 }
 
-.fullscreen-bottom {
-    position: absolute;
-    right: 25px;
-    bottom: 85px;
-    width: 48px;
-    height: 48px;
-    border: none;
-    border-radius: 50%;
-    background: rgba(25,25,25,.75);
-    color: white;
-    font-size: 27px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-}
-
-#loading {
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(0,0,0,.25);
-    pointer-events: none;
-}
-
-.spinner {
-    width: 42px;
-    height: 42px;
-    border: 4px solid rgba(255,255,255,.2);
-    border-top-color: white;
-    border-radius: 50%;
-    animation: spin .8s linear infinite;
-}
-
-@keyframes spin {
-    to { transform: rotate(360deg); }
-}
-
-#message {
-    position: absolute;
-    z-index: 10;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%,-50%);
-    text-align: center;
-    font-size: 14px;
-    background: rgba(0,0,0,.85);
-    padding: 14px 20px;
-    border-radius: 8px;
-    max-width: 85%;
-}
-
-#message:empty {
-    display: none;
+.player:fullscreen .controls {
+    width: 100%;
+    height: 100%;
 }
 
 @media (orientation: landscape) {
-    .top {
-        padding: 10px 25px;
+    video {
+        object-fit: fill;
     }
 
-    .bottom {
-        padding: 12px 30px 18px;
-    }
-
-    .channel-info {
-        margin-bottom: 12px;
-    }
-
-    .fullscreen-bottom {
-        right: 30px;
-        bottom: 95px;
+    .player:fullscreen video {
+        object-fit: fill;
     }
 }
 </style>
@@ -302,573 +187,248 @@ html, body {
 
 <body>
 
-<div id="player">
+<div class="player" id="player">
 
     <video id="video"
+        autoplay
         playsinline
         webkit-playsinline
-        autoplay
         preload="auto">
     </video>
 
-    <div id="loading">
-        <div class="spinner"></div>
-    </div>
-
-    <div id="controls">
+    <div class="controls" id="controls">
 
         <div class="top">
-            <button class="icon-btn" id="backBtn"
-                aria-label="Regresar">‹</button>
+            <button class="back" id="backBtn">‹</button>
+            <span class="live">EN VIVO</span>
         </div>
 
-        <div class="center-controls">
-
-            <button class="seek-btn" id="rewindBtn">
-                ↶
-                <span>5 SEG</span>
-            </button>
-
-            <button class="seek-btn" id="forwardBtn">
-                ↷
-                <span>10 SEG</span>
-            </button>
-
+        <div class="center">
+            <button id="rewind">↶ 5</button>
+            <button id="forward">10 ↷</button>
         </div>
 
         <div class="bottom">
-
-            <div class="channel-info">
-                <div class="channel-logo" id="channelLogo">TV</div>
-
-                <div class="channel-title" id="channelTitle">
-                    Cargando...
-                </div>
-
-                <div class="live">EN VIVO</div>
+            <div class="channel-title" id="channelTitle">
+                Cargando...
             </div>
-
-            <div class="progress-row">
-                <span class="time" id="currentTime">LIVE</span>
-
-                <div class="progress" id="progress">
-                    <div class="progress-fill" id="progressFill"></div>
-                </div>
-
-                <span class="time" id="duration">LIVE</span>
-            </div>
-
         </div>
 
-        <button id="fullscreenBtn" class="fullscreen-bottom"
-            aria-label="Pantalla completa">⛶</button>
+        <div class="progress-area">
+            <div class="progress" id="progress"></div>
+        </div>
 
     </div>
 
-    <div id="message"></div>
+    <button class="fullscreen" id="fullscreenBtn">⛶</button>
 
 </div>
 
 <script>
-"use strict";
-
-// =====================================
-// CONFIGURACIÓN
-// =====================================
-
-const JSON_URL =
-"https://ecuatvhd.github.io/ecuatv/canales.json";
-
-const HIDE_TIME = 4000;
-
-const params = new URLSearchParams(location.search);
-
-const streamName = params.get("stream");
-
 const video = document.getElementById("video");
 const player = document.getElementById("player");
 const controls = document.getElementById("controls");
-const loading = document.getElementById("loading");
-const message = document.getElementById("message");
-
-const channelTitle = document.getElementById("channelTitle");
-const channelLogo = document.getElementById("channelLogo");
-
+const title = document.getElementById("channelTitle");
 const progress = document.getElementById("progress");
-const progressFill = document.getElementById("progressFill");
-const currentTime = document.getElementById("currentTime");
-const duration = document.getElementById("duration");
+const fullscreenBtn = document.getElementById("fullscreenBtn");
+const backBtn = document.getElementById("backBtn");
 
 let hls = null;
 let hideTimer = null;
 
-// =====================================
-// DETECTAR APPCREATOR24
-// =====================================
-
-const isApp =
-    params.get("app") === "1" ||
-    /AppCreator24|appcreator/i.test(navigator.userAgent);
-
-const backBtn = document.getElementById("backBtn");
-
-backBtn.style.display = isApp ? "flex" : "none";
-
-// =====================================
-// MENSAJES
-// =====================================
-
-function showMessage(text) {
-    message.textContent = text;
-}
-
-function hideMessage() {
-    message.textContent = "";
-}
-
-function showLoading(show) {
-    loading.style.display = show ? "flex" : "none";
-}
-
-// =====================================
-// TIEMPO
-// =====================================
-
-function formatTime(seconds) {
-    if (!Number.isFinite(seconds)) return "00:00";
-
-    const minutes = Math.floor(seconds / 60);
-    const secs = Math.floor(seconds % 60);
-
-    return String(minutes).padStart(2,"0") + ":" +
-           String(secs).padStart(2,"0");
-}
-
-// =====================================
-// CARGAR JSON
-// =====================================
-
-async function loadChannel() {
-
-    if (!streamName) {
-        showLoading(false);
-        showMessage("Falta el parámetro stream.");
-        return;
-    }
-
-    try {
-
-        const response = await fetch(
-            JSON_URL + "?t=" + Date.now(),
-            { cache: "no-store" }
-        );
-
-        if (!response.ok) {
-            throw new Error("Error consultando GitHub.");
-        }
-
-        const channels = await response.json();
-        const channel = channels[streamName];
-
-        if (!channel) {
-            throw new Error("Canal no encontrado.");
-        }
-
-        if (!channel.src || !channel.src.trim()) {
-            throw new Error("Este canal no tiene transmisión disponible.");
-        }
-
-        channelTitle.textContent = channel.titulo || streamName;
-
-        channelLogo.textContent =
-            (channel.titulo || streamName)
-            .substring(0,3).toUpperCase();
-
-        playStream(channel.src);
-
-    } catch(error) {
-
-        showLoading(false);
-        showMessage(error.message);
-
-    }
-}
-
-// =====================================
-// REPRODUCCIÓN HLS
-// =====================================
-
-function playStream(url) {
-
-    showLoading(true);
-    hideMessage();
-
-    video.muted = false;
-    video.volume = 1;
-
-    if (hls) {
-        hls.destroy();
-        hls = null;
-    }
-
-    video.pause();
-    video.removeAttribute("src");
-    video.load();
-
-    if (window.Hls && Hls.isSupported()) {
-
-        hls = new Hls({
-            enableWorker: true,
-            lowLatencyMode: true,
-            backBufferLength: 30
-        });
-
-        hls.loadSource(url);
-        hls.attachMedia(video);
-
-        hls.on(Hls.Events.MANIFEST_PARSED, function() {
-
-            video.play().catch(function() {
-                showLoading(false);
-                showMessage(
-                    "La aplicación bloqueó el inicio automático con sonido."
-                );
-            });
-
-        });
-
-        hls.on(Hls.Events.ERROR, function(event, data) {
-
-            if (!data.fatal) return;
-
-            if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
-                showLoading(false);
-                showMessage("Error de conexión con la transmisión.");
-            } else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
-                hls.recoverMediaError();
-            } else {
-                showLoading(false);
-                showMessage("No se pudo reproducir el canal.");
-                hls.destroy();
-                hls = null;
-            }
-
-        });
-
-    } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
-
-        video.src = url;
-
-        video.addEventListener("loadedmetadata", function() {
-
-            video.play().catch(function() {
-                showLoading(false);
-                showMessage("La reproducción automática fue bloqueada.");
-            });
-
-        }, { once: true });
-
-    } else {
-
-        showLoading(false);
-        showMessage("Este dispositivo no admite reproducción HLS.");
-
-    }
-}
-
-// =====================================
-// ESTADO DEL VÍDEO
-// =====================================
-
-video.addEventListener("playing", function() {
-    showLoading(false);
-    hideMessage();
-});
-
-video.addEventListener("waiting", function() {
-    showLoading(true);
-});
-
-video.addEventListener("canplay", function() {
-    showLoading(false);
-});
-
-video.addEventListener("error", function() {
-    showLoading(false);
-});
-
-// =====================================
-// CONTROLES
-// =====================================
+const params = new URLSearchParams(location.search);
+const channelId = params.get("stream");
 
 function showControls() {
-
     controls.classList.remove("hidden");
 
     clearTimeout(hideTimer);
 
-    if (!video.paused) {
-
-        hideTimer = setTimeout(function() {
-            controls.classList.add("hidden");
-        }, HIDE_TIME);
-
-    }
-}
-
-function toggleControls() {
-
-    if (controls.classList.contains("hidden")) {
-        showControls();
-    } else {
+    hideTimer = setTimeout(() => {
         controls.classList.add("hidden");
-        clearTimeout(hideTimer);
-    }
-
+    }, 4000);
 }
 
-player.addEventListener("click", function(event) {
+function tryPlay() {
+    video.muted = false;
+    video.volume = 1;
 
-    if (event.target.closest("button") ||
-        event.target.closest("#progress")) {
-        return;
+    const attempt = video.play();
+
+    if (attempt && typeof attempt.catch === "function") {
+        attempt.catch(() => {
+            // No mostrar mensajes si la aplicación bloquea el autoplay.
+        });
     }
-
-    toggleControls();
-
-});
-
-// =====================================
-// BUSCAR POSICIÓN
-// =====================================
+}
 
 function seekBy(seconds) {
-
     try {
-
         if (video.seekable && video.seekable.length > 0) {
-
             const start = video.seekable.start(0);
-            const end = video.seekable.end(
-                video.seekable.length - 1
-            );
+            const end = video.seekable.end(video.seekable.length - 1);
 
             video.currentTime = Math.max(
                 start,
                 Math.min(end, video.currentTime + seconds)
             );
-
         } else if (Number.isFinite(video.duration)) {
-
             video.currentTime = Math.max(
                 0,
                 Math.min(video.duration, video.currentTime + seconds)
             );
-
-        } else {
-
-            showMessage("Esta transmisión no permite retroceder.");
-            setTimeout(hideMessage, 1800);
-
         }
-
-    } catch(error) {
-        showMessage("No se puede cambiar la posición.");
-        setTimeout(hideMessage, 1800);
-    }
-
-    showControls();
+    } catch (e) {}
 }
 
-document.getElementById("rewindBtn").onclick = function(event) {
-    event.stopPropagation();
+document.getElementById("rewind").addEventListener("click", (e) => {
+    e.stopPropagation();
     seekBy(-5);
-};
-
-document.getElementById("forwardBtn").onclick = function(event) {
-    event.stopPropagation();
-    seekBy(10);
-};
-
-// =====================================
-// BARRA DE PROGRESO
-// =====================================
-
-function updateProgress() {
-
-    const ranges = video.seekable;
-
-    if (ranges && ranges.length > 0) {
-
-        const start = ranges.start(0);
-        const end = ranges.end(ranges.length - 1);
-
-        const percent = end > start
-            ? ((video.currentTime - start) / (end - start)) * 100
-            : 0;
-
-        progressFill.style.width =
-            Math.max(0, Math.min(100, percent)) + "%";
-
-        currentTime.textContent = "LIVE";
-        duration.textContent = "LIVE";
-
-    } else if (Number.isFinite(video.duration) &&
-               video.duration > 0) {
-
-        progressFill.style.width =
-            (video.currentTime / video.duration) * 100 + "%";
-
-        currentTime.textContent = formatTime(video.currentTime);
-        duration.textContent = formatTime(video.duration);
-
-    }
-
-}
-
-video.addEventListener("timeupdate", updateProgress);
-video.addEventListener("durationchange", updateProgress);
-
-progress.addEventListener("click", function(event) {
-
-    const rect = progress.getBoundingClientRect();
-
-    const percent = Math.max(0, Math.min(
-        1,
-        (event.clientX - rect.left) / rect.width
-    ));
-
-    try {
-
-        if (video.seekable && video.seekable.length > 0) {
-
-            const start = video.seekable.start(0);
-            const end = video.seekable.end(
-                video.seekable.length - 1
-            );
-
-            video.currentTime = start + (end - start) * percent;
-
-        } else if (Number.isFinite(video.duration)) {
-
-            video.currentTime = video.duration * percent;
-
-        }
-
-    } catch(error) {}
-
     showControls();
-
 });
 
-// =====================================
-// PANTALLA COMPLETA
-// =====================================
+document.getElementById("forward").addEventListener("click", (e) => {
+    e.stopPropagation();
+    seekBy(10);
+    showControls();
+});
 
-async function enterFullscreen() {
-
+async function toggleFullscreen() {
     try {
-
-        if (!document.fullscreenElement &&
-            !document.webkitFullscreenElement) {
-
+        if (!document.fullscreenElement) {
             if (player.requestFullscreen) {
                 await player.requestFullscreen();
             } else if (player.webkitRequestFullscreen) {
                 player.webkitRequestFullscreen();
-            } else {
-                showMessage("Pantalla completa no disponible.");
-                setTimeout(hideMessage, 1800);
-                return;
             }
 
+            if (screen.orientation && screen.orientation.lock) {
+                screen.orientation.lock("landscape").catch(() => {});
+            }
+        } else {
+            await document.exitFullscreen();
         }
-
-        if (screen.orientation &&
-            screen.orientation.lock) {
-
-            await screen.orientation.lock("landscape")
-                .catch(function(){});
-
-        }
-
-    } catch(error) {
-
-        showMessage("No se pudo activar pantalla completa.");
-        setTimeout(hideMessage, 1800);
-
-    }
-
-    showControls();
+    } catch (e) {}
 }
 
-document.getElementById("fullscreenBtn").onclick =
-function(event) {
+fullscreenBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    toggleFullscreen();
+    showControls();
+});
 
-    event.stopPropagation();
+document.addEventListener("fullscreenchange", () => {
+    fullscreenBtn.textContent =
+        document.fullscreenElement ? "⛶" : "⛶";
+});
 
-    if (document.fullscreenElement ||
-        document.webkitFullscreenElement) {
+function updateProgress() {
+    try {
+        if (
+            Number.isFinite(video.duration) &&
+            video.duration > 0
+        ) {
+            progress.style.width =
+                (video.currentTime / video.duration * 100) + "%";
+        } else {
+            progress.style.width = "100%";
+        }
+    } catch (e) {}
+}
 
-        if (document.exitFullscreen) {
-            document.exitFullscreen();
-        } else if (document.webkitExitFullscreen) {
-            document.webkitExitFullscreen();
+video.addEventListener("timeupdate", updateProgress);
+video.addEventListener("canplay", tryPlay);
+video.addEventListener("playing", showControls);
+
+async function loadChannel() {
+    if (!channelId) {
+        title.textContent = "";
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            "https://ecuatvhd.github.io/ecuatv/canales.json",
+            { cache: "no-store" }
+        );
+
+        if (!response.ok) return;
+
+        const channels = await response.json();
+        const channel = channels[channelId];
+
+        if (!channel || !channel.src) return;
+
+        title.textContent = channel.titulo || channelId;
+
+        video.muted = false;
+        video.volume = 1;
+
+        if (channel.src.includes(".m3u8")) {
+            if (video.canPlayType("application/vnd.apple.mpegurl")) {
+                video.src = channel.src;
+                video.load();
+                tryPlay();
+
+            } else if (Hls.isSupported()) {
+                hls = new Hls({
+                    enableWorker: true,
+                    lowLatencyMode: true
+                });
+
+                hls.loadSource(channel.src);
+                hls.attachMedia(video);
+
+                hls.on(Hls.Events.MANIFEST_PARSED, () => {
+                    tryPlay();
+                });
+
+                hls.on(Hls.Events.LEVEL_LOADED, () => {
+                    tryPlay();
+                });
+
+            } else {
+                video.src = channel.src;
+                video.load();
+                tryPlay();
+            }
+        } else {
+            video.src = channel.src;
+            video.load();
+            tryPlay();
         }
 
-    } else {
-        enterFullscreen();
+    } catch (error) {
+        // Sin mensajes emergentes.
     }
+}
 
-};
+// Mostrar flecha únicamente cuando se añade app=1 a la URL.
+if (params.get("app") === "1") {
+    backBtn.style.display = "block";
+}
 
-// =====================================
-// CAMBIO DE PANTALLA
-// =====================================
-
-document.addEventListener("fullscreenchange", function() {
-
-    if (document.fullscreenElement) {
-        video.style.objectFit = "cover";
-    } else {
-        video.style.objectFit = "contain";
-    }
-
-    showControls();
-
+backBtn.addEventListener("click", () => {
+    history.back();
 });
 
-document.addEventListener("webkitfullscreenchange", function() {
-
-    const full = !!document.webkitFullscreenElement;
-
-    video.style.objectFit = full ? "cover" : "contain";
+player.addEventListener("click", (e) => {
+    if (
+        e.target === fullscreenBtn ||
+        e.target === backBtn ||
+        e.target.closest("#rewind") ||
+        e.target.closest("#forward")
+    ) return;
 
     showControls();
-
 });
 
-// =====================================
-// REGRESAR APPCREATOR24
-// =====================================
-
-backBtn.onclick = function(event) {
-
-    event.stopPropagation();
-
-    if (!isApp) return;
-
-    location.href = "exitos";
-
-};
-
-// =====================================
-// INICIAR
-// =====================================
+document.addEventListener("touchstart", () => {
+    showControls();
+}, { passive: true });
 
 showControls();
 loadChannel();
-
 </script>
 
 </body>
