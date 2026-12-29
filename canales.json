@@ -223,20 +223,19 @@
     "titulo": "foxone1",
     "src": "https://99.envivos85x.beer/foxone1/mono.m3u8?token=c90ca2d1b57cca802dcf0d7a47f64bce290695d2-42-1798583467-1798565467"
   },
-  "evento": {
-    "titulo": "Evento ",
+  "evento2": {
+    "titulo": "Evento 2",
     "src": "https://99.envivos85x.beer/dsports/mono.m3u8?token=7a30ff165d577753c8e0ce90ac5ce0036b0504e0-f2-1798578125-1798560125"
   },
-  },
-  "evento": {
-    "titulo": "Evento ",
+  "evento3": {
+    "titulo": "Evento 3",
     "src": "https://99.envivos85x.beer/dsports/mono.m3u8?token=7a30ff165d577753c8e0ce90ac5ce0036b0504e0-f2-1798578125-1798560125"
   },
-  "evento": {
-    "titulo": "Evento ",
+  "evento4": {
+    "titulo": "Evento 4",
     "src": "https://99.envivos85x.beer/dsports/mono.m3u8?token=7a30ff165d577753c8e0ce90ac5ce0036b0504e0-f2-1798578125-1798560125"
   }
-
+}
 
 
 
