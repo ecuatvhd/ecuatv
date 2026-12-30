@@ -12,7 +12,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "ESPN 5(Clarp)",
                 "calidad": "720p",
-                "url": "https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/clients/dash-sd/enc/hubonmgf5k/out/v1/10560d92577e4917973aa4624124ecd6/cenc-sd.mpd&k1=45bbd582f220f438f896450d8306a3f2&k2=582c6ba7f64bbc0f2d91c6b0c265760c"
+                "url": "https://m90play2026.blogspot.com/p/520365.html?url=https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/clients/dash-sd/enc/hubonmgf5k/out/v1/10560d92577e4917973aa4624124ecd6/cenc-sd.mpd&k1=45bbd582f220f438f896450d8306a3f2&k2=582c6ba7f64bbc0f2d91c6b0c265760c"
             }
         ]
     },
@@ -29,7 +29,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "Fox ONE",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9Zm94b25lMQ=="
+                "url": "https://hls.auraplay.cfd/live/sportsnet-one-fhd/index.m3u8?_=1798613319046"
             },
             {
                 "nombre": "Fox ONE",
