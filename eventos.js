@@ -24,7 +24,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "Disney+",
                 "calidad": "720p",
-                "url": "https://fhlsport957.cdq805neth.xyz/token-JBMuyLGRLP-G6DcsyvY5mzmFlMOGjS7jbXH8laZJQzWhsLWfHURfFIguqAtJWU8GRn3BwzNpm_lxepZMUwEY6ZlgTk6xPQ..b/cfall/s2001/v3b/31n90614nUE0pQbiY3OfLKxhZGO4p3EgZl50o3N%3D/hedy/sx_1054421/index.m3u8"
+                "url": "https://deportes.ksdjugfssddeports.com/latam/23/tracks-v1a1/mono.m3u8?token=7812b26aea41fbaff112a7a504b48f29c45daa39-40af30cc220adb7358749675b3ab5a1e-1798623390-1798612590"
             },
             {
                 "nombre": "Fox ONE",
