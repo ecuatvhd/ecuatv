@@ -2,7 +2,7 @@
 {
   "canal1": {
     "titulo": "Canal 1",
-    "src": "https://99.envivos85x.beer/nba1/mono.m3u8?token=0ceddd2e7562dd71fd06bb6d675ab2decb319159-18-1798522659-1798504659",
+    "src": "https://99.envivos85x.beer/espn2/mono.m3u8?token=8ac81b93ce6710d5b581fc273bce27a2cd01bd00-40-1798620026-1798602026",
     "id": "ytaqg8sd"
   },
   "evento1": {
@@ -36,7 +36,7 @@
   },
   "dsportsar": {
     "titulo": "dsportsar",
-    "src": "https://99.envivos85x.beer/dsportsar/mono.m3u8?token=872178743d4c19be67407c0a61365db5b57a3684-a6-1798507746-1798489746",
+    "src": "https://99.envivos85x.beer/espn2/mono.m3u8?token=8ac81b93ce6710d5b581fc273bce27a2cd01bd00-40-1798620026-1798602026",
     "id": "ytaqg8sd"
   },
   "nombre": {
