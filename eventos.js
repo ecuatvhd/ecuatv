@@ -12,7 +12,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "ESPN 5(Clarp)",
                 "calidad": "720p",
-                "url": "/ecuatv/canal2.html?stream=espn5"
+                "url": "https://probandocosasaqui1234567890.blogspot.com/p/exo.html?Id=ESPN3VE"
             }
         ]
     },
