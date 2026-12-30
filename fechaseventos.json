@@ -106,7 +106,12 @@ const EVENTOS_DATA = [
             {
                 "nombre": "TNT Sports Premium",
                 "calidad": "720p",
-                "url": "/eventos2.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9dG50YXI="
+                "url": "https://ecuatvhd.github.io/eventos2.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjU="
+            },
+            {
+                "nombre": "TNT Sports Premium(obs)",
+                "calidad": "720p",
+                "url": "https://99.envivos85x.beer/espn2/mono.m3u8?token=c6f7e74e2c0188c23a83ffa0336c84dc2c28953d-94-1798616353-1798598353"
             }
         ]
     }
