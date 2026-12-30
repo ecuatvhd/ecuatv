@@ -1,155 +1,220 @@
 
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Generador ECUATVHD</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:18px;background:#080808;color:#fff;font:16px Arial}
-.wrap{max-width:900px;margin:auto}
-h1{color:#e8d9b5}
-p{color:#bbb;line-height:1.5}
-.panel{background:#181818;border:1px solid #333;border-radius:12px;padding:16px;margin:16px 0}
-textarea{width:100%;min-height:220px;background:#050505;color:#fff;border:1px solid #555;border-radius:8px;padding:12px;font:13px monospace}
-button{background:#e8d9b5;color:#111;border:0;border-radius:8px;padding:12px 15px;font-weight:bold;margin:7px 5px 0 0}
-.event{display:grid;grid-template-columns:1fr 180px;gap:12px;padding:12px 0;border-bottom:1px solid #333}
+body{margin:0;padding:16px;background:#080808;color:white;font-family:Arial,sans-serif}
+main{max-width:900px;margin:auto}
+h2{color:#e8d9b5}
+.panel{background:#181818;border:1px solid #333;border-radius:12px;padding:16px;margin:15px 0}
+textarea{width:100%;height:230px;background:#050505;color:white;border:1px solid #555;border-radius:8px;padding:12px;font:13px monospace;resize:vertical}
+button{background:#e8d9b5;color:#111;border:0;border-radius:7px;padding:13px;font-weight:bold;margin:8px 5px 5px 0;cursor:pointer}
+button:active{opacity:.7}
+.info{color:#aaa;font-size:14px;line-height:1.5}
+.event{padding:12px 0;border-bottom:1px solid #333}
 .event small{display:block;color:#aaa;margin-top:5px}
-input[type=date]{width:100%;padding:10px;background:#080808;color:#fff;border:1px solid #555;border-radius:7px}
-.out{white-space:pre-wrap;color:#e8d9b5;font-size:13px}
-@media(max-width:550px){.event{grid-template-columns:1fr}}
+.out{white-space:pre-wrap;color:#e8d9b5;font-size:13px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
-<main class="wrap">
-<h1>ECUATVHD — Generador de eventos</h1>
-<p>Pega tu bloque const EVENTOS_DATA. Se crearán eventos2.js y fechas_eventos.json. Los eventos originales no se modifican.</p>
+<main>
+
+<h2>⚽ ECUATVHD - Generador de eventos</h2>
 
 <section class="panel">
-<b>1. Pega tus eventos</b>
-<textarea id="src" placeholder="const EVENTOS_DATA = [ ... ];"></textarea>
-<button id="parse">CARGAR EVENTOS</button>
-<div id="msg" class="out"></div>
+<h3>1. Pegar eventos originales</h3>
+<p class="info">Pega tu código completo const EVENTOS_DATA = [...];</p>
+<textarea id="entrada" placeholder="const EVENTOS_DATA = [
+{
+  ... 
+}
+];"></textarea>
+<button onclick="cargarEventos()">CARGAR EVENTOS</button>
+<div id="mensaje" class="out"></div>
 </section>
 
 <section class="panel">
-<b>2. Asigna la fecha de cada partido (fecha de Ecuador)</b>
-<div id="list">Primero carga los eventos.</div>
+<h3>2. Eventos cargados</h3>
+<p class="info">Todos los eventos recibirán automáticamente la fecha actual de Ecuador.</p>
+<div id="fecha"></div>
+<div id="lista">Todavía no hay eventos cargados.</div>
 </section>
 
 <section class="panel">
-<b>3. Generar archivos</b>
-<p>Las URL se convertirán de eventos.html a eventos2.html, manteniendo exactamente el parámetro r y su contenido.</p>
-<button id="make">GENERAR Y DESCARGAR LOS 2 ARCHIVOS</button>
-<div id="result" class="out"></div>
+<h3>3. Generar archivos</h3>
+<button onclick="generar()">GENERAR Y DESCARGAR LOS 2 ARCHIVOS</button>
+<div id="resultado" class="out"></div>
 </section>
 
 <section class="panel">
-<b>4. Copiar contenido</b>
-<button id="copyjs">COPIAR eventos2.js</button>
-<button id="copyjson">COPIAR fechas_eventos.json</button>
-<textarea id="jsout" placeholder="Aquí aparecerá eventos2.js"></textarea>
-<textarea id="jsonout" placeholder="Aquí aparecerá fechas_eventos.json"></textarea>
+<h3>4. Copiar archivos</h3>
+<button onclick="copiar('salidaJS')">COPIAR eventos2.js</button>
+<textarea id="salidaJS" placeholder="Aquí aparecerá eventos2.js"></textarea>
+
+<button onclick="copiar('salidaJSON')">COPIAR fechas_eventos.json</button>
+<textarea id="salidaJSON" placeholder="Aquí aparecerá fechas_eventos.json"></textarea>
 </section>
+
 </main>
 
 <script>
-let data=[],jsText='',jsonText='';
-const $=id=>document.getElementById(id);
+let eventos = [];
 
-function parseInput(s){
- const a=s.indexOf('['),b=s.lastIndexOf(']');
- if(a<0||b<a)throw Error('No se encontró el array [ ... ].');
- const x=JSON.parse(s.slice(a,b+1));
- if(!Array.isArray(x))throw Error('El contenido no es una lista.');
- return x;
+function fechaEcuador(){
+ return new Intl.DateTimeFormat('en-CA',{
+  timeZone:'America/Guayaquil',
+  year:'numeric',
+  month:'2-digit',
+  day:'2-digit'
+ }).format(new Date());
 }
 
-$('parse').onclick=()=>{
- try{
-  data=parseInput($('src').value);
-  if(!data.length)throw Error('La lista está vacía.');
-  const seen=new Set();
-  data.forEach((e,i)=>{
-   if(!e.titulo||!e.hora||!Array.isArray(e.canales))
-    throw Error('Evento '+(i+1)+': faltan título, hora o canales.');
-   if(seen.has(e.titulo))throw Error('Título repetido: '+e.titulo);
-   seen.add(e.titulo);
-  });
-  $('list').innerHTML='';
-  data.forEach((e,i)=>{
-   const row=document.createElement('div');
-   row.className='event';
-   const info=document.createElement('div');
-   const title=document.createElement('b');
-   title.textContent=e.titulo;
-   const meta=document.createElement('small');
-   meta.textContent='Hora '+e.hora+' · '+e.canales.length+' canal(es)';
-   info.append(title,meta);
-   const date=document.createElement('input');
-   date.type='date';
-   date.required=true;
-   date.dataset.i=i;
-   row.append(info,date);
-   $('list').append(row);
-  });
-  $('msg').textContent='Correcto: '+data.length+' eventos cargados.';
- }catch(e){
-  $('msg').textContent='Error: '+e.message;
- }
-};
+function mostrarFecha(){
+ const f=fechaEcuador();
+ document.getElementById('fecha').textContent=
+ 'Fecha automática: '+f+' (Ecuador)';
+}
 
-function download(name,content){
- const u=URL.createObjectURL(new Blob([content],{type:'application/json;charset=utf-8'}));
+mostrarFecha();
+
+function cargarEventos(){
+ const entrada=document.getElementById('entrada').value;
+
+ try{
+  const inicio=entrada.indexOf('[');
+  const final=entrada.lastIndexOf(']');
+
+  if(inicio===-1 || final===-1 || final<inicio)
+   throw new Error('No se encontró el array de eventos.');
+
+  eventos=JSON.parse(entrada.substring(inicio,final+1));
+
+  if(!Array.isArray(eventos)||eventos.length===0)
+   throw new Error('No hay eventos para cargar.');
+
+  eventos.forEach((e,i)=>{
+   if(!e.titulo || !e.hora || !Array.isArray(e.canales))
+    throw new Error('El evento '+(i+1)+' tiene datos incompletos.');
+
+   e.canales.forEach((c,j)=>{
+    if(typeof c.url!=='string')
+     throw new Error('Falta la URL del canal '+(j+1)+' del evento '+(i+1)+'.');
+   });
+  });
+
+  const lista=document.getElementById('lista');
+  lista.innerHTML='';
+
+  eventos.forEach((e,i)=>{
+   const div=document.createElement('div');
+   div.className='event';
+
+   const titulo=document.createElement('b');
+   titulo.textContent=(i+1)+'. '+e.titulo;
+
+   const detalle=document.createElement('small');
+   detalle.textContent='Hora: '+e.hora+' | Canales: '+e.canales.length;
+
+   div.append(titulo,detalle);
+   lista.appendChild(div);
+  });
+
+  document.getElementById('mensaje').textContent=
+   'Correcto: '+eventos.length+' eventos cargados.';
+
+ }catch(error){
+  eventos=[];
+  document.getElementById('mensaje').textContent='ERROR: '+error.message;
+ }
+}
+
+function descargar(nombre,contenido,tipo){
+ const archivo=new Blob([contenido],{type:tipo});
+ const url=URL.createObjectURL(archivo);
  const a=document.createElement('a');
- a.href=u;
- a.download=name;
+ a.href=url;
+ a.download=nombre;
+ document.body.appendChild(a);
  a.click();
- setTimeout(()=>URL.revokeObjectURL(u),1000);
+ a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1500);
 }
 
-$('make').onclick=()=>{
+function generar(){
  try{
-  if(!data.length)throw Error('Primero carga los eventos.');
-  const dates=[...document.querySelectorAll('#list input[type=date]')];
-  if(dates.length!==data.length||dates.some(x=>!x.value))
-   throw Error('Pon una fecha a cada evento.');
+  if(!eventos.length)
+   throw new Error('Primero debes cargar tus eventos.');
 
-  const converted=data.map(e=>({
-   ...e,
-   canales:e.canales.map(c=>({
-    ...c,
-    url:c.url.replace(/^\/eventos\.html(?=\?)/,'/eventos2.html')
+  const hoy=fechaEcuador();
+
+  // Copiar los eventos sin modificar el contenido original.
+  const nuevos=eventos.map(e=>{
+   const copia=JSON.parse(JSON.stringify(e));
+
+   copia.canales=copia.canales.map(c=>{
+    const canal={...c};
+
+    // Cambiar solamente la ruta, conservando todos los parámetros.
+    canal.url=canal.url.replace(
+     /^\/eventos\.html(?=\?)/,
+     '/eventos2.html'
+    );
+
+    return canal;
+   });
+
+   return copia;
+  });
+
+  // Todos los eventos reciben la fecha automática de Ecuador.
+  const fechas={
+   eventos:eventos.map(e=>({
+    titulo:e.titulo,
+    fecha:hoy
    }))
-  }));
+  };
 
-  const dateRows=data.map((e,i)=>({
-   titulo:e.titulo,
-   fecha:dates[i].value
-  }));
+  const js='const EVENTOS_DATA = '+JSON.stringify(nuevos,null,4)+';\n';
+  const json=JSON.stringify(fechas,null,4)+'\n';
 
-  jsText='const EVENTOS_DATA = '+JSON.stringify(converted,null,4)+';\n';
-  jsonText=JSON.stringify({eventos:dateRows},null,4)+'\n';
+  document.getElementById('salidaJS').value=js;
+  document.getElementById('salidaJSON').value=json;
 
-  $('jsout').value=jsText;
-  $('jsonout').value=jsonText;
+  descargar('eventos2.js',js,'text/javascript;charset=utf-8');
+  descargar('fechas_eventos.json',json,'application/json;charset=utf-8');
 
-  download('eventos2.js',jsText);
-  download('fechas_eventos.json',jsonText);
+  document.getElementById('resultado').textContent=
+   '¡GENERADO CORRECTAMENTE!\n'+
+   'Fecha: '+hoy+'\n'+
+   'Eventos: '+eventos.length+'\n\n'+
+   'Se descargaron eventos2.js y fechas_eventos.json.\n'+
+   'eventos.js original no fue modificado.';
 
-  $('result').textContent='¡Listo! Sube eventos2.js a la raíz de ecuatvhd/ecuatv (rama main) y fechas_eventos.json al repositorio reproductor-hls (rama feature/ecuatvhd-app).';
- }catch(e){
-  $('result').textContent='Error: '+e.message;
+ }catch(error){
+  document.getElementById('resultado').textContent='ERROR: '+error.message;
  }
-};
+}
 
-$('copyjs').onclick=()=>{
- if(jsText)navigator.clipboard.writeText(jsText);
-};
-$('copyjson').onclick=()=>{
- if(jsonText)navigator.clipboard.writeText(jsonText);
-};
+async function copiar(id){
+ const contenido=document.getElementById(id).value;
+ if(!contenido){
+  alert('Primero genera los archivos.');
+  return;
+ }
+ try{
+  await navigator.clipboard.writeText(contenido);
+  alert('Contenido copiado correctamente.');
+ }catch(e){
+  document.getElementById(id).select();
+  alert('Selecciona y copia el contenido.');
+ }
+}
 </script>
 </body>
 </html>
+
