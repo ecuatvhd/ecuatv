@@ -2,7 +2,7 @@ const EVENTOS_DATA = [
     {
         "clase": "ENG",
         "titulo": "Premier League: Coventry City vs Brentford",
-        "hora": "01:45",
+        "hora": "07:55",
         "canales": [
             {
                 "nombre": "Disney+",
