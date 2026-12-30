@@ -12,7 +12,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "ESPN 5(Clarp)",
                 "calidad": "720p",
-                "url": "https://media31php.alwaysdata.net/exoplayer.php?Id=FS1MX"
+                "url": "https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/clients/dash-sd/enc/hubonmgf5k/out/v1/10560d92577e4917973aa4624124ecd6/cenc-sd.mpd&k1=45bbd582f220f438f896450d8306a3f2&k2=582c6ba7f64bbc0f2d91c6b0c265760c"
             }
         ]
     },
