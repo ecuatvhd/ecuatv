@@ -7,7 +7,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "ESPN 5",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjU="
+                "url": "https://ecuatvhd.github.io/eventos2.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjU="
             },
             {
                 "nombre": "ESPN 5(Clarp)",
