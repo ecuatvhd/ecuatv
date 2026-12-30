@@ -24,7 +24,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "Disney+",
                 "calidad": "720p",
-                "url": "/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5MQ=="
+                "url": "https://fhlsport957.cdq805neth.xyz/token-JBMuyLGRLP-G6DcsyvY5mzmFlMOGjS7jbXH8laZJQzWhsLWfHURfFIguqAtJWU8GRn3BwzNpm_lxepZMUwEY6ZlgTk6xPQ..b/cfall/s2001/v3b/31n90614nUE0pQbiY3OfLKxhZGO4p3EgZl50o3N%3D/hedy/sx_1054421/index.m3u8"
             },
             {
                 "nombre": "Fox ONE",
