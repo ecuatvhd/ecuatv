@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Generador de fechas | ECUATVHD</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#090909;color:#f4f4f4;font:16px Arial,sans-serif;padding:20px}.wrap{max-width:850px;margin:auto}h1{font-size:25px;color:#f2dfb8}p{line-height:1.5;color:#c9c9c9}.panel{background:#171717;border:1px solid #333;border-radius:12px;padding:16px;margin:16px 0}textarea{width:100%;min-height:220px;background:#080808;color:#fff;border:1px solid #444;border-radius:8px;padding:12px;font:13px monospace}button{background:#e9d5ad;color:#111;border:0;border-radius:8px;padding:12px 16px;font-weight:bold;margin:8px 6px 0 0}button.secondary{background:#333;color:#fff}.event{display:grid;grid-template-columns:1fr 170px;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #333}.event:last-child{border:0}.event small{display:block;color:#aaa;margin-top:5px}input[type=date]{width:100%;padding:10px;background:#080808;color:white;border:1px solid #555;border-radius:7px}.status{color:#f2dfb8;white-space:pre-wrap}.hint{font-size:13px;color:#aaa}@media(max-width:560px){.event{grid-template-columns:1fr}.event input{max-width:220px}}
+</style>
+</head>
+<body><main class="wrap">
+<h1>ECUATVHD — Generador de fechas</h1>
+<p>Pega aquí tu bloque <b>const EVENTOS_DATA = [...]</b>. El generador solo prepara <b>fechas_eventos.json</b>; no modifica eventos.js ni los canales.</p>
+<section class="panel">
+<label for="source"><b>1. Pega tus eventos</b></label>
+<textarea id="source" placeholder="const EVENTOS_DATA = [ ... ];"></textarea>
+<button id="read">Leer eventos</button>
+<div class="hint">Debe ser un array JSON válido dentro de los corchetes. Conserva los títulos tal como aparecen en tu agenda.</div>
+</section>
+<section class="panel">
+<b>2. Fecha de cada evento (hora de Ecuador)</b>
+<div id="events" class="status">Primero pega los eventos y pulsa «Leer eventos».</div>
+</section>
+<section class="panel">
+<b>3. Crear fechas_eventos.json</b>
+<p class="hint">Se cargarán las fechas existentes desde el repositorio. Las fechas que ya existan para otros eventos se conservarán; solo se agregarán o actualizarán los títulos que generes.</p>
+<button id="generate">Generar y descargar JSON</button>
+<button class="secondary" id="reload">Volver a cargar fechas existentes</button>
+<div id="status" class="status" aria-live="polite"></div>
+</section>
+</main>
+<script>
+const EXISTING_URL='https://raw.githubusercontent.com/ecuatvhd/reproductor-hls/feature/ecuatvhd-app/fechas_eventos.json';
+let events=[], existing={eventos:[]};
+const $=id=>document.getElementById(id);
+function extractArray(s){const start=s.indexOf('['),end=s.lastIndexOf(']');if(start<0||end<start)throw Error('No encuentro el array entre [ y ].');return JSON.parse(s.slice(start,end+1));}
+async function loadExisting(){try{const r=await fetch(EXISTING_URL+'?t='+Date.now());if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();existing={eventos:Array.isArray(j.eventos)?j.eventos:[]};$('status').textContent='Fechas existentes cargadas: '+existing.eventos.length+'.';}catch(e){existing={eventos:[]};$('status').textContent='No se pudieron leer las fechas actuales automáticamente. Puedes pegar el JSON actual en el generador después de descargarlo, o revisar la conexión. Se iniciará sin fechas previas.';}}
+function render(){const host=$('events');host.innerHTML='';if(!events.length){host.textContent='No hay eventos cargados.';return;}const current=new Map(existing.eventos.map(x=>[x.titulo,x.fecha]));events.forEach((ev,i)=>{const row=document.createElement('div');row.className='event';const info=document.createElement('div');const name=document.createElement('b');name.textContent=ev.titulo;const meta=document.createElement('small');meta.textContent='Hora: '+(ev.hora||'No indicada')+' · Canales: '+(Array.isArray(ev.canales)?ev.canales.length:0);info.append(name,meta);const date=document.createElement('input');date.type='date';date.required=true;date.dataset.index=i;date.value=current.get(ev.titulo)||new Date().toLocaleDateString('en-CA',{timeZone:'America/Guayaquil'});row.append(info,date);host.append(row);});}
+$('read').onclick=()=>{try{const arr=extractArray($('source').value);if(!Array.isArray(arr))throw Error('El contenido no es una lista de eventos.');const seen=new Set();events=arr.map((e,i)=>{if(!e||typeof e.titulo!=='string'||!e.titulo.trim())throw Error('Falta titulo en el evento '+(i+1)+'.');if(seen.has(e.titulo))throw Error('Hay títulos repetidos: '+e.titulo);seen.add(e.titulo);return e;});render();$('status').textContent='Eventos leídos: '+events.length+'.';}catch(e){$('status').textContent='Error: '+e.message;}};
+$('reload').onclick=async()=>{await loadExisting();render();};
+$('generate').onclick=()=>{try{if(!events.length)throw Error('Primero lee los eventos.');const dates=[...document.querySelectorAll('#events input[type=date]')];if(dates.length!==events.length||dates.some(x=>!x.value))throw Error('Selecciona una fecha para cada evento.');const merged=new Map();existing.eventos.forEach(x=>{if(x&&typeof x.titulo==='string'&&typeof x.fecha==='string')merged.set(x.titulo,x);});events.forEach((ev,i)=>merged.set(ev.titulo,{titulo:ev.titulo,fecha:dates[i].value}));const output={eventos:[...merged.values()]};const blob=new Blob([JSON.stringify(output,null,4)+'\n'],{type:'application/json;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='fechas_eventos.json';a.click();URL.revokeObjectURL(url);$('status').textContent='Listo: se descargó fechas_eventos.json con '+events.length+' eventos procesados y '+output.eventos.length+' fechas en total. Sube este archivo a la misma ruta del repositorio para reemplazar el anterior. Los demás eventos se conservaron.';}catch(e){$('status').textContent='Error: '+e.message;}};
+loadExisting();
+</script></body></html>
