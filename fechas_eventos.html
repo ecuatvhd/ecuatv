@@ -1,70 +1,43 @@
 
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Generador ECUATVHD</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:16px;background:#080808;color:white;font-family:Arial,sans-serif}
-main{max-width:900px;margin:auto}
+body{background:#080808;color:white;font-family:Arial;padding:15px;margin:0}
+main{max-width:850px;margin:auto}
 h2{color:#e8d9b5}
-.panel{background:#181818;border:1px solid #333;border-radius:12px;padding:16px;margin:15px 0}
-textarea{width:100%;height:230px;background:#050505;color:white;border:1px solid #555;border-radius:8px;padding:12px;font:13px monospace;resize:vertical}
-button{background:#e8d9b5;color:#111;border:0;border-radius:7px;padding:13px;font-weight:bold;margin:8px 5px 5px 0;cursor:pointer}
-button:active{opacity:.7}
+.panel{background:#181818;border:1px solid #333;padding:15px;border-radius:10px;margin:15px 0}
+textarea{width:100%;height:230px;background:#050505;color:white;border:1px solid #555;border-radius:7px;padding:12px;font:13px monospace}
+button{background:#e8d9b5;color:#111;border:0;padding:13px;border-radius:7px;font-weight:bold;margin:10px 0;cursor:pointer}
 .info{color:#aaa;font-size:14px;line-height:1.5}
-.event{padding:12px 0;border-bottom:1px solid #333}
-.event small{display:block;color:#aaa;margin-top:5px}
-.out{white-space:pre-wrap;color:#e8d9b5;font-size:13px;overflow-wrap:anywhere}
+#resultado{height:350px}
 </style>
 </head>
 <body>
 <main>
-
 <h2>⚽ ECUATVHD - Generador de eventos</h2>
 
-<section class="panel">
-<h3>1. Pegar eventos originales</h3>
-<p class="info">Pega tu código completo const EVENTOS_DATA = [...];</p>
-<textarea id="entrada" placeholder="const EVENTOS_DATA = [
-{
-  ... 
-}
-];"></textarea>
-<button onclick="cargarEventos()">CARGAR EVENTOS</button>
-<div id="mensaje" class="out"></div>
-</section>
+<div class="panel">
+<h3>1. Pega tus eventos</h3>
+<textarea id="entrada" placeholder="const EVENTOS_DATA = [...]"></textarea>
+<button onclick="generar()">GENERAR EVENTOS CON FECHA</button>
+<div id="mensaje" class="info"></div>
+</div>
 
-<section class="panel">
-<h3>2. Eventos cargados</h3>
-<p class="info">Todos los eventos recibirán automáticamente la fecha actual de Ecuador.</p>
-<div id="fecha"></div>
-<div id="lista">Todavía no hay eventos cargados.</div>
-</section>
-
-<section class="panel">
-<h3>3. Generar archivos</h3>
-<button onclick="generar()">GENERAR Y DESCARGAR LOS 2 ARCHIVOS</button>
-<div id="resultado" class="out"></div>
-</section>
-
-<section class="panel">
-<h3>4. Copiar archivos</h3>
-<button onclick="copiar('salidaJS')">COPIAR eventos2.js</button>
-<textarea id="salidaJS" placeholder="Aquí aparecerá eventos2.js"></textarea>
-
-<button onclick="copiar('salidaJSON')">COPIAR fechas_eventos.json</button>
-<textarea id="salidaJSON" placeholder="Aquí aparecerá fechas_eventos.json"></textarea>
-</section>
-
+<div class="panel">
+<h3>2. Eventos generados</h3>
+<p class="info" id="fecha"></p>
+<textarea id="resultado" placeholder="Aquí aparecerán los eventos con fecha y hora..."></textarea>
+<button onclick="copiar()">COPIAR EVENTOS GENERADOS</button>
+<div id="estado" class="info"></div>
+</div>
 </main>
 
 <script>
-let eventos = [];
-
 function fechaEcuador(){
  return new Intl.DateTimeFormat('en-CA',{
   timeZone:'America/Guayaquil',
@@ -74,147 +47,73 @@ function fechaEcuador(){
  }).format(new Date());
 }
 
-function mostrarFecha(){
- const f=fechaEcuador();
- document.getElementById('fecha').textContent=
- 'Fecha automática: '+f+' (Ecuador)';
-}
-
-mostrarFecha();
-
-function cargarEventos(){
+function generar(){
  const entrada=document.getElementById('entrada').value;
+ const mensaje=document.getElementById('mensaje');
+ const salida=document.getElementById('resultado');
 
  try{
   const inicio=entrada.indexOf('[');
-  const final=entrada.lastIndexOf(']');
+  const fin=entrada.lastIndexOf(']');
 
-  if(inicio===-1 || final===-1 || final<inicio)
-   throw new Error('No se encontró el array de eventos.');
+  if(inicio<0 || fin<inicio)
+   throw Error('No se encontró el bloque de eventos.');
 
-  eventos=JSON.parse(entrada.substring(inicio,final+1));
+  const eventos=JSON.parse(entrada.slice(inicio,fin+1));
 
-  if(!Array.isArray(eventos)||eventos.length===0)
-   throw new Error('No hay eventos para cargar.');
+  if(!Array.isArray(eventos)||!eventos.length)
+   throw Error('No hay eventos.');
 
-  eventos.forEach((e,i)=>{
+  const fecha=fechaEcuador();
+
+  const generados=eventos.map(e=>{
    if(!e.titulo || !e.hora || !Array.isArray(e.canales))
-    throw new Error('El evento '+(i+1)+' tiene datos incompletos.');
+    throw Error('Hay un evento con información incompleta.');
 
-   e.canales.forEach((c,j)=>{
-    if(typeof c.url!=='string')
-     throw new Error('Falta la URL del canal '+(j+1)+' del evento '+(i+1)+'.');
-   });
-  });
-
-  const lista=document.getElementById('lista');
-  lista.innerHTML='';
-
-  eventos.forEach((e,i)=>{
-   const div=document.createElement('div');
-   div.className='event';
-
-   const titulo=document.createElement('b');
-   titulo.textContent=(i+1)+'. '+e.titulo;
-
-   const detalle=document.createElement('small');
-   detalle.textContent='Hora: '+e.hora+' | Canales: '+e.canales.length;
-
-   div.append(titulo,detalle);
-   lista.appendChild(div);
-  });
-
-  document.getElementById('mensaje').textContent=
-   'Correcto: '+eventos.length+' eventos cargados.';
-
- }catch(error){
-  eventos=[];
-  document.getElementById('mensaje').textContent='ERROR: '+error.message;
- }
-}
-
-function descargar(nombre,contenido,tipo){
- const archivo=new Blob([contenido],{type:tipo});
- const url=URL.createObjectURL(archivo);
- const a=document.createElement('a');
- a.href=url;
- a.download=nombre;
- document.body.appendChild(a);
- a.click();
- a.remove();
- setTimeout(()=>URL.revokeObjectURL(url),1500);
-}
-
-function generar(){
- try{
-  if(!eventos.length)
-   throw new Error('Primero debes cargar tus eventos.');
-
-  const hoy=fechaEcuador();
-
-  // Copiar los eventos sin modificar el contenido original.
-  const nuevos=eventos.map(e=>{
-   const copia=JSON.parse(JSON.stringify(e));
-
-   copia.canales=copia.canales.map(c=>{
-    const canal={...c};
-
-    // Cambiar solamente la ruta, conservando todos los parámetros.
-    canal.url=canal.url.replace(
-     /^\/eventos\.html(?=\?)/,
-     '/eventos2.html'
-    );
-
-    return canal;
-   });
-
-   return copia;
-  });
-
-  // Todos los eventos reciben la fecha automática de Ecuador.
-  const fechas={
-   eventos:eventos.map(e=>({
+   return {
+    fecha:fecha,
+    clase:e.clase,
     titulo:e.titulo,
-    fecha:hoy
-   }))
-  };
+    hora:e.hora,
+    canales:e.canales.map(c=>({
+     nombre:c.nombre,
+     calidad:c.calidad,
+     url:c.url.replace(
+      /^\/eventos\.html(?=\?)/,
+      '/eventos2.html'
+     )
+    }))
+   };
+  });
 
-  const js='const EVENTOS_DATA = '+JSON.stringify(nuevos,null,4)+';\n';
-  const json=JSON.stringify(fechas,null,4)+'\n';
+  salida.value='const EVENTOS_DATA = '+JSON.stringify(generados,null,4)+';';
+  document.getElementById('fecha').textContent=
+   'Fecha de Ecuador: '+fecha+' | Total de eventos: '+generados.length;
 
-  document.getElementById('salidaJS').value=js;
-  document.getElementById('salidaJSON').value=json;
-
-  descargar('eventos2.js',js,'text/javascript;charset=utf-8');
-  descargar('fechas_eventos.json',json,'application/json;charset=utf-8');
-
-  document.getElementById('resultado').textContent=
-   '¡GENERADO CORRECTAMENTE!\n'+
-   'Fecha: '+hoy+'\n'+
-   'Eventos: '+eventos.length+'\n\n'+
-   'Se descargaron eventos2.js y fechas_eventos.json.\n'+
-   'eventos.js original no fue modificado.';
+  mensaje.textContent='Eventos generados correctamente.';
+  document.getElementById('estado').textContent='Listos para copiar.';
 
  }catch(error){
-  document.getElementById('resultado').textContent='ERROR: '+error.message;
+  mensaje.textContent='Error: '+error.message;
+  salida.value='';
  }
 }
 
-async function copiar(id){
- const contenido=document.getElementById(id).value;
- if(!contenido){
-  alert('Primero genera los archivos.');
+async function copiar(){
+ const salida=document.getElementById('resultado');
+ if(!salida.value){
+  alert('Primero genera los eventos.');
   return;
  }
  try{
-  await navigator.clipboard.writeText(contenido);
-  alert('Contenido copiado correctamente.');
+  await navigator.clipboard.writeText(salida.value);
+  document.getElementById('estado').textContent='¡Eventos copiados correctamente!';
  }catch(e){
-  document.getElementById(id).select();
-  alert('Selecciona y copia el contenido.');
+  salida.select();
+  document.execCommand('copy');
+  document.getElementById('estado').textContent='Contenido seleccionado para copiar.';
  }
 }
 </script>
 </body>
 </html>
-
