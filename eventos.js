@@ -56,7 +56,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "FoX ONE(hls)",
                 "calidad": "720p",
-                "url": "/ecuatv/canal3.html?stream=foxone2"
+                "url": "https://99.envivos85x.beer/nba1/mono.m3u8?token=b80b0aa0defd52634d9ae1927c32200b6ec40780-17-1798609658-1798591658"
             },
             {
                 "nombre": "ESPN 2 AR",
@@ -71,7 +71,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "ESPN 2(hls)",
                 "calidad": "720p",
-                "url": "/ecuatv/canal3.html?stream=espn2"
+                "url": "https://99.envivos85x.beer/nba1/mono.m3u8?token=b80b0aa0defd52634d9ae1927c32200b6ec40780-17-1798609658-1798591658"
             }
         ]
     },
