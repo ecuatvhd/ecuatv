@@ -13,7 +13,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "DSports AR",
                 "calidad": "720p",
-                "url": "https://99.envivos85x.beer/espn2/mono.m3u8?token=c6f7e74e2c0188c23a83ffa0336c84dc2c28953d-94-1798616353-1798598353"
+                "url": "/eventos2.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZHNwb3J0c2Fy"
             }
         ]
     },
@@ -106,13 +106,15 @@ const EVENTOS_DATA = [
             {
                 "nombre": "TNT Sports Premium",
                 "calidad": "720p",
-                "url": "https://ecuatvhd.github.io/eventos2.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjU="
-            },
-            {
-                "nombre": "TNT Sports Premium(obs)",
-                "calidad": "720p",
-                "url": "https://99.envivos85x.beer/espn2/mono.m3u8?token=8ac81b93ce6710d5b581fc273bce27a2cd01bd00-40-1798620026-1798602026"
+                "url": "https://99.envivos85x.beer/espn/mono.m3u8?token=f8658a64258f442111a352eaef4eefe0024325e6-1f-1798412342-1798394342"
             }
         ]
-    },
+    }
 ];
+
+
+
+
+
+
+    
