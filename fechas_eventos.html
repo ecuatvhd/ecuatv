@@ -47,6 +47,33 @@ function fechaEcuador(){
  }).format(new Date());
 }
 
+function codigoDesdeUrl(urlOriginal){
+ const url=new URL(urlOriginal,location.origin);
+
+ // Enlaces PHP: /eventos2.html?r=BASE64(URL con channel=CODIGO)
+ const encoded=url.searchParams.get('r');
+ if(encoded){
+  try{
+   const binario=atob(encoded);
+   const bytes=Uint8Array.from(binario,c=>c.charCodeAt(0));
+   const destino=new URL(new TextDecoder().decode(bytes));
+   const codigo=destino.searchParams.get('channel');
+   if(codigo) return codigo.trim().toLowerCase();
+  }catch(e){}
+ }
+
+ // Enlaces HLS directos: .../CODIGO/mono.m3u8
+ const partes=url.pathname.split('/').filter(Boolean);
+ const indice=partes.findIndex(p=>p.toLowerCase()==='mono.m3u8');
+ if(indice>0) return partes[indice-1].toLowerCase();
+
+ // Enlaces HLS con otro nombre de archivo: usar la carpeta anterior.
+ if(partes.length>1 && /\\.m3u8$/i.test(partes[partes.length-1]))
+  return partes[partes.length-2].toLowerCase();
+
+ throw Error('No se pudo identificar el código del canal en: '+urlOriginal);
+}
+
 function generar(){
  const entrada=document.getElementById('entrada').value;
  const mensaje=document.getElementById('mensaje');
