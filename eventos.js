@@ -12,7 +12,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "ESPN 5(Clarp)",
                 "calidad": "720p",
-                "url": "https://probandocosasaqui1234567890.blogspot.com/p/exo.html?Id=ESPN3VE"
+                "url": "https://media31php.alwaysdata.net/exoplayer.php?Id=FS1MX"
             }
         ]
     },
