@@ -114,5 +114,5 @@ const EVENTOS_DATA = [
                 "url": "https://99.envivos85x.beer/espn2/mono.m3u8?token=8ac81b93ce6710d5b581fc273bce27a2cd01bd00-40-1798620026-1798602026"
             }
         ]
-    }
+    },
 ];
