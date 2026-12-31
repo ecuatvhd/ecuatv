@@ -2,14 +2,14 @@
 {
   "canales": [
     {
-      "nombre": "TELEAMAZONAS",
+      "nombre": "ECUADORTV",
       "tipo": "web",
       "url": "https://www.ecuadortv.ec/en-vivo"
     },
     {
-      "nombre": "TELEAMZONAS",
+      "nombre": "ECUAVISA",
       "tipo": "hls",
-      "url": "https://quenta.online/tv-live/teleamazonas/index.m3u8"
+      "url": "http://186.33.57.100:8000/play/a2cl/index.m3u8"
     }
   ]
 }
