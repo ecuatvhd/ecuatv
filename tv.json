@@ -7,7 +7,7 @@
       "url": "https://www.ecuadortv.ec/en-vivo"
     },
     {
-      "nombre": "TELEAMAZONA",
+      "nombre": "ECUADORTV",
       "tipo": "hls",
       "url": "http://186.33.57.100:8000/play/a2cl/index.m3u8"
     }
