@@ -8,7 +8,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "NBA",
                 "calidad": "720p",
-                "url": "http://cdn16a.freebroadcast.live:2052/free16/328/playlist.m3u8?wmsAuthSign=c2VydmVyX3RpbWU9MTIvMzEvMjAyNiAxMjo1Mzo0NiBBTSZoYXNoX3ZhbHVlPTFaKzZxamVGb3c2a1dBODl3MFBSUGc9PSZ2YWxpZG1pbnV0ZXM9MjQwJmlkPTJlMzUyMzk4LWZhZWEtNDY5ZS05ZWI2LWMyYzIwOTg5MzAyZQ=="
+                "url": "https://streamxhd1.com/live2.php?stream=nba1"
             }
         ]
     },
