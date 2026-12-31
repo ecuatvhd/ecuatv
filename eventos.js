@@ -20,7 +20,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "NBA",
                 "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9bmJhMg=="
+                "url": "https://streamxhd1.com/live2.php?stream=nba2"
             }
         ]
     },
