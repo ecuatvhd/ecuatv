@@ -2,42 +2,6 @@ const EVENTOS_DATA = [
  
     {
         "clase": "NBA",
-        "titulo": "NBA: Pelicans vs Pistons",
-        "hora": "01:00",
-        "canales": [
-            {
-                "nombre": "NBA",
-                "calidad": "720p",
-                "url": "https://streamxhd1.com/live2.php?stream=nba1"
-            }
-        ]
-    },
-    {
-        "clase": "NBA",
-        "titulo": "NBA: Wizards vs Raptors",
-        "hora": "01:30",
-        "canales": [
-            {
-                "nombre": "NBA",
-                "calidad": "720p",
-                "url": "https://streamxhd1.com/live2.php?stream=nba2"
-            }
-        ]
-    },
-    {
-        "clase": "NBA",
-        "titulo": "NBA: Celtics vs Bulls",
-        "hora": "02:00",
-        "canales": [
-            {
-                "nombre": "IVC",
-                "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9aXZj"
-            }
-        ]
-    },
-    {
-        "clase": "NBA",
         "titulo": "NBA: 76ers vs Suns",
         "hora": "03:00",
         "canales": [
