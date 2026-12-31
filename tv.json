@@ -1,0 +1,15 @@
+
+{
+  "canales": [
+    {
+      "nombre": "TELEAMAZONAS",
+      "tipo": "web",
+      "url": "https://www.teleamazonas.com/teleamazonas-en-vivo/"
+    },
+    {
+      "nombre": "OTRO CANAL",
+      "tipo": "hls",
+      "url": "AQUI_URL_M3U8"
+    }
+  ]
+}
