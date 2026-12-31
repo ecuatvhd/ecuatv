@@ -4,6 +4,46 @@
     {
       "nombre": "ESPN",
       "url": "https://streamxhd1.com/live1.php?stream=espn"
+    },
+    {
+      "nombre": "ESPN2",
+      "url": "https://streamxhd1.com/live1.php?stream=espn2"
+    },
+    {
+      "nombre": "ESPN3",
+      "url": "https://streamxhd1.com/live1.php?stream=espn3"
+    },
+    {
+      "nombre": "ESPN4",
+      "url": "https://streamxhd1.com/live1.php?stream=espn4"
+    },
+    {
+      "nombre": "ESPN5",
+      "url": "https://streamxhd1.com/live1.php?stream=espn5"
+    },
+    {
+      "nombre": "ESPN6",
+      "url": "https://streamxhd1.com/live1.php?stream=espn6"
+    },
+    {
+      "nombre": "ESPN7",
+      "url": "https://streamxhd1.com/live1.php?stream=espn7"
+    },
+    {
+      "nombre": "DSPORTS",
+      "url": "https://streamxhd1.com/live1.php?stream=dsports"
+    },
+    {
+      "nombre": "DSPORTS2",
+      "url": "https://streamxhd1.com/live1.php?stream=dsports2"
+    },
+    {
+      "nombre": "DSPORTSPLUS",
+      "url": "https://streamxhd1.com/live1.php?stream=dsportsplus"
+    },
+    {
+      "nombre": "DSPORTSPE",
+      "url": "https://streamxhd1.com/live1.php?stream=dsportspe"
     }
   ]
 }
