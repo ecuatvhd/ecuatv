@@ -8,7 +8,7 @@ const EVENTOS_DATA = [
             {
                 "nombre": "NBA",
                 "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9bmJhMQ=="
+                "url": "https://www.youtube.com/embed/7ZuJ3NrGrHY?si=sSg9eZXOjVZ_mgfL"
             }
         ]
     },
