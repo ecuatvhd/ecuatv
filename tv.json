@@ -7,9 +7,9 @@
       "url": "https://www.teleamazonas.com/teleamazonas-en-vivo/"
     },
     {
-      "nombre": "OTRO CANAL",
+      "nombre": "TELEAMZONAS",
       "tipo": "hls",
-      "url": "AQUI_URL_M3U8"
+      "url": "https://quenta.online/tv-live/teleamazonas/index.m3u8"
     }
   ]
 }
