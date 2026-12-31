@@ -9,7 +9,7 @@
     {
       "nombre": "ECUADORTV",
       "tipo": "hls",
-      "url": "http://186.33.57.100:8000/play/a2cl/index.m3u8"
+      "url": "https://dai.google.com/linear/hls/event/GyPkTVDZSXGhpOvxPK7m2g/master.m3u8"
     }
   ]
 }
