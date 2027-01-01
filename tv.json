@@ -40,6 +40,11 @@
       "nombre": "TELEAMAZONAS",
       "tipo": "hls",
       "url": "http://45.224.97.181:9999/Teleamazonas/index.m3u8"
+    },
+    {
+      "nombre": "TC TELEVISIÓN",
+      "tipo": "hls",
+      "url": "http://186.33.57.100:8000/play/a2bd/index.m3u8"
     }
   ]
 }
