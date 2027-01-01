@@ -12,9 +12,9 @@
       "url": "https://dai.google.com/linear/hls/event/GyPkTVDZSXGhpOvxPK7m2g/master.m3u8"
     },
     {
-      "nombre": "TC",
+      "nombre": "RTS",
       "tipo": "web",
-      "url": "https://www.ecuadortv.ec/en-vivo"
+      "url": "https://www.rts.com.ec/envivo/"
     },
     {
       "nombre": "TC",
