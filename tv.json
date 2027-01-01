@@ -42,7 +42,7 @@
       "url": "https://cdn.tvmax.ec/ABRMUNDIAL/TELEAMA/playlist.m3u8"
     },
     {
-      "nombre": "TC TELEVISIÓN",
+      "nombre": "TC TELEVISIÓN SMARTV",
       "tipo": "hls",
       "url": "https://carmitanet.groupinmotion.com:1936/carmitanet/tc_television.stream/playlist.m3u8"
     }
