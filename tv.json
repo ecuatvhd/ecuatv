@@ -22,9 +22,9 @@
       "url": "https://canalunoecuador.com/"
     },
     {
-      "nombre": "TELEAMAZONAS",
+      "nombre": "TVC",
       "tipo": "hls",
-      "url": "http://45.224.97.181:9999/Teleamazonas/index.m3u8"
+      "url": "https://d20vw2nliscnu1.cloudfront.net/2_3/index.m3u8"
     },
     {
       "nombre": "RTS",
