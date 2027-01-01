@@ -37,9 +37,9 @@
       "url": "https://play.once.net.ec/telerama/live.tv/538.m3u8"
     },
     {
-      "nombre": "AMERICATV RADIO",
+      "nombre": "TELEAMAZONAS",
       "tipo": "hls",
-      "url": "https://uio.americaestereo.video.makrodigital.com/americaestereoquito/americaestereoquito/chunks.m3u8?nimblesessionid=42970489"
+      "url": "http://45.224.97.181:9999/Teleamazonas/index.m3u8"
     }
   ]
 }
