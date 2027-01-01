@@ -2,6 +2,18 @@
 {
   "canales": [
     {
+      "nombre": "ESPNAR",
+      "url": "https://streamxhd1.com/live1.php?stream=espnar"
+    },
+    {
+      "nombre": "ESPN3AR",
+      "url": "https://streamxhd1.com/live1.php?stream=espn2ar"
+    },
+    {
+      "nombre": "ESPNPREMIUN",
+      "url": "https://streamxhd1.com/live1.php?stream=espnprium"
+    },
+    {
       "nombre": "ESPN",
       "url": "https://streamxhd1.com/live1.php?stream=espn"
     },
@@ -55,7 +67,49 @@
     },
     {
       "nombre": "LIGA1MAX",
-      "url": "https://streamxhd1.com/live1.php?stream=liga1"
-    }
+      "url": "https://streamxhd1.com/live1.php?stream=l1max"
+    },
+    {
+      "nombre": "LIGA1MAX",
+      "url": "https://streamxhd1.com/live1.php?stream=americatv"
+    },
+    {
+      "nombre": "TNSPORTS",
+      "url": "https://streamxhd1.com/live1.php?stream=tntsports"
+    },
+    {
+      "nombre": "TYC SPORTS",
+      "url": "https://streamxhd1.com/live1.php?stream=tycsports"
+    },
+    {
+      "nombre": "FOX SPORTS AR",
+      "url": "https://streamxhd1.com/live1.php?stream=foxar"
+    },
+    {
+      "nombre": "FOXSPORTS2AR",
+      "url": "https://streamxhd1.com/live1.php?stream=fox2ar"
+    },
+    {
+      "nombre": "FOXSPORTS3AR",
+      "url": "https://streamxhd1.com/live1.php?stream=fox3arr"
+    },
+    {
+      "nombre": "DSPORTS Cl",
+      "url": "https://streamxhd1.com/live1.php?stream=dsportschile"
+    },
+    {
+      "nombre": "DSPORTS Cl",
+      "url": "https://streamxhd1.com/live1.php?stream=dsportscl"
+    },
+    {
+      "nombre": "WIN+",
+      "url": "https://streamxhd1.com/live1.php?stream=winplus"
+    },
+    {
+      "nombre": "WIN SPORTS",
+      "url": "https://streamxhd1.com/live1.php?stream=winsports"
+    },
+
+    
   ]
 }
