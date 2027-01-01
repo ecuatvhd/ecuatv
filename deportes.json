@@ -30,8 +30,12 @@
       "url": "https://streamxhd1.com/live1.php?stream=espn7"
     },
     {
-      "nombre": "ESPN PREMIUN",
-      "url": "/eventos.html?canal=espnpremium"
+      "nombre": "ESPN PREMIUN LAT",
+      "url": "https://embed.ksdjugfssddeports.com/espnpremium.php"
+    },
+    {
+      "nombre": "ESPN PREMIUN ARGENTINA",
+      "url": "https://embed.ksdjugfssddeports.com/espnpremiumargentina.php"
     },
     {
       "nombre": "DSPORTS",
