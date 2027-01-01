@@ -44,7 +44,7 @@
     {
       "nombre": "TC TELEVISIÓN",
       "tipo": "hls",
-      "url": "http://186.33.57.100:8000/play/a2bd/index.m3u8"
+      "url": "https://carmitanet.groupinmotion.com:1936/carmitanet/tc_television.stream/playlist.m3u8"
     }
   ]
 }
