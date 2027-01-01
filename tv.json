@@ -30,6 +30,11 @@
       "nombre": "RTS",
       "tipo": "hls",
       "url": "https://d1s0xejtks5gkx.cloudfront.net/0_3/index.m3u8"
+    },
+    {
+      "nombre": "TELERAMA",
+      "tipo": "hls",
+      "url": "https://play.once.net.ec/telerama/live.tv/538.m3u8"
     }
   ]
 }
