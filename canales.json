@@ -2,7 +2,7 @@
 {
   "canal1": {
     "titulo": "Canal 1",
-    "src": "https://99.envivos85x.beer/espn2/mono.m3u8?token=8ac81b93ce6710d5b581fc273bce27a2cd01bd00-40-1798620026-1798602026",
+    "src": "http://186.33.57.100:8000/play/a2bk/index.m3u8",
     "id": "ytaqg8sd"
   },
   "evento1": {
