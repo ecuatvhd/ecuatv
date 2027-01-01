@@ -17,6 +17,11 @@
       "url": "https://oromartv.com/tv-en-vivo?canal=oromartv"
     },
     {
+      "nombre": "CANAL UNO",
+      "tipo": "web",
+      "url": "https://canalunoecuador.com/"
+    },
+    {
       "nombre": "TELEAMAZONAS",
       "tipo": "hls",
       "url": "http://45.224.97.181:9999/Teleamazonas/index.m3u8"
