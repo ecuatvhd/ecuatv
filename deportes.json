@@ -109,7 +109,17 @@
       "nombre": "WIN SPORTS",
       "url": "https://streamxhd1.com/live1.php?stream=winsports"
     },
-
-    
+    {
+      "nombre": "SPORTV1",
+      "url": "https://streamxhd1.com/live1.php?stream=sporttvbr1"
+    },
+    {
+      "nombre": "SPORTV2",
+      "url": "https://streamxhd1.com/live1.php?stream=sporttvbr2"
+    },
+    {
+      "nombre": "SPORTV3",
+      "url": "https://streamxhd1.com/live1.php?stream=sporttvbr3"
+    }
   ]
 }
