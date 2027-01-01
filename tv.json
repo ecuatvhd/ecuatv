@@ -13,8 +13,8 @@
     },
     {
       "nombre": "OROMARTV",
-      "tipo": "web",
-      "url": "https://oromartv.com/tv-en-vivo?canal=oromartv"
+      "tipo": "hls",
+      "url": "https://stream.oromar.tv/hls/oromartv_hi/index.m3u8"
     },
     {
       "nombre": "CANAL UNO",
