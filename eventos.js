@@ -1,37 +1,6 @@
 
 const EVENTOS_DATA = [
-    {
-        "clase": "IT",
-        "titulo": "Serie A: Cagliari vs Genoa",
-        "hora": "12:30",
-        "canales": [
-            {
-                "nombre": "Disney+",
-                "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZGlzbmV5MQ=="
-            },
-            {
-                "nombre": "ESPN 2 CL",
-                "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjJjbA=="
-            },
-            {
-                "nombre": "ESPN 2 AR",
-                "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjJhcg=="
-            },
-            {
-                "nombre": "ESPN 2",
-                "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9ZXNwbjI="
-            },
-            {
-                "nombre": "Universo",
-                "calidad": "720p",
-                "url": "/eventos/eventos.html?r=aHR0cHM6Ly9zdHJlYW04NXguc2JzL2dsb2JhbDEucGhwP2NoYW5uZWw9dW5pdmVyc28="
-            }
-        ]
-    },
+    
     {
         "clase": "ENG",
         "titulo": "Premier League: Brighton & Hove Albion vs Manchester United",
