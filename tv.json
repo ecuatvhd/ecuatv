@@ -62,6 +62,11 @@
       "url": "https://mdstrm.com/live-stream/58d1921a72e2b22e2905e493?jsapi=true&autoplay=true&ad_page_url=https%3A%2F%2Fwww.caracoltv.com%2F&controls_bar[showFullscreen]=true"
     },
     {
+      "nombre": "RCN NOTICIAS",
+      "tipo": "web",
+      "url": "https://www.noticiasrcn.com/"
+    },
+    {
       "nombre": "PORNSTARADULTO",
       "tipo": "hls",
       "url": "https://live.adultiptv.net/pornstar.m3u8"
