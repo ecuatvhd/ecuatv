@@ -105,6 +105,16 @@
       "nombre": "PORNSTARADULTO",
       "tipo": "hls",
       "url": "https://live.adultiptv.net/pornstar.m3u8"
+    },
+    {
+      "nombre": "LATINA",
+      "tipo": "hls",
+      "url": "https://live.adultiptv.net/latina.m3u8"
+    },
+    {
+      "nombre": "GANGBANG",
+      "tipo": "hls",
+      "url": "https://live.adultiptv.net/gangbang.m3u8"
     }
   ]
 }
