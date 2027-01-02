@@ -77,6 +77,31 @@
       "url": "https://embed.saohgdasregions.fun/embed2/americatv.php"
     },
     {
+      "nombre": "TUDN",
+      "tipo": "web",
+      "url": "https://embed.saohgdasregions.fun/embed2/tudn.php"
+    },
+    {
+      "nombre": "AZTECATV7",
+      "tipo": "web",
+      "url": "https://embed.saohgdasregions.fun/embed2/azteca.php"
+    },
+    {
+      "nombre": "canal5",
+      "tipo": "web",
+      "url": "https://embed.saohgdasregions.fun/embed2/canal5.php"
+    },
+    {
+      "nombre": "HISTRY",
+      "tipo": "web",
+      "url": "https://embed.saohgdasregions.fun/embed2/history.php"
+    },
+    {
+      "nombre": "HISTORY2",
+      "tipo": "web",
+      "url": "https://embed.saohgdasregions.fun/embed2/history2.php"
+    },
+    {
       "nombre": "PORNSTARADULTO",
       "tipo": "hls",
       "url": "https://live.adultiptv.net/pornstar.m3u8"
